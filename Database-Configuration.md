@@ -1,0 +1,687 @@
+# Database Configuration
+
+Configure MyGarage to use SQLite (default) or PostgreSQL for data storage. Learn about migration, backup, and performance optimization.
+
+---
+
+## Database Options
+
+MyGarage supports two database backends:
+
+| Database | Use Case | Performance | Setup Complexity | Multi-User Support |
+|----------|----------|-------------|------------------|-------------------|
+| **SQLite** | Single-user, homelab, <1000 records | Good | ✅ Zero config | ⚠️ Limited |
+| **PostgreSQL** | Multi-user, enterprise, >1000 records | Excellent | ⚠️ Requires setup | ✅ Full |
+
+---
+
+## SQLite (Default)
+
+### Overview
+
+- **File-based database** - No separate database server required
+- **Zero configuration** - Works out of the box
+- **Lightweight** - Single `.db` file
+- **Best for**: Single-user deployments, small fleets (<5 vehicles), low traffic
+
+### Default Configuration
+
+MyGarage automatically creates SQLite database on first run:
+
+**Database Location**:
+```
+/data/mygarage.db
+```
+
+**Docker Volume Mapping**:
+```yaml
+volumes:
+  - ./data:/data  # mygarage.db stored here
+```
+
+### SQLite Advantages
+
+✅ **Zero setup** - No configuration needed
+✅ **Simple backup** - Copy single file
+✅ **Low resource usage** - <50MB RAM
+✅ **Portable** - Move `.db` file between systems
+
+### SQLite Limitations
+
+⚠️ **Concurrent writes** - Only one write operation at a time (readers not blocked)
+⚠️ **Network access** - Cannot be accessed remotely (file-based)
+⚠️ **Large datasets** - Performance degrades >10,000 service records
+⚠️ **Multi-user** - Limited concurrent user support
+
+### When to Use SQLite
+
+✅ **Recommended**:
+- Single user or family (2-4 users)
+- Small vehicle fleet (1-10 vehicles)
+- Low traffic (< 100 requests/day)
+- Homelab/personal use
+
+❌ **Not Recommended**:
+- 10+ concurrent users
+- Large fleet (50+ vehicles)
+- High traffic (thousands of requests/day)
+- Enterprise deployments
+
+---
+
+## PostgreSQL
+
+### Overview
+
+- **Client-server database** - Separate database container/server
+- **Highly scalable** - Supports thousands of concurrent users
+- **Advanced features** - Full-text search, JSON indexing, connection pooling
+- **Best for**: Multi-user deployments, large fleets, production environments
+
+### PostgreSQL Advantages
+
+✅ **Concurrent access** - Hundreds of simultaneous users
+✅ **Performance** - Optimized for large datasets
+✅ **Reliability** - ACID compliance, data integrity
+✅ **Scalability** - Handles millions of records
+✅ **Advanced features** - Full-text search, indexes, query optimization
+✅ **Network access** - Access from multiple MyGarage instances (HA setup)
+
+### PostgreSQL Setup
+
+#### Docker Compose (Recommended)
+
+**Full `docker-compose.yml` with PostgreSQL**:
+
+```yaml
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mygarage-postgres
+    environment:
+      POSTGRES_DB: mygarage
+      POSTGRES_USER: mygarage
+      POSTGRES_PASSWORD: CHANGEME_SECURE_PASSWORD
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mygarage"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mygarage:
+    image: ghcr.io/homelabforge/mygarage:latest
+    container_name: mygarage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8686:8686"
+    volumes:
+      - ./data:/data
+    environment:
+      - MYGARAGE_DATABASE_URL=postgresql+asyncpg://mygarage:CHANGEME_SECURE_PASSWORD@postgres:5432/mygarage
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+```
+
+**Start Services**:
+```bash
+docker-compose up -d
+```
+
+#### External PostgreSQL Server
+
+If you have existing PostgreSQL server:
+
+**MyGarage Configuration**:
+```yaml
+services:
+  mygarage:
+    image: ghcr.io/homelabforge/mygarage:latest
+    environment:
+      - MYGARAGE_DATABASE_URL=postgresql+asyncpg://username:password@postgres-server:5432/mygarage
+```
+
+**Connection String Format**:
+```
+postgresql+asyncpg://username:password@hostname:port/database
+```
+
+**Components**:
+- `postgresql+asyncpg` - Driver (required for async support)
+- `username` - PostgreSQL user
+- `password` - User's password
+- `hostname` - PostgreSQL server address (or container name)
+- `port` - PostgreSQL port (default: 5432)
+- `database` - Database name
+
+#### PostgreSQL Database Creation
+
+If using existing PostgreSQL server, create database first:
+
+```sql
+CREATE DATABASE mygarage;
+CREATE USER mygarage WITH PASSWORD 'secure-password-here';
+GRANT ALL PRIVILEGES ON DATABASE mygarage TO mygarage;
+```
+
+Or using psql:
+```bash
+docker exec -it postgres-container psql -U postgres
+```
+
+```sql
+CREATE DATABASE mygarage;
+CREATE USER mygarage WITH ENCRYPTED PASSWORD 'secure-password';
+GRANT ALL PRIVILEGES ON DATABASE mygarage TO mygarage;
+\q
+```
+
+---
+
+## Migrating from SQLite to PostgreSQL
+
+### Why Migrate?
+
+- Growing number of users (5+)
+- Large dataset (1,000+ service records)
+- Performance issues (slow queries)
+- Need concurrent write access
+
+### Migration Steps
+
+#### Option 1: Export/Import (Recommended)
+
+**1. Export Data from SQLite**:
+```bash
+# While running with SQLite
+# Go to MyGarage web interface
+# Settings → Export Data → JSON (full export)
+# Download mygarage-backup-2024-12-02.json
+```
+
+**2. Set Up PostgreSQL**:
+```bash
+# Add PostgreSQL to docker-compose.yml (see above)
+docker-compose up -d postgres
+```
+
+**3. Switch MyGarage to PostgreSQL**:
+```yaml
+environment:
+  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://mygarage:password@postgres:5432/mygarage
+```
+
+**4. Restart MyGarage**:
+```bash
+docker-compose up -d mygarage
+```
+
+MyGarage auto-creates tables on first startup with PostgreSQL.
+
+**5. Import Data**:
+```bash
+# Go to MyGarage web interface
+# Settings → Import Data
+# Upload mygarage-backup-2024-12-02.json
+# Click "Import"
+```
+
+#### Option 2: Database Migration Tool
+
+**Using pgloader** (advanced):
+
+```bash
+# Install pgloader
+docker run --rm -it dimitri/pgloader:latest pgloader \
+  sqlite:///data/mygarage.db \
+  postgresql://mygarage:password@postgres:5432/mygarage
+```
+
+**Note**: May require schema adjustments. Export/import method recommended.
+
+---
+
+## Migrating from PostgreSQL to SQLite
+
+**Not Recommended** - Downgrading to SQLite loses scalability benefits.
+
+If required:
+
+1. Export data as JSON (Settings → Export)
+2. Change `MYGARAGE_DATABASE_URL` to SQLite (remove env var)
+3. Restart MyGarage
+4. Import JSON backup
+
+---
+
+## Database Backups
+
+### SQLite Backup
+
+**Method 1: File Copy (Simple)**:
+
+```bash
+# Stop MyGarage first to ensure clean backup
+docker-compose stop mygarage
+
+# Copy database file
+cp data/mygarage.db data/mygarage-backup-2024-12-02.db
+
+# Restart MyGarage
+docker-compose start mygarage
+```
+
+**Method 2: SQLite Dump**:
+
+```bash
+# Dump to SQL file (without stopping MyGarage)
+docker exec mygarage-dev sqlite3 /data/mygarage.db .dump > mygarage-backup.sql
+```
+
+**Automated Backup Script**:
+
+```bash
+#!/bin/bash
+# backup-mygarage.sh
+
+DATE=$(date +%Y-%m-%d)
+BACKUP_DIR="/backups/mygarage"
+mkdir -p "$BACKUP_DIR"
+
+# Copy SQLite database
+cp /path/to/data/mygarage.db "$BACKUP_DIR/mygarage-$DATE.db"
+
+# Keep last 30 days of backups
+find "$BACKUP_DIR" -name "mygarage-*.db" -mtime +30 -delete
+```
+
+**Cron Job** (daily backups at 2 AM):
+```bash
+0 2 * * * /path/to/backup-mygarage.sh
+```
+
+### PostgreSQL Backup
+
+**Method 1: pg_dump**:
+
+```bash
+# Backup to SQL file
+docker exec mygarage-postgres pg_dump -U mygarage mygarage > mygarage-backup.sql
+
+# Backup to compressed file
+docker exec mygarage-postgres pg_dump -U mygarage mygarage | gzip > mygarage-backup.sql.gz
+```
+
+**Method 2: pg_dumpall** (includes users, roles):
+
+```bash
+docker exec mygarage-postgres pg_dumpall -U postgres > mygarage-full-backup.sql
+```
+
+**Automated PostgreSQL Backup**:
+
+```bash
+#!/bin/bash
+# backup-postgres.sh
+
+DATE=$(date +%Y-%m-%d)
+BACKUP_DIR="/backups/mygarage"
+mkdir -p "$BACKUP_DIR"
+
+# Dump database
+docker exec mygarage-postgres pg_dump -U mygarage mygarage | gzip > "$BACKUP_DIR/mygarage-$DATE.sql.gz"
+
+# Keep last 30 days
+find "$BACKUP_DIR" -name "mygarage-*.sql.gz" -mtime +30 -delete
+```
+
+**Cron Job**:
+```bash
+0 2 * * * /path/to/backup-postgres.sh
+```
+
+---
+
+## Restoring Backups
+
+### Restore SQLite
+
+**From File Copy**:
+```bash
+# Stop MyGarage
+docker-compose stop mygarage
+
+# Replace database file
+cp mygarage-backup-2024-12-02.db data/mygarage.db
+
+# Restart MyGarage
+docker-compose start mygarage
+```
+
+**From SQL Dump**:
+```bash
+# Stop MyGarage
+docker-compose stop mygarage
+
+# Delete existing database
+rm data/mygarage.db
+
+# Restore from dump
+sqlite3 data/mygarage.db < mygarage-backup.sql
+
+# Restart MyGarage
+docker-compose start mygarage
+```
+
+### Restore PostgreSQL
+
+**From pg_dump**:
+
+```bash
+# Drop existing database (WARNING: deletes all data!)
+docker exec mygarage-postgres psql -U postgres -c "DROP DATABASE mygarage;"
+
+# Recreate database
+docker exec mygarage-postgres psql -U postgres -c "CREATE DATABASE mygarage OWNER mygarage;"
+
+# Restore from backup
+docker exec -i mygarage-postgres psql -U mygarage mygarage < mygarage-backup.sql
+
+# Or from gzip
+gunzip < mygarage-backup.sql.gz | docker exec -i mygarage-postgres psql -U mygarage mygarage
+```
+
+---
+
+## Database Maintenance
+
+### SQLite Maintenance
+
+**Vacuum (Optimize)**:
+
+Reclaim unused space and defragment:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "VACUUM;"
+```
+
+**Analyze (Update Statistics)**:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "ANALYZE;"
+```
+
+**Check Integrity**:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
+```
+
+### PostgreSQL Maintenance
+
+**Vacuum (Reclaim Space)**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -c "VACUUM FULL;"
+```
+
+**Analyze (Update Statistics)**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -c "ANALYZE;"
+```
+
+**Reindex (Rebuild Indexes)**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -d mygarage -c "REINDEX DATABASE mygarage;"
+```
+
+**Check Database Size**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -c "SELECT pg_size_pretty(pg_database_size('mygarage'));"
+```
+
+---
+
+## Performance Optimization
+
+### SQLite Optimization
+
+**Enable WAL Mode** (Write-Ahead Logging):
+
+Improves concurrent read performance:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA journal_mode=WAL;"
+```
+
+**Increase Cache Size**:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA cache_size=10000;"  # 10,000 pages
+```
+
+**Enable Memory Mapping**:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA mmap_size=268435456;"  # 256MB
+```
+
+### PostgreSQL Optimization
+
+**Connection Pooling**:
+
+MyGarage uses SQLAlchemy connection pooling by default.
+
+**Adjust Pool Size** (environment variable):
+```yaml
+environment:
+  - MYGARAGE_DB_POOL_SIZE=20  # Default: 10
+  - MYGARAGE_DB_MAX_OVERFLOW=40  # Default: 20
+```
+
+**PostgreSQL Configuration** (`postgresql.conf`):
+
+```ini
+# Memory
+shared_buffers = 256MB
+effective_cache_size = 1GB
+work_mem = 16MB
+maintenance_work_mem = 64MB
+
+# Checkpoints
+checkpoint_completion_target = 0.9
+wal_buffers = 16MB
+
+# Query Planning
+random_page_cost = 1.1  # SSD
+```
+
+**Create Indexes** (if not auto-created):
+
+```sql
+-- Service records by vehicle
+CREATE INDEX idx_service_vehicle ON service_records(vehicle_id);
+
+-- Service records by date
+CREATE INDEX idx_service_date ON service_records(service_date);
+
+-- Fuel entries by vehicle
+CREATE INDEX idx_fuel_vehicle ON fuel_entries(vehicle_id);
+
+-- Documents by vehicle
+CREATE INDEX idx_documents_vehicle ON documents(vehicle_id);
+```
+
+---
+
+## Database Monitoring
+
+### SQLite Monitoring
+
+**Check Database Size**:
+
+```bash
+ls -lh data/mygarage.db
+```
+
+**Row Counts**:
+
+```bash
+docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicles;"
+docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM service_records;"
+docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM fuel_entries;"
+```
+
+### PostgreSQL Monitoring
+
+**Connection Count**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -c "SELECT count(*) FROM pg_stat_activity WHERE datname='mygarage';"
+```
+
+**Table Sizes**:
+
+```bash
+docker exec mygarage-postgres psql -U mygarage -d mygarage -c "
+SELECT
+  relname AS table_name,
+  pg_size_pretty(pg_total_relation_size(relid)) AS size
+FROM pg_catalog.pg_statio_user_tables
+ORDER BY pg_total_relation_size(relid) DESC;
+"
+```
+
+**Slow Queries** (requires `pg_stat_statements` extension):
+
+```sql
+SELECT
+  query,
+  calls,
+  total_time,
+  mean_time
+FROM pg_stat_statements
+ORDER BY mean_time DESC
+LIMIT 10;
+```
+
+---
+
+## Database Security
+
+### SQLite Security
+
+- ✅ **File permissions** - Ensure only MyGarage container can access `.db` file
+- ✅ **Backup encryption** - Encrypt backup files before storing remotely
+- ⚠️ **No built-in encryption** - SQLite stores data in plain text
+
+### PostgreSQL Security
+
+**Strong Passwords**:
+```yaml
+environment:
+  POSTGRES_PASSWORD: "Use-Long-Random-Password-Here-32-Chars-Min"
+```
+
+**SSL/TLS Connections** (for remote PostgreSQL):
+
+```yaml
+environment:
+  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/mygarage?ssl=require
+```
+
+**Network Isolation** (Docker):
+
+```yaml
+networks:
+  mygarage-internal:
+    internal: true  # No external access
+
+services:
+  postgres:
+    networks:
+      - mygarage-internal  # Only accessible by MyGarage
+```
+
+**Restrict PostgreSQL Access** (`pg_hba.conf`):
+
+```
+# Only allow MyGarage container
+host    mygarage    mygarage    172.20.0.0/16    md5
+```
+
+---
+
+## Troubleshooting
+
+### "Database is locked" (SQLite)
+
+**Cause**: Multiple write operations attempted simultaneously
+
+**Fix**:
+1. Enable WAL mode (see Performance Optimization)
+2. Reduce concurrent users
+3. Migrate to PostgreSQL
+
+### "Connection refused" (PostgreSQL)
+
+**Cause**: PostgreSQL container not running or wrong hostname
+
+**Fix**:
+```bash
+# Check PostgreSQL container status
+docker ps | grep postgres
+
+# Check connection
+docker exec mygarage-postgres psql -U mygarage -c "SELECT 1;"
+
+# Verify hostname in DATABASE_URL matches container name
+```
+
+### "Authentication failed" (PostgreSQL)
+
+**Cause**: Wrong username/password in connection string
+
+**Fix**:
+1. Verify `POSTGRES_USER` and `POSTGRES_PASSWORD` in docker-compose.yml
+2. Ensure `MYGARAGE_DATABASE_URL` uses same credentials
+3. Reset PostgreSQL password:
+   ```bash
+   docker exec mygarage-postgres psql -U postgres -c "ALTER USER mygarage WITH PASSWORD 'new-password';"
+   ```
+
+### Slow Queries
+
+**SQLite**:
+- Run `VACUUM` and `ANALYZE`
+- Enable WAL mode
+- Consider migrating to PostgreSQL
+
+**PostgreSQL**:
+- Check indexes exist
+- Run `VACUUM ANALYZE`
+- Increase `shared_buffers` in postgresql.conf
+- Review slow query log
+
+---
+
+## Need Help?
+
+- **Database Errors** - See [Troubleshooting Guide](Troubleshooting.md#database-issues)
+- **Migration Questions** - [FAQ](FAQ.md#database-migration)
+- **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
+
+---
+
+**Next**: Configure [Reverse Proxy](Reverse-Proxy.md) or read [FAQ](FAQ.md).

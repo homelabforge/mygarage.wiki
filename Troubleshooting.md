@@ -1,0 +1,865 @@
+# Troubleshooting Guide
+
+Comprehensive troubleshooting for common MyGarage issues, organized by category.
+
+---
+
+## Table of Contents
+
+- [Installation Issues](#installation-issues)
+- [Authentication Problems](#authentication-problems)
+- [Database Issues](#database-issues)
+- [VIN Decoder Errors](#vin-decoder-errors)
+- [File Upload Problems](#file-upload-problems)
+- [OCR Issues](#ocr-issues)
+- [Reverse Proxy Problems](#reverse-proxy-problems)
+- [Performance Issues](#performance-issues)
+- [Fuel Tracking Problems](#fuel-tracking-problems)
+- [Docker Issues](#docker-issues)
+
+---
+
+## Installation Issues
+
+### Container Won't Start
+
+**Symptoms**:
+- `docker ps` doesn't show mygarage container
+- Container immediately stops after `docker-compose up -d`
+
+**Diagnosis**:
+```bash
+# Check container logs
+docker logs mygarage
+
+# Check container status
+docker ps -a | grep mygarage
+```
+
+**Common Causes & Solutions**:
+
+#### Port Already in Use
+
+**Error**: `Bind for 0.0.0.0:8686 failed: port is already allocated`
+
+**Fix**:
+```yaml
+# Change port in docker-compose.yml
+ports:
+  - "8687:8686"  # Use 8687 instead
+```
+
+Or find what's using port 8686:
+```bash
+sudo lsof -i :8686
+# Kill the process or change MyGarage port
+```
+
+#### Permission Errors
+
+**Error**: `Permission denied: '/data/mygarage.db'`
+
+**Fix**:
+```bash
+# Ensure data directory is writable
+chmod -R 755 ./data
+
+# Or change ownership to match container user (UID 1000)
+sudo chown -R 1000:1000 ./data
+```
+
+#### Database Connection Error (PostgreSQL)
+
+**Error**: `FATAL: password authentication failed for user "mygarage"`
+
+**Fix**:
+1. Verify `POSTGRES_PASSWORD` matches `MYGARAGE_DATABASE_URL`
+2. Ensure PostgreSQL container is running: `docker ps | grep postgres`
+3. Check PostgreSQL logs: `docker logs mygarage-postgres`
+4. Reset password:
+   ```bash
+   docker exec mygarage-postgres psql -U postgres -c "ALTER USER mygarage WITH PASSWORD 'new-password';"
+   ```
+
+### Cannot Access Web Interface
+
+**Symptoms**:
+- Container is running but http://localhost:8686 doesn't load
+- "Connection refused" error in browser
+
+**Diagnosis**:
+```bash
+# Verify container is running
+docker ps | grep mygarage
+
+# Check if MyGarage is listening
+curl http://localhost:8686/health
+
+# Check container logs for errors
+docker logs mygarage
+```
+
+**Solutions**:
+
+#### Firewall Blocking Port
+
+```bash
+# Allow port 8686 (Ubuntu/Debian)
+sudo ufw allow 8686/tcp
+
+# Allow port 8686 (CentOS/RHEL)
+sudo firewall-cmd --permanent --add-port=8686/tcp
+sudo firewall-cmd --reload
+```
+
+#### Wrong IP Address
+
+If accessing from another device:
+- Don't use `localhost` - use server IP (e.g., `http://192.168.1.100:8686`)
+- Verify server IP: `ip addr show` or `ifconfig`
+
+#### Docker Network Issue
+
+```bash
+# Restart Docker networking
+docker-compose down
+docker-compose up -d
+```
+
+### Database Migration Fails on Startup
+
+**Error**: `Alembic migration failed: ...`
+
+**Fix**:
+```bash
+# Stop MyGarage
+docker-compose stop mygarage
+
+# Backup database
+cp data/mygarage.db data/mygarage-backup.db
+
+# Reset migrations (DANGEROUS - only if backup exists)
+docker exec mygarage-dev python -c "from app.db import engine; Base.metadata.drop_all(engine)"
+
+# Restart (auto-runs migrations)
+docker-compose start mygarage
+```
+
+If problem persists, restore from backup and report issue on GitHub.
+
+---
+
+## Authentication Problems
+
+### Locked Out (Forgot Password)
+
+**Scenario**: Only user, forgot password, can't login
+
+**Solutions**:
+
+#### Option 1: Reset Database (Loses All Data)
+
+```bash
+docker-compose stop mygarage
+rm data/mygarage.db
+docker-compose start mygarage
+# Re-register at web interface
+```
+
+#### Option 2: Restore from Backup
+
+```bash
+docker-compose stop mygarage
+cp data/mygarage-backup.db data/mygarage.db
+docker-compose start mygarage
+```
+
+#### Option 3: Disable Auth Temporarily
+
+1. Visit **Settings → System**
+2. Change **Authentication Mode** to **None**
+3. Save settings (container will restart)
+4. Access interface and export data
+5. Re-enable authentication and import data
+
+### "Invalid Credentials" on Login
+
+**Cause**: Wrong email or password
+
+**Solutions**:
+- Verify email address (case-sensitive)
+- Check Caps Lock
+- Try password reset (if admin user exists)
+- Check container logs for rate limiting: `docker logs mygarage | grep "rate limit"`
+
+### Rate Limited (Too Many Login Attempts)
+
+**Error**: `429 Too Many Requests`
+
+**Cause**: 5+ failed login attempts in 1 minute
+
+**Fix**: Wait 15 minutes, then try again
+
+**Admin Override**:
+```bash
+# Restart container to reset rate limits
+docker restart mygarage
+```
+
+### OIDC Authentication Fails
+
+**Error**: `Invalid redirect URI`
+
+**Cause**: Redirect URI mismatch between MyGarage and OIDC provider
+
+**Fix**:
+1. Copy the **Redirect URI** from MyGarage (Settings → System → OIDC section)
+2. Add this exact URI to your OIDC provider's allowed redirect URIs
+3. Ensure you don't mix http/https
+4. The path should end with `/auth/oidc/callback`
+
+**Error**: `Email claim not found`
+
+**Cause**: OIDC provider not returning email
+
+**Fix**:
+1. Ensure `email` scope is requested
+2. Configure OIDC provider to include `email` in ID token claims
+3. Check OIDC provider documentation for claim configuration
+
+---
+
+## Database Issues
+
+### "Database is Locked" (SQLite)
+
+**Symptoms**:
+- Error: `database is locked`
+- Slow write operations
+- Timeouts on service record creation
+
+**Causes**:
+- Multiple write operations attempted simultaneously
+- Corrupted database
+- Insufficient resources
+
+**Immediate Fix**:
+```bash
+# Restart MyGarage
+docker restart mygarage
+```
+
+**Long-Term Solutions**:
+
+#### Enable WAL Mode
+```bash
+docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA journal_mode=WAL;"
+```
+
+#### Migrate to PostgreSQL
+See [Database Configuration - Migration](Database-Configuration.md#migrating-from-sqlite-to-postgresql).
+
+### Database Corruption
+
+**Symptoms**:
+- Errors mentioning "malformed" or "corrupt"
+- Missing data
+- Container crashes on startup
+
+**Diagnosis**:
+```bash
+# Check SQLite integrity
+docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
+```
+
+**If corrupted**:
+
+#### Option 1: Restore from Backup
+```bash
+docker-compose stop mygarage
+cp data/mygarage-backup.db data/mygarage.db
+docker-compose start mygarage
+```
+
+#### Option 2: Attempt Repair
+```bash
+# Dump to SQL
+docker exec mygarage sqlite3 /data/mygarage.db .dump > mygarage-dump.sql
+
+# Create new database from dump
+docker exec mygarage rm /data/mygarage.db
+docker exec mygarage sqlite3 /data/mygarage.db < mygarage-dump.sql
+```
+
+### PostgreSQL Connection Timeout
+
+**Error**: `could not connect to server: Connection timed out`
+
+**Diagnosis**:
+```bash
+# Check PostgreSQL is running
+docker ps | grep postgres
+
+# Test connection
+docker exec mygarage-postgres psql -U mygarage -c "SELECT 1;"
+
+# Check PostgreSQL logs
+docker logs mygarage-postgres
+```
+
+**Solutions**:
+
+#### PostgreSQL Not Started
+```bash
+docker-compose up -d postgres
+# Wait for PostgreSQL to fully start (check logs)
+docker-compose up -d mygarage
+```
+
+#### Wrong Hostname
+```yaml
+# Verify hostname matches container name
+environment:
+  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://user:pass@mygarage-postgres:5432/mygarage
+  #                                                        ^^^^^^^^^^^^^^^^
+  #                                                        Must match container name
+```
+
+#### Network Issue
+```bash
+# Ensure containers are on same network
+docker network inspect mygarage_default
+# Look for both containers
+```
+
+---
+
+## VIN Decoder Errors
+
+### "Invalid VIN" Error
+
+**Causes**:
+- VIN not 17 characters
+- VIN contains invalid characters (O, I, Q not allowed)
+- Incorrect VIN entered
+
+**Solution**:
+- Verify VIN from registration or door jamb sticker
+- VINs are always 17 characters (no spaces)
+- Letters O, I, Q are never used (to avoid confusion with 0, 1, Q)
+
+### "VIN Not Found in Database"
+
+**Causes**:
+- Non-US vehicle (NHTSA database is US-only)
+- Vehicle older than 1981 (pre-standardized VINs)
+- Commercial vehicle, RV, or motorcycle (limited data)
+
+**Solution**: Use manual entry instead of VIN decoder
+
+### VIN Decoder Returns Partial Data
+
+**Expected Behavior**: NHTSA database doesn't have complete data for all vehicles.
+
+**Solution**:
+- Fill in missing fields manually after decoding
+- Edit vehicle after creation to add trim, color, etc.
+
+### "VIN Decoder Service Unavailable"
+
+**Error**: `503 Service Unavailable` or timeout
+
+**Cause**: NHTSA vPIC API is down or slow
+
+**Solutions**:
+1. Wait 5-10 minutes and try again
+2. Use manual entry
+3. Check NHTSA API status: https://vpic.nhtsa.dot.gov/api/
+
+---
+
+## File Upload Problems
+
+### Upload Fails (No Error Message)
+
+**Diagnosis**:
+```bash
+# Check container logs
+docker logs mygarage | grep -i "upload\|error"
+
+# Check disk space
+df -h | grep /srv/raid0
+```
+
+**Common Causes**:
+
+#### File Too Large
+
+**Limits**:
+- Photos: 10MB
+- Documents (PDF): 25MB
+
+**Solution**: Compress file before uploading
+- Images: Use TinyPNG, ImageOptim, or similar
+- PDFs: Use Adobe Acrobat or online PDF compressor
+
+#### Disk Full
+
+**Error in logs**: `No space left on device`
+
+**Solution**:
+```bash
+# Check disk usage
+df -h
+
+# Clear Docker cache
+docker system prune -a --volumes
+
+# Move data to larger disk
+```
+
+#### Browser Timeout (Slow Connection)
+
+**Solution**:
+- Use wired connection instead of Wi-Fi
+- Compress files before uploading
+- Upload one file at a time
+
+### "Invalid File Type" Error
+
+**Cause**: Unsupported file extension
+
+**Supported Types**:
+- Photos: JPG, JPEG, PNG, WEBP
+- Documents: PDF, JPG, PNG
+- Receipts: PDF, JPG, PNG
+
+**Solution**: Convert file to supported format
+- .heic → .jpg (iOS photos)
+- .docx → .pdf (Word documents)
+- .tiff → .jpg or .pdf
+
+---
+
+## OCR Issues
+
+### OCR Not Extracting Text
+
+**Possible Causes**:
+
+#### Low Quality Scan
+
+**Solution**:
+- Re-scan at 300 DPI or higher
+- Ensure good lighting (no shadows, glare)
+- Use scanner instead of phone camera if possible
+- Keep document flat (not wrinkled or curved)
+
+#### Handwritten Document
+
+**Expected Behavior**: OCR is optimized for typed text, not handwriting
+
+**Solution**: Manually enter critical info in document description field
+
+#### Non-English Text
+
+**Current Limitation**: OCR is configured for English only
+
+**Workaround**: Manually enter text content
+
+### Extracted Text is Garbled
+
+**Causes**:
+- Poor scan quality
+- Faded thermal receipt paper
+- Low contrast (light text on light background)
+
+**Solutions**:
+- Increase scan contrast before uploading
+- Re-scan with higher resolution
+- Manually copy important info to notes
+
+### OCR Takes Too Long
+
+**Expected**: OCR can take 10-30 seconds for multi-page PDFs
+
+**If longer than 2 minutes**:
+```bash
+# Check CPU usage
+docker stats mygarage
+
+# If CPU is maxed, increase Docker resources
+# Docker Desktop → Settings → Resources → CPUs (increase to 2+)
+```
+
+---
+
+## Reverse Proxy Problems
+
+### "502 Bad Gateway" (Nginx/Caddy)
+
+**Cause**: Reverse proxy can't reach MyGarage
+
+**Diagnosis**:
+```bash
+# Verify MyGarage is running
+docker ps | grep mygarage
+
+# Test MyGarage health endpoint
+curl http://localhost:8686/health
+
+# Check reverse proxy logs
+sudo tail -f /var/log/nginx/error.log
+```
+
+**Solutions**:
+
+#### Wrong Upstream Address
+
+**Nginx**:
+```nginx
+# If MyGarage is Docker container on same host
+location / {
+    proxy_pass http://127.0.0.1:8686;  # NOT localhost:8686
+    # ...
+}
+
+# If using Docker networks
+location / {
+    proxy_pass http://mygarage:8686;  # Container name
+    # ...
+}
+```
+
+#### Network Isolation
+
+If reverse proxy is in Docker, ensure same network:
+```yaml
+networks:
+  - traefik-proxy  # Both reverse proxy and MyGarage must be on this network
+```
+
+### "Too Many Redirects" Loop
+
+**Cause**: Both reverse proxy and MyGarage forcing HTTPS redirects
+
+**Solution**: Ensure `X-Forwarded-Proto` header is set correctly
+
+**Nginx**:
+```nginx
+proxy_set_header X-Forwarded-Proto $scheme;
+```
+
+**Traefik**: Handled automatically
+
+### SSL Certificate Errors
+
+#### "Certificate not valid"
+
+**Cause**: Let's Encrypt certificate failed to generate
+
+**Diagnosis**:
+```bash
+# Check Certbot logs (Nginx)
+sudo cat /var/log/letsencrypt/letsencrypt.log
+
+# Check Traefik logs
+docker logs traefik
+```
+
+**Common Issues**:
+
+**Domain Not Resolving**:
+```bash
+# Verify DNS
+nslookup garage.example.com
+
+# Ensure A record points to your server IP
+```
+
+**Port 80 Not Open** (required for Let's Encrypt HTTP challenge):
+```bash
+sudo ufw allow 80/tcp
+```
+
+**Rate Limit Hit**:
+- Let's Encrypt allows 50 certs per domain per week
+- Use staging environment for testing
+- Wait 7 days for limit reset
+
+#### "NET::ERR_CERT_AUTHORITY_INVALID"
+
+**Cause**: Using Let's Encrypt staging certificates
+
+**Solution**: Switch to production:
+
+**Certbot**:
+```bash
+sudo certbot --nginx -d garage.example.com  # Remove --staging flag
+```
+
+**Traefik**:
+```yaml
+# Remove staging certificatesResolvers config
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      # caServer: https://acme-staging-v02.api.letsencrypt.org/directory  # Remove this line
+```
+
+---
+
+## Performance Issues
+
+### Slow Page Loads
+
+**Diagnosis**:
+```bash
+# Check resource usage
+docker stats mygarage
+
+# Check database size
+ls -lh data/mygarage.db
+```
+
+**Common Causes & Solutions**:
+
+#### Database Too Large (SQLite)
+
+**If > 500MB or > 10,000 records**:
+1. Vacuum database:
+   ```bash
+   docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
+   ```
+2. Migrate to PostgreSQL (see [Database Configuration](Database-Configuration.md))
+
+#### Low Docker Resources
+
+**Docker Desktop → Settings → Resources**:
+- CPU: Increase to 2+ cores
+- Memory: Increase to 1GB+
+
+#### Slow Disk (HDD)
+
+**Solution**: Move `/data` volume to SSD
+
+#### Too Many Photos/Documents
+
+**Solution**:
+- Compress photos before uploading
+- Delete old documents no longer needed
+- Archive old vehicles (moves data out of active queries)
+
+### High CPU Usage
+
+**Normal**: 5-15% idle, 20-40% during OCR processing
+
+**If consistently > 60%**:
+
+**Diagnosis**:
+```bash
+# Check what process is using CPU
+docker exec mygarage top
+```
+
+**Possible Causes**:
+- Runaway background job (check logs)
+- Resource-intensive query (check database)
+- Restart container: `docker restart mygarage`
+
+---
+
+## Fuel Tracking Problems
+
+### MPG Not Calculating
+
+**Cause**: Requires 2+ full tank fill-ups
+
+**Solution**:
+1. Verify first fill-up has "Full Tank?" checked
+2. Add second fill-up with "Full Tank?" checked
+3. MPG will calculate on second+ fill-up
+
+### MPG Seems Wrong
+
+**Too High** (e.g., 60 MPG on a truck):
+- Missed fill-up between entries (shows 2x distance on 1 tank)
+- Odometer entry error (typo)
+- Gallons entry error (half the actual amount)
+
+**Too Low** (e.g., 10 MPG on a sedan):
+- Partial fill marked as "Full Tank?"
+- Previous fill was partial (baseline inaccurate)
+- Odometer recorded incorrectly
+
+**Fix**: Edit recent fill-ups to correct data
+
+### Can't Add Fuel Entry
+
+**Error**: "Odometer reading must be greater than previous reading"
+
+**Cause**: New odometer is less than last recorded odometer
+
+**Solution**:
+- Verify current odometer reading is correct
+- Check last service record or fuel entry for previous odometer
+- If previous entry was wrong, edit it first
+
+---
+
+## Docker Issues
+
+### "Permission Denied" Errors
+
+**Error**: `permission denied: '/data/mygarage.db'`
+
+**Cause**: Data directory not writable by container user (UID 1000)
+
+**Solution**:
+```bash
+# Change ownership
+sudo chown -R 1000:1000 ./data
+
+# Or change permissions
+chmod -R 755 ./data
+```
+
+### Cannot Pull Docker Image
+
+**Error**: `Error response from daemon: Get https://ghcr.io/v2/: unauthorized`
+
+**Cause**: Docker not logged in (if using private registry)
+
+**Solution**:
+```bash
+# MyGarage is public - no login required
+docker pull ghcr.io/homelabforge/mygarage:latest
+
+# If still fails, check internet connection
+ping ghcr.io
+```
+
+### Docker Compose Command Not Found
+
+**Error**: `docker-compose: command not found`
+
+**Cause**: Docker Compose not installed
+
+**Solution**:
+```bash
+# Install Docker Compose (Linux)
+sudo apt install docker-compose
+
+# Or use `docker compose` (Compose V2)
+docker compose up -d
+```
+
+---
+
+## Getting More Help
+
+### Enable Debug Mode
+
+**Temporary Debug**:
+```yaml
+environment:
+  - MYGARAGE_DEBUG=true
+```
+
+Restart and check logs: `docker logs mygarage`
+
+**WARNING**: Debug mode:
+- Exposes detailed error messages (may leak internal paths)
+- Disables secure cookie flag (allows HTTP)
+- **Never enable in production**
+
+### Collect Diagnostic Information
+
+When reporting issues, include:
+
+```bash
+# MyGarage version
+docker inspect mygarage | grep "org.opencontainers.image.version"
+
+# Container logs (last 100 lines)
+docker logs --tail 100 mygarage
+
+# Container status
+docker ps -a | grep mygarage
+
+# Docker Compose config (redact secrets!)
+cat docker-compose.yml
+
+# System info
+uname -a
+docker --version
+```
+
+### Report Issues
+
+1. Search existing issues: [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
+2. If not found, create new issue: [Bug Report](https://github.com/homelabforge/mygarage/issues/new/choose)
+3. Include diagnostic info above
+
+---
+
+## Advanced Troubleshooting
+
+### Access MyGarage Container Shell
+
+```bash
+# Bash shell in running container
+docker exec -it mygarage bash
+
+# Check environment variables
+env | grep MYGARAGE
+
+# Check file permissions
+ls -la /data
+
+# Test database connection
+python3 -c "from app.db import engine; print(engine.execute('SELECT 1').scalar())"
+```
+
+### Reset MyGarage to Defaults
+
+**Complete Reset** (WARNING: Deletes all data):
+
+```bash
+# Stop and remove container
+docker-compose down
+
+# Delete data directory
+rm -rf ./data
+
+# Recreate
+mkdir ./data
+sudo chown 1000:1000 ./data
+
+# Start fresh
+docker-compose up -d
+```
+
+### Restore from Backup
+
+**SQLite**:
+```bash
+docker-compose stop mygarage
+cp data/mygarage-backup.db data/mygarage.db
+docker-compose start mygarage
+```
+
+**PostgreSQL**:
+```bash
+# Restore from SQL dump
+docker exec -i mygarage-postgres psql -U mygarage mygarage < backup.sql
+```
+
+---
+
+**Still Having Issues?**
+
+- **Community Help**: [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
+- **Check FAQ**: [FAQ](FAQ.md)
+- **Report Bugs**: [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
+- **Security Issues**: [Security Advisories](https://github.com/homelabforge/mygarage/security/advisories/new)

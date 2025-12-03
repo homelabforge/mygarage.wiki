@@ -1,1 +1,58 @@
-Welcome to the mygarage wiki!
+# MyGarage Wiki
+
+Welcome to the MyGarage documentation! MyGarage is a self-hosted vehicle maintenance tracker that helps you manage your vehicles, track maintenance history, monitor fuel economy, and store important documents—all without sending your data to third-party cloud services.
+
+## What is MyGarage?
+
+MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python FastAPI backend, React frontend), it combines powerful features with ease of deployment.
+
+### Key Features
+
+- **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
+- **Service Records** - Track all maintenance with attachments and reminders
+- **Fuel Tracking** - Log fill-ups and analyze fuel economy trends
+- **Document Management** - Store registration, insurance, and manuals with OCR
+- **Multi-Vehicle Support** - Manage cars, trucks, motorcycles, and RVs
+- **Multi-User Accounts** - Optional user management with OIDC/SSO support
+- **Self-Hosted** - Your data stays on your infrastructure
+
+## Getting Started
+
+📘 **New User?** Start with our [Quick Start Guide](Quick-Start.md)
+
+📦 **Installation Help?** See our [Installation Guide](Installation.md)
+
+🚗 **First Time Setup?** Follow our [First Time Setup Tutorial](First-Time-Setup.md)
+
+## User Guides
+
+- [Dashboard Overview](Dashboard.md) - Understanding your garage at a glance
+- [Managing Vehicles](Managing-Vehicles.md) - Adding and editing vehicles
+- [Service Records](Service-Records.md) - Tracking maintenance history
+- [Fuel Tracking](Fuel-Tracking.md) - Monitoring fuel economy
+- [Documents](Documents.md) - Storing and organizing vehicle documents
+
+## Configuration
+
+- [Authentication](Authentication.md) - Setting up user accounts and SSO
+- [Database Configuration](Database-Configuration.md) - SQLite vs PostgreSQL
+- [Reverse Proxy](Reverse-Proxy.md) - Traefik, Nginx, and Caddy setup
+
+## Help & Support
+
+- [FAQ](FAQ.md) - Frequently asked questions
+- [Troubleshooting](Troubleshooting.md) - Common issues and solutions
+- [GitHub Issues](https://github.com/homelabforge/mygarage/issues) - Report bugs or request features
+- [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) - Community support
+
+## Resources
+
+- **GitHub Repository**: [homelabforge/mygarage](https://github.com/homelabforge/mygarage)
+- **README**: [Main documentation](https://github.com/homelabforge/mygarage/blob/main/README.md)
+- **Security Policy**: [SECURITY.md](https://github.com/homelabforge/mygarage/blob/main/SECURITY.md)
+- **Contributing**: [CONTRIBUTING.md](https://github.com/homelabforge/mygarage/blob/main/CONTRIBUTING.md)
+- **Website**: [homelabforge.io/builds/mygarage](https://homelabforge.io/builds/mygarage/)
+
+---
+
+*MyGarage is open source software released under the MIT License.*
