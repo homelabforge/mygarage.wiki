@@ -4,7 +4,7 @@ Welcome to the MyGarage documentation! MyGarage is a self-hosted vehicle mainten
 
 ## What is MyGarage?
 
-MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python FastAPI backend, React frontend), it combines powerful features with ease of deployment.
+MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python 3.14 + FastAPI backend, React 19 + Bun 1.3.4 frontend), it combines powerful features with ease of deployment.
 
 ### Key Features
 
@@ -30,6 +30,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Managing Vehicles](Managing-Vehicles.md) - Adding and editing vehicles
 - [Service Records](Service-Records.md) - Tracking maintenance history
 - [Fuel Tracking](Fuel-Tracking.md) - Monitoring fuel economy
+- [Fifth Wheels & RVs](Fifth-Wheels-And-RVs.md) - Specialized tracking for recreational vehicles
 - [Documents](Documents.md) - Storing and organizing vehicle documents
 
 ## Configuration

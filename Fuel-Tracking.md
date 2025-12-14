@@ -149,13 +149,38 @@ MyGarage supports multiple fuel types:
 - **Diesel #2** - Standard diesel fuel
 - **Biodiesel (B5, B20)** - Renewable diesel blend
 
+### Propane (Fifth Wheels)
+
+- **Propane** - For fifth wheel vehicles only
+  - Tracked separately from regular fuel
+  - Dedicated propane tab (no fuel/odometer tabs for fifth wheels)
+  - Track bottle size, cost, price per unit, vendor
+  - No mileage tracking (fifth wheels don't have odometers)
+  - Analytics show propane spending trends and cost per gallon
+
+**How to Track Propane**:
+1. Add vehicle as type "FifthWheel"
+2. Navigate to vehicle detail page
+3. Click **"Propane"** tab (only visible for fifth wheels)
+4. Click **"Add Propane Fill"**
+5. Fill in:
+   - **Date** - When filled
+   - **Propane Gallons** - Bottle size (required)
+   - **Cost** - Total cost (required)
+   - **Price per Unit** - Auto-calculated or manual entry
+   - **Vendor** - Where you filled (optional)
+   - **Notes** - Any additional details
+6. Click **"Save"**
+
+**Note**: Fifth wheels and trailers do NOT have fuel or odometer tabs - they only track propane and spot rentals.
+
 ### Alternative Fuels
 
 **Coming Soon** ⏳:
 - **Electric (kWh)** - Planned for future release
 - **Hydrogen (kg)** - Planned for future release
 
-Currently, MyGarage supports gasoline, diesel, and propane tracking only.
+Currently, MyGarage supports gasoline, diesel, and propane tracking.
 
 **Tracking Different Fuel Types**:
 - Useful for flex-fuel vehicles (can use E85 or regular)
