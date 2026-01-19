@@ -1,6 +1,6 @@
 # First Time Setup
 
-Welcome to MyGarage! This guide walks you through your first login and helps you add your first vehicle, service record, and fuel entry.
+Welcome to MyGarage! This guide walks you through your first login and helps you add your first vehicle, service visit, and fuel entry.
 
 ---
 
@@ -102,32 +102,37 @@ If your VIN doesn't decode (older vehicles, motorcycles, etc.):
 
 ---
 
-## Adding Your First Service Record
+## Adding Your First Service Visit
 
 Once you've added a vehicle:
 
 1. Click on the vehicle card from the dashboard
 2. Go to the **"Service History"** tab
-3. Click **"Add Service Record"**
-4. Fill in the service details:
+3. Click **"Add Service"**
+4. Fill in the visit details:
    - **Service Date** - When was the service performed?
    - **Odometer Reading** - Current mileage
-   - **Service Type** - Oil Change, Tire Rotation, Inspection, etc.
-   - **Description** - "Mobil 1 synthetic 5W-30, replaced oil filter"
+   - **Vendor** - "Jiffy Lube", "DIY", or search for saved vendors
+5. Add line items (one per service performed):
+   - Click **"Add Line Item"**
+   - **Description** - "Oil change - Mobil 1 synthetic 5W-30"
+   - **Category** - Routine Maintenance
+   - **Service Type** - Oil Change
    - **Cost** - $45.99
-   - **Shop/Mechanic** - "Jiffy Lube" or "DIY"
-5. **Attach Receipt** (optional):
-   - Click "Upload Document"
+6. Add tax and fees (optional):
+   - Tax Amount, Shop Supplies, Misc Fees
+7. **Attach Receipt** (optional):
+   - Click "Upload" in Attachments section
    - Select photo or PDF of receipt
    - MyGarage will auto-extract text via OCR
-6. Click **"Save Record"**
+8. Click **"Save"**
 
-### Service Record Best Practices
+### Service Visit Best Practices
 
 - **Be consistent with odometer readings** - This helps track mileage trends
 - **Attach receipts** - Useful for warranty claims and resale value
-- **Use descriptive titles** - "Oil Change - Mobil 1 Synthetic" vs just "Oil Change"
-- **Set reminders** - MyGarage can remind you when the next service is due
+- **Include all line items** - Match your receipt for accurate totals
+- **Set up maintenance schedule** - MyGarage can remind you when service is due
 
 ---
 
@@ -172,7 +177,7 @@ After adding your vehicle, the dashboard displays:
 ### Statistics Overview
 
 - **Total Vehicles** - Number of vehicles tracked
-- **Total Service Records** - All maintenance across all vehicles
+- **Total Service Visits** - All maintenance across all vehicles
 - **Total Spent** - Sum of all service costs and fuel
 - **Average MPG** - Across all vehicles (if tracking fuel)
 
@@ -241,4 +246,4 @@ Now that you've set up your first vehicle, explore these features:
 
 ---
 
-**Next**: Learn more about [Managing Vehicles](Managing-Vehicles.md) or dive into [Service Records](Service-Records.md).
+**Next**: Learn more about [Managing Vehicles](Managing-Vehicles.md) or dive into [Service Visits](Service-Records.md).

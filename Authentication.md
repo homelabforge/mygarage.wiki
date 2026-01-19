@@ -493,7 +493,7 @@ Built-in rate limits:
 - **Vehicles**: Shared (all family members see all vehicles)
 - **Setup**: Each family member has own account, all vehicles shared
 
-### Small Business Fleet
+### Small Business Garage
 
 - **Mode**: Local or OIDC authentication
 - **Users**: 5-20 employees
@@ -504,7 +504,7 @@ Built-in rate limits:
 
 - **Mode**: OIDC with Okta/Azure AD
 - **Users**: 50+ employees
-- **Vehicles**: Role-based access (fleet managers see all, drivers see assigned)
+- **Vehicles**: Role-based access (garage admins see all, users see assigned)
 - **Setup**: OIDC groups mapped to admin/user roles
 
 ---

@@ -207,12 +207,12 @@ Yes. Settings → Export Data supports:
 
 **Use SQLite** (default) if:
 - Single user or small family (< 5 users)
-- Small fleet (< 10 vehicles)
+- Small garage (< 10 vehicles)
 - Homelab deployment
 
 **Use PostgreSQL** if:
 - Multi-user (10+ users)
-- Large fleet (50+ vehicles)
+- Large garage (50+ vehicles)
 - High traffic (hundreds of requests/day)
 
 See [Database Configuration](Database-Configuration.md) for details.

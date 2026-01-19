@@ -239,7 +239,7 @@ Sort dashboard vehicle cards by:
 
 ## Multi-Vehicle Comparison
 
-Compare metrics across your fleet:
+Compare metrics across your garage:
 
 1. Go to **Analytics → Vehicle Comparison**
 2. Select 2-4 vehicles to compare

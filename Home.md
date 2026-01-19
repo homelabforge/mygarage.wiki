@@ -9,7 +9,9 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 ### Key Features
 
 - **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
-- **Service Records** - Track all maintenance with attachments and reminders
+- **Service Visits** - Track maintenance with line items, tax/fees, and attachments
+- **Maintenance Scheduling** - Proactive maintenance tracking with due date/mileage alerts
+- **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
 - **Fuel Tracking** - Log fill-ups and analyze fuel economy trends
 - **Document Management** - Store registration, insurance, and manuals with OCR
 - **Multi-Vehicle Support** - Manage cars, trucks, motorcycles, and RVs
@@ -28,7 +30,8 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 
 - [Dashboard Overview](Dashboard.md) - Understanding your garage at a glance
 - [Managing Vehicles](Managing-Vehicles.md) - Adding and editing vehicles
-- [Service Records](Service-Records.md) - Tracking maintenance history
+- [Service Visits](Service-Records.md) - Tracking maintenance history
+- [POI Finder](POI-Finder.md) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking.md) - Monitoring fuel economy
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs.md) - Specialized tracking for recreational vehicles
 - [Documents](Documents.md) - Storing and organizing vehicle documents

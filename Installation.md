@@ -112,7 +112,7 @@ Replace `user`, `password`, and `postgres-host` with your PostgreSQL credentials
 ### Prerequisites
 
 - Python 3.14 or higher
-- Node.js 18 or higher
+- Bun 1.3.4 or higher ([Install guide](https://bun.sh/docs/installation))
 - Git
 
 ### Backend Setup
@@ -140,13 +140,13 @@ python app/main.py  # Auto-runs migrations on first start
 cd mygarage/frontend
 
 # Install dependencies
-npm install
+bun install
 
 # Build for production
-npm run build
+bun run build
 
 # Or run development server
-npm run dev
+bun dev
 ```
 
 ### Running in Production

@@ -78,10 +78,10 @@ After accessing MyGarage for the first time:
    - Enter VIN (auto-fills details) or add manually
    - Upload a photo (optional)
 
-3. **Add a Service Record** (optional)
+3. **Add a Service Visit** (optional)
    - Navigate to your vehicle
    - Click Service History → Add Service
-   - Record recent maintenance
+   - Record recent maintenance with line items
 
 4. **Add a Fuel Entry** (optional)
    - Navigate to your vehicle

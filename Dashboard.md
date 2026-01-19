@@ -22,8 +22,8 @@ Located at the top of the dashboard, this section displays aggregate metrics:
 - Count of all vehicles in your garage
 - Click to view full vehicle list
 
-### Total Service Records
-- Sum of all maintenance records across all vehicles
+### Total Service Visits
+- Sum of all service visits across all vehicles
 - Includes oil changes, repairs, inspections, tire rotations, etc.
 - Click to view all service history
 
@@ -33,7 +33,7 @@ Located at the top of the dashboard, this section displays aggregate metrics:
 - Useful for budgeting and tax purposes
 
 ### Average Fuel Economy
-- Fleet-wide MPG average (if tracking fuel)
+- Garage-wide MPG average (if tracking fuel)
 - Only vehicles with 2+ fill-ups contribute to this metric
 - Updates automatically with each new fuel entry
 
@@ -103,10 +103,10 @@ Located at the bottom of the dashboard, this section shows a chronological timel
 
 ### Event Types
 
-**Service Records** (🔧):
-- Date, vehicle, service type
-- Cost and odometer reading
-- Click to view full service details
+**Service Visits** (🔧):
+- Date, vehicle, vendor, service types
+- Total cost and odometer reading
+- Click to view full visit details
 
 **Fuel Fill-Ups** (⛽):
 - Date, vehicle, gallons, cost
@@ -201,7 +201,7 @@ Set your preferred default dashboard view:
 
 The **floating action button** (bottom-right, + icon) provides quick access to:
 - Add Vehicle
-- Add Service Record
+- Add Service Visit
 - Add Fuel Entry
 - Add Reminder
 - Upload Document
@@ -272,4 +272,4 @@ For optimal dashboard performance:
 
 ---
 
-**Next**: Learn about [Managing Vehicles](Managing-Vehicles.md) or explore [Service Records](Service-Records.md).
+**Next**: Learn about [Managing Vehicles](Managing-Vehicles.md) or explore [Service Visits](Service-Records.md).

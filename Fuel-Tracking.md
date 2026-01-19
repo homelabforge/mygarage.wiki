@@ -29,7 +29,7 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
    - **Price per Gallon** - Cost per unit (auto-calculates total)
    - **Total Cost** - Total amount paid (manual override)
    - **Gas Station** - Where you filled up
-   - **Fuel Grade** - Regular, Mid-Grade, Premium, Diesel, E85, Electric
+   - **Fuel Grade** - Regular, Mid-Grade, Premium, Diesel, E85
 4. Click **"Save"**
 
 MyGarage automatically calculates:
@@ -149,19 +149,18 @@ MyGarage supports multiple fuel types:
 - **Diesel #2** - Standard diesel fuel
 - **Biodiesel (B5, B20)** - Renewable diesel blend
 
-### Propane (Fifth Wheels)
+### Propane (Fifth Wheels & RVs)
 
-- **Propane** - For fifth wheel vehicles only
+- **Propane** - For fifth wheel and RV vehicles
   - Tracked separately from regular fuel
-  - Dedicated propane tab (no fuel/odometer tabs for fifth wheels)
+  - Dedicated propane tab (visible for RVs and Fifth Wheels)
   - Track bottle size, cost, price per unit, vendor
-  - No mileage tracking (fifth wheels don't have odometers)
   - Analytics show propane spending trends and cost per gallon
 
 **How to Track Propane**:
-1. Add vehicle as type "FifthWheel"
+1. Add vehicle as type "RV" or "FifthWheel"
 2. Navigate to vehicle detail page
-3. Click **"Propane"** tab (only visible for fifth wheels)
+3. Click **"Propane"** tab (only visible for RVs and fifth wheels)
 4. Click **"Add Propane Fill"**
 5. Fill in:
    - **Date** - When filled
@@ -172,15 +171,48 @@ MyGarage supports multiple fuel types:
    - **Notes** - Any additional details
 6. Click **"Save"**
 
-**Note**: Fifth wheels and trailers do NOT have fuel or odometer tabs - they only track propane and spot rentals.
+**Note**: RVs can track both motor fuel (diesel/gasoline) AND propane separately. Fifth wheels only track propane (no motor fuel or odometer).
+
+### Electric Vehicles (EVs)
+
+MyGarage now supports **Electric** and **Hybrid** vehicles with smart charging tracking:
+
+**Supported Vehicle Types**:
+- **Electric** - Pure electric vehicles (track kWh only)
+- **Hybrid** - Plug-in hybrids (track both gallons AND kWh)
+
+**How to Track EV Charging**:
+1. Add vehicle as type "Electric" or "Hybrid"
+2. Navigate to vehicle detail page
+3. Click **"Fuel"** tab (shows smart form based on vehicle type)
+4. Click **"Add Fuel/Charging Record"**
+5. Fill in required fields:
+   - **Date** - When you charged
+   - **Odometer Reading** - Current mileage (required for efficiency calculations)
+   - **kWh Added** - Energy charged (required for electric vehicles)
+   - **Gallons** - For hybrid vehicles only (optional for pure electric)
+6. Add optional pricing:
+   - **Price per kWh** - Cost per kilowatt-hour (e.g., $0.12)
+   - **Total Cost** - Total amount paid (auto-calculated from kWh × price)
+7. Click **"Save"**
+
+**Smart Form Behavior**:
+- **Electric vehicles**: Form shows kWh field only (hides gallons, full tank checkbox, hauling checkbox)
+- **Hybrid vehicles**: Form shows BOTH gallons and kWh fields (track gas and electric usage)
+- **Form auto-calculates**: Total cost from kWh × price per kWh
+
+**EV Analytics**:
+- **kWh/100mi** - Energy efficiency (replaces MPG for electric vehicles)
+- **Charging costs** - Total spent on electricity vs gasoline (for hybrids)
+- **Cost per mile** - Operating cost for electric driving
+- **Monthly trends** - Visualize charging patterns and costs
 
 ### Alternative Fuels
 
 **Coming Soon** ⏳:
-- **Electric (kWh)** - Planned for future release
 - **Hydrogen (kg)** - Planned for future release
 
-Currently, MyGarage supports gasoline, diesel, and propane tracking.
+Currently, MyGarage supports gasoline, diesel, propane, and electric (kWh) tracking.
 
 **Tracking Different Fuel Types**:
 - Useful for flex-fuel vehicles (can use E85 or regular)

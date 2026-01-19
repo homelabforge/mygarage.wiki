@@ -149,6 +149,172 @@ If problem persists, restore from backup and report issue on GitHub.
 
 ---
 
+## Bun Development Issues
+
+> **Note**: MyGarage frontend uses Bun 1.3.4 as of version 2.14.3. These troubleshooting steps apply to local development only.
+
+### "Command not found: bun"
+
+**Symptoms**:
+- `bun: command not found` when trying to run `bun install` or `bun dev`
+
+**Fix**:
+```bash
+# Install Bun
+curl -fsSL https://bun.sh/install | bash
+
+# Reload shell
+source ~/.bashrc  # or ~/.zshrc
+
+# Verify installation
+bun --version  # Should show 1.3.4 or higher
+```
+
+### "lockfile out of sync"
+
+**Error**: `error: lockfile had changes, but lockfile is frozen`
+
+**Fix**:
+```bash
+# Regenerate lockfile
+rm bun.lock
+bun install
+
+# Or force install (if you know dependencies haven't changed)
+bun install --force
+```
+
+### "Module not found" Errors
+
+**Symptoms**:
+- Import errors after `bun install`
+- Missing dependencies in node_modules
+
+**Fix**:
+```bash
+# Clean install
+cd frontend
+rm -rf node_modules bun.lock
+bun install
+
+# If still failing, check package.json for typos
+```
+
+### HMR Not Working in Development
+
+**Symptoms**:
+- Changes to React components don't update in browser
+- Have to manually refresh to see changes
+
+**Diagnosis**:
+```bash
+# Check if Vite dev server is running
+curl http://localhost:3000
+```
+
+**Fixes**:
+
+**1. Clear Vite cache**:
+```bash
+rm -rf node_modules/.vite
+bun dev
+```
+
+**2. Hard refresh browser**:
+- Chrome/Firefox/Edge: `Ctrl+Shift+R` (Windows/Linux) or `Cmd+Shift+R` (Mac)
+- Safari: `Cmd+Option+R`
+
+**3. Restart dev server**:
+```bash
+# Stop server (Ctrl+C), then:
+bun dev
+```
+
+**4. Check browser console**:
+- Open DevTools (F12)
+- Look for WebSocket connection errors
+- HMR uses WebSocket on `ws://localhost:3000`
+
+**5. Firewall/proxy issues**:
+```bash
+# Try disabling browser extensions
+# Check if firewall is blocking WebSocket connections
+```
+
+### Build Fails
+
+**Error**: Various TypeScript or build errors
+
+**Fix**:
+```bash
+# Clear cache and rebuild
+cd frontend
+rm -rf dist node_modules/.vite
+bun install
+bun run build
+
+# Check for type errors
+bun run type-check
+
+# Check for lint errors
+bun run lint
+```
+
+### Tests Failing
+
+**Error**: Vitest tests fail unexpectedly
+
+**Fix**:
+```bash
+# Run tests with verbose output
+bun test --run --reporter=verbose
+
+# Run specific test file
+bun test src/components/VehicleCard.test.tsx
+
+# Clear test cache
+rm -rf node_modules/.vitest
+bun test
+```
+
+### Slow Performance
+
+**Symptoms**:
+- `bun install` taking >30 seconds
+- `bun dev` slow to start
+- Build times >10 seconds
+
+**Diagnosis**:
+```bash
+# Check Bun version (should be 1.3.4+)
+bun --version
+
+# Check disk space
+df -h
+
+# Check if antivirus is scanning node_modules
+```
+
+**Fixes**:
+1. Upgrade Bun to latest: `bun upgrade`
+2. Exclude `node_modules` from antivirus scans
+3. Use SSD instead of HDD for development
+4. Close resource-intensive applications
+
+### Wrong Node.js Version Error
+
+**Error**: `error: This project uses Bun, not Node.js`
+
+**Cause**: Trying to use `npm` or `node` commands
+
+**Fix**:
+- Use `bun install` instead of `npm install`
+- Use `bun dev` instead of `npm run dev`
+- Use `bun test` instead of `npm test`
+- See [DEVELOPMENT.md](../../DEVELOPMENT.md) for full command reference
+
+---
+
 ## Authentication Problems
 
 ### Locked Out (Forgot Password)

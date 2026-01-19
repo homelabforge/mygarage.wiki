@@ -10,12 +10,12 @@ MyGarage provides specialized tracking for different types of recreational vehic
 
 | Vehicle Type | Fuel Tab | Odometer Tab | Propane Tab | Spot Rentals |
 |--------------|----------|--------------|-------------|--------------|
-| **RV (Motorized)** | ✅ Yes | ✅ Yes | ❌ No | ✅ Yes |
+| **RV (Motorized)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Fifth Wheel** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
 | **Trailer** | ❌ No | ❌ No | ❌ No | ✅ Yes |
 
 **Why Different Tracking?**
-- **RVs are motorized** - Have engines and odometers, track like regular vehicles
+- **RVs are motorized** - Have engines and odometers, track like regular vehicles. Also have propane systems for heating/cooking
 - **Fifth wheels are towed** - No odometer, propane-only tracking prevents inaccurate hand-tracking
 - **Trailers are towed** - No fuel, no odometer, only service records and spot rentals
 
@@ -52,15 +52,15 @@ After adding, you'll see specialized tabs:
 
 ### Why Propane-Only Tracking?
 
-Fifth wheels don't have fuel tanks or odometers. Tracking propane separately:
-- ✅ Prevents confusion with vehicle fuel
+Both RVs and fifth wheels use propane for appliances, heating, and cooking. Tracking propane separately:
+- ✅ Prevents confusion with vehicle fuel (for RVs with diesel/gas engines)
 - ✅ Accurately tracks propane costs
-- ✅ No mileage required (fifth wheels are towed)
+- ✅ No mileage required for propane fills
 - ✅ Shows propane spending trends in analytics
 
 ### Adding Propane Fills
 
-1. Go to fifth wheel detail page
+1. Go to RV or fifth wheel detail page
 2. Click **"Propane"** tab
 3. Click **"Add Propane Fill"**
 4. Fill in required fields:
@@ -168,11 +168,13 @@ View rental spending trends in **Analytics** page:
 - ✅ Fuel tracking (diesel or gasoline)
 - ✅ Odometer tracking (mileage-based)
 - ✅ MPG calculations (fuel economy)
+- ✅ Propane tracking (for appliances, heating, cooking)
 - ✅ Service records (engine, transmission, chassis)
 - ✅ Spot rentals (when parked long-term)
 
 **RV Advantages**:
 - Complete fuel economy analysis
+- Separate propane tracking for RV systems
 - Mileage-based service reminders
 - Cost per mile calculations
 - Detect mechanical issues via MPG drops

@@ -22,7 +22,7 @@ MyGarage supports two database backends:
 - **File-based database** - No separate database server required
 - **Zero configuration** - Works out of the box
 - **Lightweight** - Single `.db` file
-- **Best for**: Single-user deployments, small fleets (<5 vehicles), low traffic
+- **Best for**: Single-user deployments, small garages (<5 vehicles), low traffic
 
 ### Default Configuration
 
@@ -57,13 +57,13 @@ volumes:
 
 ✅ **Recommended**:
 - Single user or family (2-4 users)
-- Small vehicle fleet (1-10 vehicles)
+- Small vehicle garage (1-10 vehicles)
 - Low traffic (< 100 requests/day)
 - Homelab/personal use
 
 ❌ **Not Recommended**:
 - 10+ concurrent users
-- Large fleet (50+ vehicles)
+- Large garage (50+ vehicles)
 - High traffic (thousands of requests/day)
 - Enterprise deployments
 
@@ -76,7 +76,7 @@ volumes:
 - **Client-server database** - Separate database container/server
 - **Highly scalable** - Supports thousands of concurrent users
 - **Advanced features** - Full-text search, JSON indexing, connection pooling
-- **Best for**: Multi-user deployments, large fleets, production environments
+- **Best for**: Multi-user deployments, large garages, production environments
 
 ### PostgreSQL Advantages
 
