@@ -15,7 +15,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Fuel Tracking** - Log fill-ups and analyze fuel economy trends
 - **Document Management** - Store registration, insurance, and manuals with OCR
 - **Multi-Vehicle Support** - Manage cars, trucks, motorcycles, and RVs
-- **Multi-User Accounts** - Optional user management with OIDC/SSO support
+- **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
 - **Self-Hosted** - Your data stays on your infrastructure
 
 ## Getting Started
@@ -33,8 +33,10 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Service Visits](Service-Records.md) - Tracking maintenance history
 - [POI Finder](POI-Finder.md) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking.md) - Monitoring fuel economy
+- [LiveLink](LiveLink.md) - Real-time OBD2 telemetry with WiCAN devices
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs.md) - Specialized tracking for recreational vehicles
 - [Documents](Documents.md) - Storing and organizing vehicle documents
+- [Family Multi-User](Family-Multi-User.md) - Vehicle sharing, transfers, and family dashboard
 
 ## Configuration
 

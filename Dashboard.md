@@ -85,15 +85,20 @@ Each vehicle card includes quick action buttons:
 - **View Details** - Open full vehicle page
 - **Edit Vehicle** - Modify vehicle information
 
-### Card Sorting
+### Card Sorting and Filtering
 
-Sort vehicle cards by:
+**Sort** vehicle cards by:
 - **Name** (alphabetical)
-- **Last Service** (most recent first)
-- **Odometer** (highest mileage first)
-- **Fuel Economy** (best MPG first)
+- **Newest First** (by model year)
+- **Oldest First** (by model year)
+- **By Reminders** (most overdue/upcoming first)
 
-Change sort order via the dropdown menu above vehicle cards.
+**Filter** by ownership (if you have shared vehicles):
+- **All Vehicles** - Show everything
+- **My Vehicles** - Only vehicles you own
+- **Shared With Me** - Only vehicles shared by others
+
+Change sort and filter options via the dropdown menus above vehicle cards.
 
 ---
 
@@ -226,8 +231,24 @@ If using **local authentication** or **OIDC** mode:
 
 - Each user sees their own dashboard
 - Admin users can view all vehicles
-- Standard users only see assigned vehicles
-- Shared vehicles appear on all assigned user dashboards
+- Standard users only see owned and shared vehicles
+- Shared vehicles display a blue **"Shared"** badge with tooltip showing who shared and permission level
+
+### Shared Vehicle Filter
+
+When you have vehicles shared with you, a filter dropdown appears:
+- **All Vehicles** - Show both owned and shared
+- **My Vehicles** - Show only vehicles you own
+- **Shared With Me** - Show only vehicles shared by others
+
+### Family Dashboard (Admin)
+
+Admins can access the **Family Dashboard** for a unified view of all family members' vehicles:
+- Navigate to **Family** in the menu
+- See all members with their vehicles and reminder counts
+- Manage which members appear on the dashboard
+
+See [Family Multi-User](Family-Multi-User.md) for complete details.
 
 Configure user access in **Settings → Users** (admin only).
 

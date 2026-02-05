@@ -15,6 +15,7 @@ Comprehensive troubleshooting for common MyGarage issues, organized by category.
 - [Reverse Proxy Problems](#reverse-proxy-problems)
 - [Performance Issues](#performance-issues)
 - [Fuel Tracking Problems](#fuel-tracking-problems)
+- [LiveLink Issues](#livelink-issues)
 - [Docker Issues](#docker-issues)
 
 ---
@@ -870,6 +871,325 @@ docker exec mygarage top
 - Verify current odometer reading is correct
 - Check last service record or fuel entry for previous odometer
 - If previous entry was wrong, edit it first
+
+---
+
+## LiveLink Issues
+
+### Device Not Discovered
+
+**Symptoms**:
+- WiCAN configured but not appearing in MyGarage
+- Device list shows no unlinked devices
+
+**Diagnosis**:
+```bash
+# Check MyGarage logs for LiveLink messages
+docker logs mygarage 2>&1 | grep -i "livelink\|wican\|ingest"
+
+# Test ingestion endpoint directly
+curl -X POST https://mygarage.local/api/v1/livelink/ingest \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"autopid_data":{"TEST":1},"config":{},"status":{"device_id":"test123"}}'
+```
+
+**Solutions**:
+
+#### Token Mismatch
+
+**Cause**: WiCAN token doesn't match MyGarage token
+
+**Fix**:
+1. Go to Settings → Integrations → LiveLink → Configure
+2. Copy the exact API token (click reveal, then copy)
+3. In WiCAN web UI, set Authorization header to `Bearer YOUR_TOKEN` (include "Bearer " prefix)
+
+#### Incorrect Endpoint URL
+
+**Cause**: WiCAN sending to wrong URL
+
+**Fix**:
+- Verify URL: `https://your-domain/api/v1/livelink/ingest`
+- Include `/api/v1/livelink/ingest` path
+- Use HTTPS if reverse proxy requires it
+- Check for trailing slashes
+
+#### Network Connectivity
+
+**Cause**: WiCAN can't reach MyGarage
+
+**Fix**:
+- Verify WiCAN is connected to WiFi (check device web UI)
+- Ensure WiCAN and MyGarage are on same network (or properly routed)
+- Check firewall rules allow WiCAN to reach MyGarage port
+- Test: `curl http://mygarage-ip:8686/health` from WiCAN network segment
+
+#### LiveLink Disabled
+
+**Cause**: LiveLink integration turned off
+
+**Fix**:
+- Go to Settings → Integrations
+- Ensure LiveLink is enabled (toggle on)
+
+### No Telemetry Data
+
+**Symptoms**:
+- Device discovered but no gauges/data on LiveLink tab
+- Charts show no data points
+
+**Diagnosis**:
+```bash
+# Check for telemetry processing
+docker logs mygarage 2>&1 | grep -i "telemetry\|stored"
+
+# Check database for telemetry entries
+docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicle_telemetry;"
+```
+
+**Solutions**:
+
+#### Device Not Linked to Vehicle
+
+**Cause**: Telemetry only stored for linked devices
+
+**Fix**:
+1. Go to Settings → Integrations → LiveLink → Configure
+2. Find the device in the Devices section
+3. Use the vehicle dropdown to link it to a vehicle
+
+#### AutoPID Not Configured
+
+**Cause**: WiCAN not polling any PIDs
+
+**Fix**:
+1. Access WiCAN web UI
+2. Go to AutoPID configuration
+3. Add PIDs to poll (use vehicle profile or custom PIDs)
+4. Save and reboot WiCAN
+
+#### Raw CAN Frames Instead of Decoded Data
+
+**Cause**: WiCAN publishing raw CAN frames instead of decoded telemetry
+
+**Expected format** (decoded):
+```json
+{"odometer": 87458.0, "engine coolant temperature": 91.5}
+```
+
+**Wrong format** (raw):
+```json
+{"bus":"0","type":"rx","frame":[{"id":631,"dlc":8,"data":"FF0000010000AAA7"}]}
+```
+
+**Fix**:
+- In WiCAN AutoPID settings, ensure MQTT/HTTP output uses decoded format
+- Check WiCAN documentation for your firmware version
+
+#### Device Disabled
+
+**Cause**: Device is disabled in MyGarage
+
+**Fix**:
+- Go to Settings → Integrations → LiveLink → Configure
+- Find the device and ensure "Enabled" toggle is on
+
+### MQTT Connection Failed
+
+**Symptoms**:
+- MQTT status shows "error" or "disconnected"
+- Test Connection fails
+
+**Diagnosis**:
+```bash
+# Check if broker is reachable
+nc -zv 10.10.1.11 1883
+
+# Check MyGarage logs for MQTT errors
+docker logs mygarage 2>&1 | grep -i "mqtt"
+
+# Check broker logs (if using Mosquitto)
+docker logs mosquitto
+```
+
+**Solutions**:
+
+#### Broker Not Running
+
+**Fix**:
+```bash
+docker ps | grep mosquitto
+# If not running:
+docker start mosquitto
+```
+
+#### Wrong Host/Port
+
+**Fix**:
+- Verify broker IP address is correct
+- Default port is 1883 (or 8883 for TLS)
+- Use IP address instead of hostname if DNS isn't working
+
+#### Authentication Failed
+
+**Cause**: Broker requires username/password
+
+**Fix**:
+1. In LiveLink MQTT settings, enter username and password
+2. Verify credentials match broker configuration
+3. Click Test Connection to verify
+
+#### Firewall Blocking Port
+
+**Fix**:
+```bash
+# Allow MQTT port
+sudo ufw allow 1883/tcp
+```
+
+#### TLS Mismatch
+
+**Cause**: Broker requires TLS but MyGarage not configured for it (or vice versa)
+
+**Fix**:
+- Match TLS setting to broker configuration
+- If broker requires TLS, enable "Use TLS" in MyGarage
+- If broker doesn't support TLS, disable "Use TLS"
+
+### Phantom Devices
+
+**Symptoms**:
+- Unknown device IDs appear that you don't recognize
+- Devices with similar-but-wrong IDs to your actual device
+
+**Cause**: MQTT brokers retain messages. When MyGarage subscribes, it receives old retained messages from devices that previously published to the broker.
+
+**Solution**:
+
+```bash
+# Stop Mosquitto
+docker stop mosquitto
+
+# Remove persistence database
+docker run --rm -v /path/to/mosquitto/data:/data alpine rm /data/mosquitto.db
+
+# Start Mosquitto
+docker start mosquitto
+
+# Delete phantom devices from MyGarage
+# Go to Settings → Integrations → LiveLink → Configure → Devices
+# Delete the phantom device entries
+```
+
+**Prevention**: If switching WiCAN devices or testing different configurations, clear retained messages before connecting new devices.
+
+### Drive Sessions Not Recording
+
+**Symptoms**:
+- Vehicle runs but no drive sessions created
+- Sessions show as one long session
+
+**Diagnosis**:
+```bash
+# Check for session events
+docker logs mygarage 2>&1 | grep -i "session"
+
+# Check ECU status in database
+docker exec mygarage sqlite3 /data/mygarage.db \
+  "SELECT device_id, ecu_status, last_seen FROM livelink_devices;"
+```
+
+**Solutions**:
+
+#### ECU Status Not Changing
+
+**Cause**: WiCAN not reporting ECU online/offline transitions
+
+**Fix**:
+- Verify WiCAN AutoPID includes status reporting
+- Check WiCAN firmware is v4.40+
+- For MQTT: Ensure `{prefix}/{device_id}/can/status` topic is being published
+
+#### Session Timeout Too Short/Long
+
+**Cause**: Default 5-minute timeout may not match your use case
+
+**Fix**:
+- Sessions end when ECU goes offline OR after 5 minutes of no data
+- If vehicle idles without data, session may timeout incorrectly
+- Check LiveLink settings for timeout configuration
+
+### Odometer Not Syncing
+
+**Symptoms**:
+- Telemetry working but odometer not updating
+- No LiveLink badge on odometer entries
+
+**Causes**:
+
+#### Vehicle Doesn't Support Odometer PID
+
+**Reality**: Many vehicles don't expose odometer via standard OBD2 PID (0xA6)
+
+**Fix**:
+1. Search for manufacturer-specific odometer PIDs for your vehicle
+2. Add custom PID to WiCAN AutoPID configuration
+3. Some vehicles require proprietary PIDs (Honda, Mitsubishi, etc.)
+
+#### Odometer PID Not Configured
+
+**Fix**:
+1. Check WiCAN AutoPID configuration
+2. Add odometer PID if not present
+3. Vehicle profiles may or may not include odometer
+
+#### Device Not Linked
+
+**Cause**: Odometer sync requires device linked to vehicle
+
+**Fix**: Link device to vehicle in LiveLink settings
+
+### Alerts Not Sending
+
+**Symptoms**:
+- Threshold exceeded but no ntfy notification
+- Device offline but no alert
+
+**Diagnosis**:
+```bash
+# Check ntfy connectivity
+curl -d "test" https://ntfy.local/mygarage
+
+# Check alert settings
+docker logs mygarage 2>&1 | grep -i "alert\|ntfy"
+```
+
+**Solutions**:
+
+#### ntfy Not Configured
+
+**Fix**:
+- Verify ntfy server is running
+- Check Settings → Notifications for ntfy configuration
+
+#### Alert Cooldown Active
+
+**Cause**: 30-minute cooldown prevents repeated alerts
+
+**Expected**: Same alert won't fire again until cooldown expires
+
+#### Threshold Not Set
+
+**Fix**:
+- Go to Settings → Integrations → LiveLink → Configure → Parameters
+- Set Warning Min/Max values for parameters you want alerts on
+
+#### Alert Type Disabled
+
+**Fix**:
+- Check alert toggles in LiveLink settings
+- Ensure specific alert type (offline, threshold, firmware) is enabled
 
 ---
 

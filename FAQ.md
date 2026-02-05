@@ -150,9 +150,13 @@ Yes! There's no limit. Track as many vehicles as you want (cars, motorcycles, bo
 
 ### Does MyGarage support electric vehicles (EVs)?
 
-**Not yet.** EV support with kWh tracking and MPGe (Miles Per Gallon Equivalent) calculations is planned for a future release.
+**Yes!** MyGarage supports Electric and Hybrid vehicles with smart charging tracking:
 
-Currently, MyGarage supports gasoline, diesel, and propane fuel tracking only.
+- **Electric vehicles** — Track kWh charged, charging costs, efficiency (kWh/100mi)
+- **Hybrid vehicles** — Track both gallons AND kWh for plug-in hybrids
+- **Smart form** — UI adapts based on vehicle type (hides/shows relevant fields)
+
+See [Fuel Tracking - Electric Vehicles](Fuel-Tracking.md#electric-vehicles-evs) for details.
 
 ### Can I track fuel in liters instead of gallons?
 
@@ -198,6 +202,96 @@ Yes. Settings → Export Data supports:
 - **JSON** - Complete data backup
 - **CSV** - Service records and fuel logs
 - **PDF** - Visual reports with charts
+
+---
+
+## LiveLink & Telemetry
+
+### What is LiveLink?
+
+LiveLink is MyGarage's real-time vehicle telemetry integration. It connects WiCAN OBD2 devices to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
+
+See the full [LiveLink Guide](LiveLink.md) for setup and usage.
+
+### What hardware do I need for LiveLink?
+
+You need a **WiCAN** device from [MeatPi Electronics](https://www.meatpi.com/products/wican):
+
+| Device | HTTPS POST | MQTT | Price |
+|--------|------------|------|-------|
+| **WiCAN PRO** (recommended) | ✅ Yes | ✅ Yes | ~$50 |
+| **Standard WiCAN** | ❌ No | ✅ Yes | ~$35 |
+
+The WiCAN PRO is recommended because it supports both transport methods. Standard WiCAN requires an MQTT broker.
+
+### Can I use LiveLink with any OBD2 scanner?
+
+No. LiveLink specifically integrates with **WiCAN devices** that can push data via HTTPS POST or MQTT. Generic Bluetooth OBD2 scanners (like ELM327) are not supported.
+
+### What's the difference between HTTPS POST and MQTT?
+
+| Aspect | HTTPS POST | MQTT |
+|--------|------------|------|
+| **Setup** | Simpler (direct to MyGarage) | Requires MQTT broker |
+| **Latency** | Higher (new connection each request) | Lower (persistent connection) |
+| **Device Support** | WiCAN PRO only | All WiCAN devices |
+| **Remote Access** | Works over internet | LAN only (unless broker is exposed) |
+
+You can use both simultaneously — LiveLink deduplicates data automatically.
+
+### Does LiveLink work when I'm away from home?
+
+**Partially.** WiCAN devices require WiFi to transmit data. When your vehicle is away from WiFi range:
+
+- ❌ No live telemetry reaches MyGarage
+- ❌ Drive sessions during this time have gaps
+- ✅ Data resumes when you return to WiFi range
+
+WiCAN doesn't currently buffer and replay data when WiFi reconnects, so drives away from home will have gaps.
+
+### Why are there gaps in my telemetry data?
+
+Gaps occur when the WiCAN device loses WiFi connectivity — typically when the vehicle is away from home. This is expected behavior. Data resumes when the vehicle returns to WiFi range.
+
+### How much storage does LiveLink telemetry use?
+
+It depends on:
+- Number of parameters being polled
+- Polling interval (typically 5 seconds)
+- How much you drive
+
+**Rough estimate**: 10-50 MB per vehicle per month with typical usage.
+
+Configure retention periods (30-365 days) in Settings → LiveLink to manage storage. Daily aggregation preserves trends even after raw data is purged.
+
+### Why is my device showing as "offline"?
+
+"Device offline" means MyGarage hasn't received data from the WiCAN for the configured timeout (default 15 minutes).
+
+**Possible causes:**
+- Vehicle is away from WiFi
+- WiCAN lost power (vehicle battery disconnected)
+- WiFi network issues
+- Incorrect token or endpoint configuration
+
+### What are "phantom devices"?
+
+Phantom devices appear when using MQTT with retained messages. If other WiCAN devices previously published to your broker, their retained messages may be replayed when MyGarage subscribes.
+
+**Solution:** Clear retained messages from your MQTT broker. See [LiveLink Troubleshooting](LiveLink.md#phantom-devices).
+
+### Why isn't my odometer syncing?
+
+Odometer sync requires:
+1. Your vehicle supports an odometer PID (not all do)
+2. WiCAN's AutoPID includes the correct odometer PID for your make/model
+3. The device is linked to a vehicle in MyGarage
+
+Some vehicles (especially older or non-US models) don't expose odometer via OBD2. You may need manufacturer-specific PIDs.
+
+### Can I use LiveLink with multiple vehicles?
+
+Yes! Each vehicle needs its own WiCAN device. Link each device to its respective vehicle in Settings → LiveLink → Devices.
 
 ---
 
@@ -491,13 +585,21 @@ Yes, this is a high-priority feature request. Planned for a future release.
 
 Yes, planned for a future release.
 
-### Will MyGarage integrate with OBD-II scanners?
+### Does MyGarage support OBD-II integration?
 
-Potentially. This would require significant development. If there's strong community interest, it could be implemented.
+**Yes!** MyGarage now includes **LiveLink**, which integrates with WiCAN OBD2 devices for real-time telemetry. See the [LiveLink Guide](LiveLink.md) for details.
 
-### Will MyGarage support vehicle telematics (GPS tracking, real-time data)?
+### Does MyGarage support vehicle telematics?
 
-Not planned. MyGarage focuses on maintenance tracking, not real-time vehicle monitoring. Use dedicated telematics platforms for that.
+**Yes, via LiveLink.** MyGarage supports real-time telemetry monitoring through WiCAN devices:
+- ✅ Live engine data (RPM, speed, temperatures)
+- ✅ Drive session tracking
+- ✅ Diagnostic trouble codes (DTCs)
+- ✅ Automatic odometer sync
+
+**Not supported:**
+- ❌ GPS tracking (privacy concern, different scope)
+- ❌ Remote vehicle control
 
 ---
 
