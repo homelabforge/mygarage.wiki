@@ -489,4 +489,4 @@ To prevent notification spam, alerts have a 30-minute cooldown. The same alert w
 
 ---
 
-**Next**: Learn about [Document Management](Documents.md) or explore [Authentication](Authentication.md).
+**Next**: Learn about [Document Management](Documents) or explore [Authentication](Authentication).

@@ -374,9 +374,9 @@ When selling a vehicle, transfer data to the new owner:
 
 - **VIN Decoder Issues** - See [Troubleshooting Guide](Troubleshooting.md#vin-decoder-errors)
 - **Photo Upload Problems** - See [Troubleshooting Guide](Troubleshooting.md#file-upload-issues)
-- **FAQ** - Common questions at [FAQ](FAQ.md)
+- **FAQ** - Common questions at [FAQ](FAQ)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
 
-**Next**: Learn about [Service Records](Service-Records.md) or explore [Fuel Tracking](Fuel-Tracking.md).
+**Next**: Learn about [Service Records](Service-Records) or explore [Fuel Tracking](Fuel-Tracking).

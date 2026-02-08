@@ -329,11 +329,11 @@ healthcheck:
 
 ## Next Steps
 
-- [First Time Setup](First-Time-Setup.md) - Add your first vehicle
-- [Authentication](Authentication.md) - Configure user accounts
-- [Database Configuration](Database-Configuration.md) - Optimize your database
-- [Reverse Proxy](Reverse-Proxy.md) - Advanced proxy configuration
+- [First Time Setup](First-Time-Setup) - Add your first vehicle
+- [Authentication](Authentication) - Configure user accounts
+- [Database Configuration](Database-Configuration) - Optimize your database
+- [Reverse Proxy](Reverse-Proxy) - Advanced proxy configuration
 
 ## Troubleshooting
 
-See the [Troubleshooting Guide](Troubleshooting.md) for common installation issues.
+See the [Troubleshooting Guide](Troubleshooting) for common installation issues.

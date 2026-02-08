@@ -684,4 +684,4 @@ docker exec mygarage-postgres psql -U mygarage -c "SELECT 1;"
 
 ---
 
-**Next**: Configure [Reverse Proxy](Reverse-Proxy.md) or read [FAQ](FAQ.md).
+**Next**: Configure [Reverse Proxy](Reverse-Proxy) or read [FAQ](FAQ).

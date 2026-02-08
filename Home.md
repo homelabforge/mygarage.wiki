@@ -20,34 +20,34 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 
 ## Getting Started
 
-📘 **New User?** Start with our [Quick Start Guide](Quick-Start.md)
+📘 **New User?** Start with our [Quick Start Guide](Quick-Start)
 
-📦 **Installation Help?** See our [Installation Guide](Installation.md)
+📦 **Installation Help?** See our [Installation Guide](Installation)
 
-🚗 **First Time Setup?** Follow our [First Time Setup Tutorial](First-Time-Setup.md)
+🚗 **First Time Setup?** Follow our [First Time Setup Tutorial](First-Time-Setup)
 
 ## User Guides
 
-- [Dashboard Overview](Dashboard.md) - Understanding your garage at a glance
-- [Managing Vehicles](Managing-Vehicles.md) - Adding and editing vehicles
-- [Service Visits](Service-Records.md) - Tracking maintenance history
-- [POI Finder](POI-Finder.md) - Discover nearby shops, EV charging, and fuel stations
-- [Fuel Tracking](Fuel-Tracking.md) - Monitoring fuel economy
-- [LiveLink](LiveLink.md) - Real-time OBD2 telemetry with WiCAN devices
-- [Fifth Wheels & RVs](Fifth-Wheels-And-RVs.md) - Specialized tracking for recreational vehicles
-- [Documents](Documents.md) - Storing and organizing vehicle documents
-- [Family Multi-User](Family-Multi-User.md) - Vehicle sharing, transfers, and family dashboard
+- [Dashboard Overview](Dashboard) - Understanding your garage at a glance
+- [Managing Vehicles](Managing-Vehicles) - Adding and editing vehicles
+- [Service Visits](Service-Records) - Tracking maintenance history
+- [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
+- [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
+- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN devices
+- [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles
+- [Documents](Documents) - Storing and organizing vehicle documents
+- [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
 
 ## Configuration
 
-- [Authentication](Authentication.md) - Setting up user accounts and SSO
-- [Database Configuration](Database-Configuration.md) - SQLite vs PostgreSQL
-- [Reverse Proxy](Reverse-Proxy.md) - Traefik, Nginx, and Caddy setup
+- [Authentication](Authentication) - Setting up user accounts and SSO
+- [Database Configuration](Database-Configuration) - SQLite vs PostgreSQL
+- [Reverse Proxy](Reverse-Proxy) - Traefik, Nginx, and Caddy setup
 
 ## Help & Support
 
-- [FAQ](FAQ.md) - Frequently asked questions
-- [Troubleshooting](Troubleshooting.md) - Common issues and solutions
+- [FAQ](FAQ) - Frequently asked questions
+- [Troubleshooting](Troubleshooting) - Common issues and solutions
 - [GitHub Issues](https://github.com/homelabforge/mygarage/issues) - Report bugs or request features
 - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) - Community support
 

@@ -447,4 +447,4 @@ Improve MPG with these tips:
 
 ---
 
-**Next**: Learn about [Document Management](Documents.md) or explore [Authentication](Authentication.md).
+**Next**: Learn about [Document Management](Documents) or explore [Authentication](Authentication).

@@ -103,7 +103,7 @@ By default, MyGarage starts with authentication disabled for easy initial setup.
 
 ### How do I enable authentication?
 
-See the [Authentication Guide](Authentication.md). TL;DR:
+See the [Authentication Guide](Authentication). TL;DR:
 
 ```yaml
 environment:
@@ -138,7 +138,7 @@ Yes! MyGarage supports OIDC/OAuth2 authentication. See [Authentication - OIDC Co
 - OIDC authentication
 - Protecting sensitive data (insurance, VINs)
 
-See [Reverse Proxy Configuration](Reverse-Proxy.md) for HTTPS setup.
+See [Reverse Proxy Configuration](Reverse-Proxy) for HTTPS setup.
 
 ---
 
@@ -189,7 +189,7 @@ Map columns during import (date, odometer, cost, etc.).
 
 Yes, if you configure email notifications:
 - Settings → Email → Configure SMTP settings
-- Add service reminders (see [Service Records](Service-Records.md))
+- Add service reminders (see [Service Records](Service-Records))
 - Receive emails 7 days before due, on due date, and overdue
 
 ### Can I share my garage with family members?
@@ -211,7 +211,7 @@ Yes. Settings → Export Data supports:
 
 LiveLink is MyGarage's real-time vehicle telemetry integration. It connects WiCAN OBD2 devices to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
 
-See the full [LiveLink Guide](LiveLink.md) for setup and usage.
+See the full [LiveLink Guide](LiveLink) for setup and usage.
 
 ### What hardware do I need for LiveLink?
 
@@ -309,7 +309,7 @@ Yes! Each vehicle needs its own WiCAN device. Link each device to its respective
 - Large garage (50+ vehicles)
 - High traffic (hundreds of requests/day)
 
-See [Database Configuration](Database-Configuration.md) for details.
+See [Database Configuration](Database-Configuration) for details.
 
 ### Can I migrate from SQLite to PostgreSQL later?
 
@@ -545,7 +545,7 @@ Yes, but you must retain the MIT License notice in the codebase (users have the 
 ### Where can I get help?
 
 1. **Documentation** - Read the [wiki](https://github.com/homelabforge/mygarage/wiki) (you're here!)
-2. **Troubleshooting Guide** - See [Troubleshooting](Troubleshooting.md)
+2. **Troubleshooting Guide** - See [Troubleshooting](Troubleshooting)
 3. **GitHub Discussions** - Ask questions at [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 4. **GitHub Issues** - Report bugs at [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
 
@@ -587,7 +587,7 @@ Yes, planned for a future release.
 
 ### Does MyGarage support OBD-II integration?
 
-**Yes!** MyGarage now includes **LiveLink**, which integrates with WiCAN OBD2 devices for real-time telemetry. See the [LiveLink Guide](LiveLink.md) for details.
+**Yes!** MyGarage now includes **LiveLink**, which integrates with WiCAN OBD2 devices for real-time telemetry. See the [LiveLink Guide](LiveLink) for details.
 
 ### Does MyGarage support vehicle telematics?
 
@@ -607,8 +607,8 @@ Yes, planned for a future release.
 
 - **Search Discussions**: [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 - **Ask the Community**: [Post a Question](https://github.com/homelabforge/mygarage/discussions/new?category=q-a)
-- **Read Troubleshooting**: [Troubleshooting Guide](Troubleshooting.md)
+- **Read Troubleshooting**: [Troubleshooting Guide](Troubleshooting)
 
 ---
 
-**Next**: Check the [Troubleshooting Guide](Troubleshooting.md) for detailed problem-solving steps.
+**Next**: Check the [Troubleshooting Guide](Troubleshooting) for detailed problem-solving steps.

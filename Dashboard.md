@@ -248,7 +248,7 @@ Admins can access the **Family Dashboard** for a unified view of all family memb
 - See all members with their vehicles and reminder counts
 - Manage which members appear on the dashboard
 
-See [Family Multi-User](Family-Multi-User.md) for complete details.
+See [Family Multi-User](Family-Multi-User) for complete details.
 
 Configure user access in **Settings → Users** (admin only).
 
@@ -287,10 +287,10 @@ For optimal dashboard performance:
 
 ## Need Help?
 
-- **Troubleshooting** - See [Troubleshooting Guide](Troubleshooting.md)
-- **FAQ** - Common questions at [FAQ](FAQ.md)
+- **Troubleshooting** - See [Troubleshooting Guide](Troubleshooting)
+- **FAQ** - Common questions at [FAQ](FAQ)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
 
-**Next**: Learn about [Managing Vehicles](Managing-Vehicles.md) or explore [Service Visits](Service-Records.md).
+**Next**: Learn about [Managing Vehicles](Managing-Vehicles) or explore [Service Visits](Service-Records).

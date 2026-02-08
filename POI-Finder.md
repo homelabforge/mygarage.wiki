@@ -228,4 +228,4 @@ Manage API keys in **Settings → Integrations**:
 
 ---
 
-**Next**: Learn about [Service Visits](Service-Records.md) or [Fuel Tracking](Fuel-Tracking.md).
+**Next**: Learn about [Service Visits](Service-Records) or [Fuel Tracking](Fuel-Tracking).

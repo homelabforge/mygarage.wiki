@@ -648,4 +648,4 @@ Verify your domain resolves to correct IP globally.
 
 ---
 
-**Next**: Read the [FAQ](FAQ.md) or check out [Troubleshooting Guide](Troubleshooting.md).
+**Next**: Read the [FAQ](FAQ) or check out [Troubleshooting Guide](Troubleshooting).

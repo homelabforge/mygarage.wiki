@@ -90,9 +90,9 @@ After accessing MyGarage for the first time:
 
 ## Next Steps
 
-- **Detailed Installation**: See our [Installation Guide](Installation.md) for PostgreSQL, reverse proxy, and advanced setup
-- **First Time Tutorial**: Follow our [First Time Setup](First-Time-Setup.md) guide for a complete walkthrough
-- **Configuration**: Learn about [Authentication](Authentication.md) and [Database](Database-Configuration.md) options
+- **Detailed Installation**: See our [Installation Guide](Installation) for PostgreSQL, reverse proxy, and advanced setup
+- **First Time Tutorial**: Follow our [First Time Setup](First-Time-Setup) guide for a complete walkthrough
+- **Configuration**: Learn about [Authentication](Authentication) and [Database](Database-Configuration) options
 
 ## Updating MyGarage
 
@@ -116,4 +116,4 @@ Your data persists in the `./data` volume.
 - Check firewall rules
 - Try accessing from the host machine first
 
-For more help, see the [Troubleshooting Guide](Troubleshooting.md).
+For more help, see the [Troubleshooting Guide](Troubleshooting).

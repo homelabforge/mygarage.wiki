@@ -606,9 +606,9 @@ Export documents quarterly:
 
 - **OCR Issues** - See [Troubleshooting Guide](Troubleshooting.md#ocr-problems)
 - **Upload Problems** - See [Troubleshooting Guide](Troubleshooting.md#file-upload-issues)
-- **FAQ** - Common questions at [FAQ](FAQ.md)
+- **FAQ** - Common questions at [FAQ](FAQ)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
 
-**Next**: Configure [Authentication](Authentication.md) or learn about [Database Configuration](Database-Configuration.md).
+**Next**: Configure [Authentication](Authentication) or learn about [Database Configuration](Database-Configuration).

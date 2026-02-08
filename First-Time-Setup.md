@@ -58,7 +58,7 @@ To enable local authentication:
 4. Visit the web interface - you'll see a registration page
 5. Create your first user account
 
-For detailed OIDC setup, see [Authentication Guide](Authentication.md).
+For detailed OIDC setup, see [Authentication Guide](Authentication).
 
 ---
 
@@ -233,17 +233,17 @@ Now that you've set up your first vehicle, explore these features:
 - **Export Data** - Backup your data as JSON or CSV
 - **Multi-Vehicle Comparison** - Compare fuel economy and costs across vehicles
 - **Dark Mode** - Toggle in Settings (top-right menu)
-- **Authentication** - Switch to local or OIDC mode for security (see [Authentication](Authentication.md))
+- **Authentication** - Switch to local or OIDC mode for security (see [Authentication](Authentication))
 
 ---
 
 ## Need Help?
 
-- **Troubleshooting** - See [Troubleshooting Guide](Troubleshooting.md)
-- **FAQ** - Common questions at [FAQ](FAQ.md)
+- **Troubleshooting** - See [Troubleshooting Guide](Troubleshooting)
+- **FAQ** - Common questions at [FAQ](FAQ)
 - **Community Support** - Ask questions on [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 - **Bug Reports** - Report issues on [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
 
 ---
 
-**Next**: Learn more about [Managing Vehicles](Managing-Vehicles.md) or dive into [Service Visits](Service-Records.md).
+**Next**: Learn more about [Managing Vehicles](Managing-Vehicles) or dive into [Service Visits](Service-Records).

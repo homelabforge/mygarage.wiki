@@ -305,9 +305,9 @@ Admins have full access plus:
 
 ## Related Topics
 
-- [Authentication](Authentication.md) - Setting up multi-user mode
-- [Dashboard](Dashboard.md) - Personal dashboard overview
-- [Managing Vehicles](Managing-Vehicles.md) - Vehicle ownership and settings
+- [Authentication](Authentication) - Setting up multi-user mode
+- [Dashboard](Dashboard) - Personal dashboard overview
+- [Managing Vehicles](Managing-Vehicles) - Vehicle ownership and settings
 
 ---
 

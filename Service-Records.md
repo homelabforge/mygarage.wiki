@@ -358,10 +358,10 @@ Create vendor entries for:
 
 ## Need Help?
 
-- **Attachment Issues** - See [Troubleshooting Guide](Troubleshooting.md)
-- **Schedule Problems** - See [FAQ](FAQ.md)
+- **Attachment Issues** - See [Troubleshooting Guide](Troubleshooting)
+- **Schedule Problems** - See [FAQ](FAQ)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
 
-**Next**: Explore [Fuel Tracking](Fuel-Tracking.md) or learn about [Document Management](Documents.md).
+**Next**: Explore [Fuel Tracking](Fuel-Tracking) or learn about [Document Management](Documents).

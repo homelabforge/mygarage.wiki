@@ -424,10 +424,10 @@ Analytics automatically calculate monthly averages.
 
 ## Need Help?
 
-- **General Questions** - See [FAQ](FAQ.md)
-- **Import Issues** - See [Troubleshooting Guide](Troubleshooting.md)
+- **General Questions** - See [FAQ](FAQ)
+- **Import Issues** - See [Troubleshooting Guide](Troubleshooting)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
 
-**Next**: Learn about [Fuel Tracking](Fuel-Tracking.md) or explore [Service Records](Service-Records.md).
+**Next**: Learn about [Fuel Tracking](Fuel-Tracking) or explore [Service Records](Service-Records).

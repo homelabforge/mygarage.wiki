@@ -518,4 +518,4 @@ Built-in rate limits:
 
 ---
 
-**Next**: Configure [Database](Database-Configuration.md) or set up [Reverse Proxy](Reverse-Proxy.md).
+**Next**: Configure [Database](Database-Configuration) or set up [Reverse Proxy](Reverse-Proxy).

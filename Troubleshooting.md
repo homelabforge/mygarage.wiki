@@ -798,7 +798,7 @@ ls -lh data/mygarage.db
    ```bash
    docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
    ```
-2. Migrate to PostgreSQL (see [Database Configuration](Database-Configuration.md))
+2. Migrate to PostgreSQL (see [Database Configuration](Database-Configuration))
 
 #### Low Docker Resources
 
@@ -1346,6 +1346,6 @@ docker exec -i mygarage-postgres psql -U mygarage mygarage < backup.sql
 **Still Having Issues?**
 
 - **Community Help**: [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
-- **Check FAQ**: [FAQ](FAQ.md)
+- **Check FAQ**: [FAQ](FAQ)
 - **Report Bugs**: [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
 - **Security Issues**: [Security Advisories](https://github.com/homelabforge/mygarage/security/advisories/new)
