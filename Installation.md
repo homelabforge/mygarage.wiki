@@ -312,6 +312,50 @@ garage.example.com {
 
 ---
 
+## Background Scheduler
+
+MyGarage includes a background scheduler for automated tasks like maintenance reminders, insurance/warranty expiration alerts, NHTSA recall checking, and odometer milestone notifications. The scheduler is **disabled by default** and must be explicitly enabled.
+
+### Enabling the Scheduler
+
+Add the `SCHEDULER_ENABLED` environment variable to your container:
+
+```yaml
+environment:
+  - SCHEDULER_ENABLED=true
+```
+
+Or with `docker run`:
+
+```bash
+docker run -d \
+  --name mygarage \
+  -p 8686:8686 \
+  -v $(pwd)/data:/data \
+  -e SCHEDULER_ENABLED=true \
+  --restart unless-stopped \
+  ghcr.io/homelabforge/mygarage:latest
+```
+
+### Scheduled Jobs
+
+| Job | Schedule | Description |
+|-----|----------|-------------|
+| Maintenance notifications | Daily 8 AM UTC | Checks maintenance items and sends due/overdue alerts |
+| Document expiration | Daily 9 AM UTC | Checks insurance and warranty expiration dates |
+| Odometer milestones | Daily 10 AM UTC | Sends notifications at 10k mile milestones |
+| NHTSA recall check | Sunday 2 AM UTC | Auto-checks for new vehicle recalls |
+| API limit resets | Daily/Monthly midnight UTC | Resets usage counters for rate-limited APIs |
+
+### Important Notes
+
+- The scheduler runs **in-process** using APScheduler. Only **one instance** should have `SCHEDULER_ENABLED=true` at a time.
+- If running multiple replicas, only enable the scheduler on a single replica.
+- Notification delivery requires at least one notification service configured in Settings (ntfy, Gotify, Pushover, Slack, Discord, Telegram, or Email).
+- Each notification type can be toggled individually in Settings → Notifications.
+
+---
+
 ## Health Checks
 
 Add health check to Docker Compose:
