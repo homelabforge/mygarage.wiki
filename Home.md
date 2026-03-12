@@ -50,6 +50,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 - [GitHub Issues](https://github.com/homelabforge/mygarage/issues) - Report bugs or request features
 - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) - Community support
+- [Discord](https://discord.gg/6XttnVgG) - Join the HomelabForge community
 
 ## Resources
 
