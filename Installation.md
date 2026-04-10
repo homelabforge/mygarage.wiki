@@ -34,11 +34,15 @@ services:
     restart: unless-stopped
 ```
 
-Start the container:
+Prepare the data directory and start:
 
 ```bash
+mkdir -p ./data
+sudo chown -R 1000:1000 ./data
 docker-compose up -d
 ```
+
+> **Note:** The container runs as a non-root user (UID 1000). The data directory must be owned by UID 1000 or the application will fail with permission errors. See [Troubleshooting - Permission Denied](Troubleshooting#permission-denied-errors) for details.
 
 ### With PostgreSQL
 
@@ -83,6 +87,10 @@ volumes:
 For quick testing or simple deployments:
 
 ```bash
+# Pre-create the data directory with correct ownership (container runs as UID 1000)
+mkdir -p ./data
+sudo chown -R 1000:1000 ./data
+
 docker run -d \
   --name mygarage \
   -p 8686:8686 \
