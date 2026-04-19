@@ -44,6 +44,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Authentication](Authentication) - Setting up user accounts and SSO
 - [Database Configuration](Database-Configuration) - SQLite vs PostgreSQL
 - [Reverse Proxy](Reverse-Proxy) - Traefik, Nginx, and Caddy setup
+- [Homepage Integration](Homepage-Integration) - Widget API keys for gethomepage-style dashboards
 
 ## Help & Support
 
