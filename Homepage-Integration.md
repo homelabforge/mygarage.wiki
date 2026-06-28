@@ -5,7 +5,7 @@ MyGarage exposes read-only widget endpoints for [gethomepage](https://gethomepag
 ## Requirements
 
 - Auth mode must be `local` or `oidc`. Widget keys are per-user; `auth_mode=none` has no stable user identity and is intentionally unsupported.
-- Homepage and MyGarage should share a Docker network (or at least a reachable hostname) so you can use an internal URL like `http://mygarage:8000`.
+- Homepage and MyGarage should share a Docker network (or at least a reachable hostname) so you can use an internal URL like `http://mygarage:8686`.
 
 ## Create a Widget API Key
 
@@ -23,11 +23,13 @@ Keys start with `mgwk_`. If a key ever leaks, revoke it from the same panel — 
 
 All endpoints require the `X-API-Key: mgwk_...` header and are rate-limited to 60 requests/minute per key.
 
+> **Use the `v2` endpoints.** As of **v2.30.0**, `/api/v2/widget/*` returns **both metric and imperial** units per vehicle, so you can display either. The legacy `/api/widget/*` endpoints (imperial-only) still work for backward compatibility but may be retired in a future release — v2 is a strict superset, so moving a tile over is just a URL change.
+
 | Endpoint | Returns |
 |---|---|
-| `GET /api/widget/summary` | Garage totals (vehicles, overdue/upcoming maintenance, fuel fill-ups, docs, notes, photos) |
-| `GET /api/widget/vehicles` | List of VIN + label pairs the key can see |
-| `GET /api/widget/vehicle/{vin}` | Per-vehicle rollup (odometer, MPG, maintenance counts, record totals) |
+| `GET /api/v2/widget/summary` | Garage totals (vehicles, overdue/upcoming maintenance, fuel fill-ups, docs, notes, photos). Unit-agnostic. |
+| `GET /api/v2/widget/vehicles` | List of VIN + label pairs the key can see. |
+| `GET /api/v2/widget/vehicle/{vin}` | Per-vehicle rollup in **both** unit systems (odometer in km + miles; fuel economy as L/100km, km/L, and MPG), plus maintenance counts and record totals. |
 
 Homepage's `customapi` widget shows up to **4 fields per tile**. The API returns the full set — pick which four to display via the `mappings:` block in your `services.yaml`.
 
@@ -43,7 +45,7 @@ Homepage's `customapi` widget shows up to **4 fields per tile**. The API returns
     description: Vehicle maintenance
     widget:
       type: customapi
-      url: http://mygarage:8000/api/widget/summary
+      url: http://mygarage:8686/api/v2/widget/summary
       headers:
         X-API-Key: "{{HOMEPAGE_FILE_MYGARAGE_KEY}}"
       mappings:
@@ -57,7 +59,7 @@ Homepage's `customapi` widget shows up to **4 fields per tile**. The API returns
           label: Fill-ups
 ```
 
-### Per-vehicle tile
+### Per-vehicle tile — imperial
 
 ```yaml
 - "2023 Civic":
@@ -65,7 +67,7 @@ Homepage's `customapi` widget shows up to **4 fields per tile**. The API returns
     href: https://mygarage.example.com/vehicles/1HGCM82633A004352
     widget:
       type: customapi
-      url: http://mygarage:8000/api/widget/vehicle/1HGCM82633A004352
+      url: http://mygarage:8686/api/v2/widget/vehicle/1HGCM82633A004352
       headers:
         X-API-Key: "{{HOMEPAGE_FILE_MYGARAGE_KEY}}"
       mappings:
@@ -80,19 +82,38 @@ Homepage's `customapi` widget shows up to **4 fields per tile**. The API returns
           label: Upcoming
 ```
 
+### Per-vehicle tile — metric
+
+Same tile, metric mappings — just swap the two unit-bearing fields:
+
+```yaml
+      mappings:
+        - field: odometer_km
+          label: km
+          format: number
+        - field: recent_l_per_100km    # or recent_km_per_l for km/L
+          label: L/100km
+        - field: overdue_maintenance
+          label: Overdue
+        - field: upcoming_maintenance
+          label: Upcoming
+```
+
 ## Available Fields
 
-**Summary** (`/api/widget/summary`):
+**Summary** (`/api/v2/widget/summary`):
 `total_vehicles`, `active_vehicles`, `archived_vehicles`, `total_overdue_maintenance`, `total_upcoming_maintenance`, `total_service_records`, `total_fuel_records`, `total_documents`, `total_notes`, `total_photos`
 
-**Per vehicle** (`/api/widget/vehicle/{vin}`):
-`label`, `year`, `make`, `model`, `odometer`, `odometer_date`, `recent_mpg`, `average_mpg`, `upcoming_maintenance`, `overdue_maintenance`, `service_records`, `fuel_records`, `last_service_date`, `last_fuel_date`, `documents`, `notes`, `photos`
+**Per vehicle** (`/api/v2/widget/vehicle/{vin}`):
+`label`, `year`, `make`, `model`, `odometer` (miles), `odometer_km`, `odometer_date`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`, `recent_mpg`, `average_mpg`, `upcoming_maintenance`, `overdue_maintenance`, `service_records`, `fuel_records`, `last_service_date`, `last_fuel_date`, `documents`, `notes`, `photos`
 
-MPG uses the same full-tank pairwise logic as the in-app dashboard. `recent_mpg` is the average of your last 3 full-tank fill-ups; `average_mpg` is bounded to the last 10 to keep polled widgets fast.
+Fuel economy uses the same full-tank pairwise logic as the in-app dashboard: `recent_*` is the average of your last 3 full-tank fill-ups; `average_*` is bounded to the last 10 to keep polled widgets fast. The metric (`l_per_100km`, `km_per_l`) and imperial (`mpg`) values are the same economy expressed three ways — pick whichever your tile shows.
+
+> **Legacy v1** (`/api/widget/*`) returns the same fields **minus** the metric ones (`odometer`, `recent_mpg`, `average_mpg`, the maintenance/record counts, etc.). Because v2 is a strict superset, migrating a tile is a pure URL change — your existing `mappings:` keep working.
 
 ## Troubleshooting
 
 - **401 Unauthorized** — key missing, wrong, revoked, or auth mode is `none`.
-- **404 Not Found** on a per-vehicle tile — the VIN isn't in your key's scope, or the vehicle was transferred away, or it's archived with "Hide from garage" enabled.
+- **404 Not Found** on a per-vehicle tile — the VIN isn't in your key's scope, or the vehicle was transferred away, or it's archived with "Hide from garage" enabled. (Out-of-scope VINs deliberately return 404, not 403, so a key can't probe which vehicles exist.)
 - **429 Too Many Requests** — exceeded 60 requests/minute for this key. Homepage polls every 60 seconds by default, so this normally only trips if multiple dashboards share one key.
 - **Widget keys section is disabled/greyed out** — auth mode is `none`. Switch it to `local` or `oidc` in the system settings.
