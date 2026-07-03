@@ -197,13 +197,13 @@ Users can change their own password:
 - Centralized user management
 - Single Sign-On (SSO) across services
 - Enterprise-grade security
-- Supports: Rauthy, Keycloak, Google, Azure AD, Okta, and any standards-compliant OIDC provider
+- Supports: Authentik, Keycloak, Google, Azure AD, Okta, and any standards-compliant OIDC provider
 
 ### Supported OIDC Providers
 
 | Provider | Tested | Configuration Complexity |
 |----------|--------|--------------------------|
-| **Rauthy** | ✅ Yes | Medium |
+| **Authentik** | ✅ Yes | Medium |
 | **Keycloak** | ✅ Yes | Medium |
 | **Google Workspace** | ✅ Yes | Easy |
 | **Azure AD (Entra ID)** | ✅ Yes | Medium |
@@ -225,7 +225,7 @@ Your OIDC provider must support:
 1. Visit **Settings → System**
 2. Change **Authentication Mode** to **OIDC**
 3. Configure OIDC settings:
-   - **Provider Name** - Display name (e.g., "Rauthy")
+   - **Provider Name** - Display name (e.g., "Authentik")
    - **Issuer URL** - Your OIDC provider's issuer endpoint
    - **Client ID** - From your identity provider
    - **Client Secret** - From your identity provider
@@ -237,20 +237,18 @@ Your OIDC provider must support:
 
 ### Configuration Examples
 
-#### Rauthy
+#### Authentik
 
-1. **Create a client in Rauthy** (Admin UI → Clients → Add):
-   - Client ID: `mygarage`
-   - Confidential client (generate a secret)
-   - Allowed redirect URI: copy the **Redirect URI** shown in MyGarage's OIDC settings
+1. **Create an application + provider in Authentik**:
+   - Applications → Applications → Create; Name: `MyGarage`, Slug: `mygarage`
+   - Add a new OAuth2/OIDC provider, Client Type: **Confidential**
+   - Redirect URI: copy the **Redirect URI** shown in MyGarage's OIDC settings
 
 2. **MyGarage UI Configuration** (Settings → System → OIDC):
-   - **Provider Name**: `Rauthy`
-   - **Issuer URL**: `https://auth.example.com/auth/v1`
-   - **Client ID**: `mygarage`
-   - **Client Secret**: Paste from Rauthy
+   - **Provider Name**: `Authentik`
+   - **Issuer URL**: `https://auth.example.com/application/o/mygarage/`
+   - **Client ID** / **Client Secret**: from the Authentik provider
    - **Scopes**: `openid profile email`
-   - Copy **Redirect URI** and add to the Rauthy client
 
 #### Keycloak
 

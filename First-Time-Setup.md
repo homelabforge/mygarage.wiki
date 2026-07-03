@@ -39,7 +39,7 @@ On first launch, MyGarage defaults to **no authentication mode** for easy initia
 - Enable in **Settings → System**
 
 **OIDC/SSO Authentication**:
-- Integrate with Rauthy, Keycloak, Google, Azure AD, or any OIDC provider
+- Integrate with Authentik, Keycloak, Google, Azure AD, or any OIDC provider
 - Single sign-on
 - Best for multi-user deployments
 - Configure in **Settings → System → OIDC**
