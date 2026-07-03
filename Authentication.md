@@ -219,6 +219,16 @@ Your OIDC provider must support:
 - ID tokens with `email` claim
 - HTTPS (HTTP not supported for OIDC)
 
+### Self-Hosted Provider on a Private IP
+
+MyGarage refuses to fetch OIDC metadata from an issuer that resolves to a private/internal IP (SSRF protection). If your provider is self-hosted and its public hostname resolves to a private/LAN address on your network (split-horizon DNS), allow-list that hostname:
+
+```bash
+MYGARAGE_TRUSTED_HOSTS=auth.example.com  # comma-separated hostnames, IPs, or CIDRs
+```
+
+This relaxes the private-IP check for the listed hosts only; all other SSRF protections remain in effect.
+
 ### Enabling OIDC Auth
 
 **Via Web UI**:
