@@ -12,12 +12,13 @@ MyGarage provides specialized tracking for different types of recreational vehic
 |--------------|----------|--------------|-------------|--------------|
 | **RV (Motorized)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Fifth Wheel** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
-| **Trailer** | ❌ No | ❌ No | ❌ No | ✅ Yes |
+| **Travel Trailer** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
+| **Trailer** | ❌ No | ❌ No | ❌ No | ❌ No |
 
 **Why Different Tracking?**
 - **RVs are motorized** - Have engines and odometers, track like regular vehicles. Also have propane systems for heating/cooking
-- **Fifth wheels are towed** - No odometer, propane-only tracking prevents inaccurate hand-tracking
-- **Trailers are towed** - No fuel, no odometer, only service records and spot rentals
+- **Fifth wheels and travel trailers are towed** - No odometer; propane and spot rentals instead
+- **Trailers are towed** - No fuel, no odometer, no propane; service records and documents only
 
 ---
 
@@ -65,22 +66,22 @@ Both RVs and fifth wheels use propane for appliances, heating, and cooking. Trac
 3. Click **"Add Propane Fill"**
 4. Fill in required fields:
    - **Date** - When you filled
-   - **Propane Gallons** - Bottle size (e.g., 7.5, 10, 20, 30 gallons)
+   - **Propane Volume** - Gallons or liters, matching your unit preference (e.g., 7.5, 10, 20, 30 gallons)
    - **Cost** - Total amount paid
 5. Add optional fields:
-   - **Price per Unit** - Auto-calculated from cost ÷ gallons
+   - **Price per Unit** - Auto-calculated from cost ÷ volume
    - **Vendor** - Where you filled (e.g., "U-Haul", "Tractor Supply", "RV Park")
    - **Notes** - Any additional details
 6. Click **"Save"**
 
 ### Propane Analytics
 
-View propane spending trends in **Analytics** page:
+View propane spending trends in **Analytics** page (volume and price shown in your unit preference — gallons or liters):
 - **Total Spent** - Lifetime propane costs
-- **Total Gallons** - Cumulative propane purchased
-- **Avg Price per Gallon** - Average cost over time
+- **Total Volume** - Cumulative propane purchased
+- **Avg Price per Unit** - Average cost over time
 - **Monthly Cost Chart** - Visualize spending trends
-- **Cost per Gallon Chart** - Track price changes
+- **Price per Unit Chart** - Track price changes
 
 **Use Cases**:
 - Budget monthly propane costs
@@ -333,8 +334,8 @@ Analytics page shows specialized metrics for fifth wheels:
 ### What's Included
 ✅ **Propane Analysis**
 - Total spent on propane
-- Total gallons purchased
-- Average price per gallon
+- Total volume purchased
+- Average price per unit
 - Monthly cost trend chart
 
 ✅ **Spot Rental Analysis**

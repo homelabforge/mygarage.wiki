@@ -33,8 +33,6 @@ Traefik is a modern reverse proxy designed for Docker environments.
 **Full Example**:
 
 ```yaml
-version: '3.8'
-
 services:
   mygarage:
     image: ghcr.io/homelabforge/mygarage:latest
@@ -178,7 +176,7 @@ server {
 server {
     listen 80;
     listen [::]:80;
-    server_name garage.example.com;
+    server_name mygarage.example.com;
     return 301 https://$host$request_uri;
 }
 ```
@@ -210,34 +208,6 @@ Certbot automatically:
 **Verify Auto-Renewal**:
 ```bash
 sudo certbot renew --dry-run
-```
-
-### Nginx with Subpath (Instead of Subdomain)
-
-Access MyGarage at `https://example.com/mygarage` instead of `https://mygarage.example.com`:
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name example.com;
-
-    # SSL configuration...
-
-    location /mygarage/ {
-        proxy_pass http://localhost:8686/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Prefix /mygarage;
-    }
-}
-```
-
-**MyGarage Environment Variable** (to handle subpath):
-```yaml
-environment:
-  - MYGARAGE_BASE_PATH=/mygarage
 ```
 
 ---
@@ -313,16 +283,6 @@ mygarage.example.com {
     }
 
     reverse_proxy localhost:8686
-}
-```
-
-### Caddy with Subpath
-
-```
-example.com {
-    handle_path /mygarage/* {
-        reverse_proxy localhost:8686
-    }
 }
 ```
 
@@ -590,11 +550,7 @@ curl http://localhost:8686/health
 
 **Cause**: OIDC redirect URI doesn't match public URL
 
-**Fix**:
-```yaml
-environment:
-  - MYGARAGE_OIDC_REDIRECT_URI=https://mygarage.example.com/auth/callback  # Not localhost!
-```
+**Fix**: In **Settings → System → OIDC**, set the callback to your public URL, e.g. `https://mygarage.example.com/api/auth/oidc/callback` (not localhost).
 
 ### SSL Certificate Errors
 

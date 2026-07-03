@@ -21,8 +21,6 @@ Comprehensive installation guide for MyGarage covering Docker Compose, Docker Ru
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   mygarage:
     image: ghcr.io/homelabforge/mygarage:latest
@@ -49,8 +47,6 @@ docker-compose up -d
 For multi-user deployments or better performance:
 
 ```yaml
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -120,7 +116,7 @@ Replace `user`, `password`, and `postgres-host` with your PostgreSQL credentials
 ### Prerequisites
 
 - Python 3.14 or higher
-- Bun 1.3.4 or higher ([Install guide](https://bun.sh/docs/installation))
+- Bun 1.3.14 or higher ([Install guide](https://bun.sh/docs/installation))
 - Git
 
 ### Backend Setup
@@ -130,15 +126,11 @@ Replace `user`, `password`, and `postgres-host` with your PostgreSQL credentials
 git clone https://github.com/homelabforge/mygarage.git
 cd mygarage/backend
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# Install dependencies with uv (https://docs.astral.sh/uv/)
+uv sync  # creates .venv from pyproject.toml + uv.lock
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Run migrations
-python app/main.py  # Auto-runs migrations on first start
+# Run the app (auto-runs migrations on first start)
+uv run granian --interface asgi --host 0.0.0.0 --port 8686 --workers 1 app.main:app
 ```
 
 ### Frontend Setup
@@ -172,8 +164,8 @@ After=network.target
 Type=simple
 User=mygarage
 WorkingDirectory=/opt/mygarage/backend
-Environment="PATH=/opt/mygarage/backend/venv/bin"
-ExecStart=/opt/mygarage/backend/venv/bin/python app/main.py
+Environment="PATH=/opt/mygarage/backend/.venv/bin"
+ExecStart=/opt/mygarage/backend/.venv/bin/granian --interface asgi --host 0.0.0.0 --port 8686 --workers 1 app.main:app
 Restart=always
 
 [Install]
@@ -322,7 +314,7 @@ garage.example.com {
 
 ## Background Scheduler
 
-MyGarage includes a background scheduler for automated tasks like maintenance reminders, insurance/warranty expiration alerts, NHTSA recall checking, and odometer milestone notifications. The scheduler is **disabled by default** and must be explicitly enabled.
+MyGarage includes a background scheduler for automated tasks like maintenance reminders, insurance/warranty expiration alerts, NHTSA recall checking, odometer milestone notifications, and DEF low-level alerts. The scheduler is **disabled by default** and must be explicitly enabled.
 
 ### Enabling the Scheduler
 
@@ -349,9 +341,10 @@ docker run -d \
 
 | Job | Schedule | Description |
 |-----|----------|-------------|
-| Maintenance notifications | Daily 8 AM UTC | Checks maintenance items and sends due/overdue alerts |
+| Reminder notifications | Daily 8 AM UTC | Checks vehicle reminders and sends due/overdue alerts |
 | Document expiration | Daily 9 AM UTC | Checks insurance and warranty expiration dates |
-| Odometer milestones | Daily 10 AM UTC | Sends notifications at 10k mile milestones |
+| Odometer milestones | Daily 10 AM UTC | Sends odometer milestone notifications |
+| DEF low level | Daily 11 AM UTC | Alerts when a diesel vehicle's DEF drops below the configured threshold |
 | NHTSA recall check | Sunday 2 AM UTC | Auto-checks for new vehicle recalls |
 | API limit resets | Daily/Monthly midnight UTC | Resets usage counters for rate-limited APIs |
 

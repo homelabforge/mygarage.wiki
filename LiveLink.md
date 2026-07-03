@@ -55,6 +55,8 @@ The standard WiCAN (non-PRO) has limited flash memory and does **not** support H
 
 ## Getting Started
 
+**Admin only:** The LiveLink setup panel and global settings (ingestion token, MQTT, parameters, firmware, device list) are visible to admins only. Per-device actions such as linking a device or issuing a device token also require ownership of the device's linked vehicle.
+
 ### Prerequisites
 
 1. WiCAN device installed in your vehicle's OBD2 port
@@ -189,6 +191,8 @@ wican/{device_id}/can/rx      → Telemetry parameters
 - ❌ Requires MQTT broker setup (e.g., Mosquitto)
 - ❌ Additional infrastructure to maintain
 
+**Device commands:** Over MQTT, MyGarage can send `get_vbatt`, `get_autopid_data`, and `reboot` to a WiCAN device.
+
 ### Running Both Simultaneously
 
 You can enable both HTTPS POST and MQTT at the same time. LiveLink's payload deduplication ensures the same telemetry isn't stored twice if it arrives through both channels.
@@ -245,7 +249,10 @@ Drive session history with statistics for each trip.
 **Session detection:** LiveLink automatically creates sessions when:
 - ECU status transitions from **offline → online** (engine start)
 - ECU status transitions from **online → offline** (engine stop)
-- No data received for 5+ minutes (timeout fallback)
+
+A configurable grace period (0-300s, default 60s) delays ending a session after WiFi drops, preventing phantom micro-sessions.
+
+Trip-computer (OBC) values from the most recent drive session can auto-fill a new fuel record via the fuel form's **Auto-fill from last drive** button.
 
 ### Charts Tab
 
@@ -297,7 +304,7 @@ Per-device tokens can be revoked without affecting other devices.
 
 ### Firmware Updates
 
-LiveLink checks GitHub daily for new WiCAN firmware releases. When an update is available:
+LiveLink checks GitHub daily for new WiCAN firmware releases, matched to your device's track (OBD vs PRO). When an update is available:
 
 - An update badge appears on the device row
 - Click **"Open Device UI"** to access WiCAN's web interface
@@ -376,7 +383,7 @@ Click **"Purge Old Data"** to immediately delete telemetry older than your reten
 
 ## Alerts & Notifications
 
-LiveLink integrates with MyGarage's ntfy notification system.
+LiveLink integrates with MyGarage's notification system (7 backends, e.g. Discord, ntfy, email).
 
 ### Alert Types
 
@@ -396,7 +403,7 @@ LiveLink integrates with MyGarage's ntfy notification system.
 
 ### Alert Cooldown
 
-To prevent notification spam, alerts have a 30-minute cooldown. The same alert won't fire again until the cooldown expires.
+To prevent notification spam, alerts honor a configurable cooldown (an admin setting) — the same alert won't fire again until it expires.
 
 ---
 
@@ -422,6 +429,7 @@ To prevent notification spam, alerts have a 30-minute cooldown. The same alert w
 2. **AutoPID configured?** — WiCAN needs PIDs to poll
 3. **Decoded output?** — Ensure AutoPID outputs decoded JSON, not raw CAN frames
 4. **Device enabled?** — Check the device isn't disabled in MyGarage
+5. **Values rejected?** — LiveLink drops readings that fail range or rate-of-change checks (garbage from partial ECU wakes); rejected values are logged
 
 ### MQTT Connection Failed
 
@@ -450,9 +458,9 @@ To prevent notification spam, alerts have a 30-minute cooldown. The same alert w
 
 **Symptoms:** Missing telemetry during certain times
 
-**Cause:** WiCAN only transmits when connected to WiFi. When your vehicle is away from home, no data reaches MyGarage.
+**Cause:** WiCAN only transmits live data when connected to WiFi. When your vehicle is away from home, no live data reaches MyGarage.
 
-**Note:** This is expected behavior. WiCAN does not currently buffer and replay data when WiFi reconnects. Data resumes when the vehicle returns to WiFi range.
+**Backfill:** If your WiCAN logs to an SD card while offline, MyGarage pulls that data to fill the gaps automatically when the device reconnects. An admin can also trigger a backfill manually.
 
 ---
 

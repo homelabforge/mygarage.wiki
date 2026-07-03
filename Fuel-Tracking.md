@@ -22,62 +22,40 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
 1. From dashboard, click vehicle card → **"Add Fuel"**
 2. Fill in required fields:
    - **Fill-Up Date** - When you filled up (defaults to today)
-   - **Odometer Reading** - Current mileage **(required for MPG)**
-   - **Gallons** - Amount of fuel added **(required)**
-   - **Full Tank?** - Check if filled to full **(required for accurate MPG)**
+   - **Odometer Reading** - Current mileage **(always required)**
+   - **Fuel Amount** - Gallons or liters, matching your unit preference **(required unless "Missed Fill-up" is checked)**
+   - **Full Tank?** - Check if filled to full (needed for a fuel-economy figure)
 3. Add optional details:
-   - **Price per Gallon** - Cost per unit (auto-calculates total)
+   - **Price per Unit** - Cost per gallon/liter (auto-calculates total)
    - **Total Cost** - Total amount paid (manual override)
    - **Gas Station** - Where you filled up
-   - **Fuel Grade** - Regular, Mid-Grade, Premium, Diesel, E85
 4. Click **"Save"**
 
 MyGarage automatically calculates:
-- ✅ **MPG** (Miles Per Gallon) - Based on distance since last fill-up
-- ✅ **Cost per Mile** - Fuel cost divided by miles driven
-- ✅ **Cost per Gallon** - If you enter total cost without price per gallon
+- **Fuel economy** - MPG on imperial accounts, L/100km on metric accounts
+- **Cost per distance** - Fuel cost divided by distance driven
+- **Cost per unit** - If you enter total cost without price per unit
 
 ### Detailed Fuel Entry
 
-For comprehensive tracking:
+The full fuel form (vehicle detail page → **Fuel** tab → **Add Fill-Up**) adds optional fields beyond the quick add:
 
-1. Go to vehicle detail page → **"Fuel History"** tab
-2. Click **"Add Fill-Up"**
-3. Fill in all fields:
+- **Fill-Up Time** - Enables "Auto-fill from last drive"
+- **Payment Method** - Cash, Credit, Debit, Fleet Card, App, Other
+- **Gas Station** - Autocomplete from your address book; new stations are saved unless you check **One-time visit**
+- **Driver** - A household member or a typed name
+- **Trip Type** - Private, Business, Commute, Other
+- **Outside Temperature**
+- **Trip computer (OBC)** - Reported consumption, average speed, and trip duration. **Auto-fill from last drive** pulls these from your most recent LiveLink drive session (within 24h) when a fill-up time is set.
+- **Notes** - Free-form
 
-**Fill-Up Details**:
-- **Date** - When filled up
-- **Odometer Reading** - Current mileage **(critical for MPG calculation)**
-- **Trip Odometer** - Distance since last fill (optional, for verification)
-- **Gallons/Liters** - Fuel quantity **(required)**
-- **Full Tank?** - Did you fill to full? **(check for accurate MPG)**
-
-**Pricing**:
-- **Price per Gallon/Liter** - Unit cost
-- **Total Cost** - Total amount paid
-- **Payment Method** - Cash, Credit Card, Fleet Card
-
-**Location**:
-- **Gas Station** - Brand/name (e.g., "Shell", "Costco", "BP")
-- **Address** - Station location (optional)
-- **Fuel Grade** - Regular (87), Mid-Grade (89), Premium (91+), Diesel
-
-**Conditions** (optional but useful for analysis):
-- **Driving Conditions** - Highway, City, Mixed
-- **AC Usage** - On, Off
-- **Cargo Load** - Empty, Light, Heavy
-- **Tire Pressure** - If you checked (e.g., "35 PSI")
-
-**Notes**:
-- Free-form notes (e.g., "Long highway trip to Denver", "A/C broken, MPG should be higher")
-
-4. Click **"Save Fill-Up"**
+On multi-fuel vehicles (flex / PHEV / dual-fuel), a per-fill **Fuel Type** dropdown records which fuel was used.
 
 ---
 
 ## Understanding MPG Calculations
 
-MyGarage calculates MPG using the **distance-per-volume method**:
+Imperial accounts display **MPG**; metric accounts display **L/100km** (the unit stored internally). MyGarage calculates economy using the **distance-per-volume method**:
 
 ### How MPG is Calculated
 
@@ -135,43 +113,46 @@ If you can't fill to full (e.g., budget constraints, topping off), you can still
 
 ---
 
-## Fuel Grades & Types
+## Fuel Types
 
-MyGarage supports multiple fuel types:
+A vehicle's fuel type is set on the vehicle (prefilled from the VIN decode). Supported values:
 
-### Gasoline
-- **Regular (87 octane)** - Most common
-- **Mid-Grade (89 octane)** - Some vehicles recommend
-- **Premium (91-93 octane)** - High-performance, luxury vehicles
-- **E85 (85% ethanol)** - Flex-fuel vehicles
+- Gasoline
+- Diesel
+- Electric
+- Hybrid
+- Plug-in Hybrid
+- E85 / Flex Fuel
+- Propane / LPG
+- CNG
+- Hydrogen
+- Other
 
-### Diesel
-- **Diesel #2** - Standard diesel fuel
-- **Biodiesel (B5, B20)** - Renewable diesel blend
+Octane grades and diesel sub-grades (87/89/91, B20, etc.) are not tracked separately.
 
 ### Propane (Fifth Wheels & RVs)
 
-- **Propane** - For fifth wheel and RV vehicles
-  - Tracked separately from regular fuel
-  - Dedicated propane tab (visible for RVs and Fifth Wheels)
-  - Track bottle size, cost, price per unit, vendor
-  - Analytics show propane spending trends and cost per gallon
+- **Propane** - For RVs, fifth wheels, and travel trailers
+  - Tracked separately from motor fuel
+  - Dedicated propane tab (visible for RVs, fifth wheels, and travel trailers)
+  - Track volume, cost, price per unit, vendor
+  - Analytics show propane spending trends and cost per unit
 
 **How to Track Propane**:
-1. Add vehicle as type "RV" or "FifthWheel"
+1. Add vehicle as type "RV", "FifthWheel", or "TravelTrailer"
 2. Navigate to vehicle detail page
-3. Click **"Propane"** tab (only visible for RVs and fifth wheels)
+3. Click **"Propane"** tab
 4. Click **"Add Propane Fill"**
 5. Fill in:
    - **Date** - When filled
-   - **Propane Gallons** - Bottle size (required)
+   - **Propane Volume** - Gallons or liters, matching your unit preference (required)
    - **Cost** - Total cost (required)
    - **Price per Unit** - Auto-calculated or manual entry
    - **Vendor** - Where you filled (optional)
    - **Notes** - Any additional details
 6. Click **"Save"**
 
-**Note**: RVs can track both motor fuel (diesel/gasoline) AND propane separately. Fifth wheels only track propane (no motor fuel or odometer).
+**Note**: RVs can track both motor fuel (diesel/gasoline) AND propane separately. Fifth wheels and travel trailers track propane only (no motor fuel or odometer). See [Fifth Wheels & RVs](Fifth-Wheels-And-RVs).
 
 ### Electric Vehicles (EVs)
 
@@ -206,18 +187,6 @@ MyGarage now supports **Electric** and **Hybrid** vehicles with smart charging t
 - **Charging costs** - Total spent on electricity vs gasoline (for hybrids)
 - **Cost per mile** - Operating cost for electric driving
 - **Monthly trends** - Visualize charging patterns and costs
-
-### Alternative Fuels
-
-**Coming Soon** ⏳:
-- **Hydrogen (kg)** - Planned for future release
-
-Currently, MyGarage supports gasoline, diesel, propane, and electric (kWh) tracking.
-
-**Tracking Different Fuel Types**:
-- Useful for flex-fuel vehicles (can use E85 or regular)
-- Compare costs/efficiency between fuel grades
-- Track premium vs regular performance difference
 
 ---
 
@@ -255,45 +224,13 @@ MyGarage provides rich analytics for fuel tracking:
 - Find cheapest gas stations
 - Identify price seasonality
 
-### Driving Patterns
-
-**Highway vs City MPG**:
-- Filter by driving conditions
-- Compare efficiency in different scenarios
-
-**Fuel Efficiency by Month**:
-- Identify seasonal patterns
-- Winter: Lower MPG (cold starts, snow)
-- Summer: Better MPG (warmer weather, less idling)
-
-### Station Comparison
-
-**Gas Station Performance**:
-- Compare MPG by gas station brand
-- Identify "bad gas" stations (ethanol content, quality)
-- Find most cost-effective stations
-
 ---
 
 ## Missed Fill-Ups
 
-If you forgot to log a fill-up:
+If you forgot to log a previous fill-up, check **"Missed Fill-up"** on your next entry. This lets you save with just the odometer reading when you don't have the fuel amount.
 
-### Option 1: Estimate and Add
-
-1. Check credit card/bank statement for date and cost
-2. Estimate gallons based on tank size
-3. Add fill-up with **"Estimated"** tag
-4. Add note: "Estimated - forgot to log on date"
-
-### Option 2: Skip and Continue
-
-1. Add next fill-up as usual
-2. MPG will be calculated over 2 fill-up intervals
-3. MPG will be slightly off but still useful
-4. Add note: "Missed previous fill-up, MPG over 2 tanks"
-
-**Best Practice**: Set up **email/push notifications** to remind you to log fill-ups.
+A missed fill-up produces no economy figure of its own and is excluded from the vehicle's average — MyGarage no longer stretches one tank's fuel across the gap (which understated consumption). The sequence re-anchors, so economy resumes on the next full fill-up.
 
 ---
 
@@ -317,21 +254,6 @@ Generate fuel reports:
 
 ---
 
-## Fuel Reminders
-
-Set up low fuel reminders:
-
-1. Go to vehicle detail page → **"Reminders"** tab
-2. Click **"Add Reminder"** → **"Low Fuel Reminder"**
-3. Configure:
-   - **Trigger** - Remind when fuel economy drops below X MPG
-   - **Threshold** - e.g., "Alert if MPG < 25" (may indicate issue)
-4. MyGarage alerts you if recent MPG falls below threshold
-
-**Use Case**: Detect issues early (clogged air filter, bad spark plugs, dragging brakes).
-
----
-
 ## Fuel Tracking Best Practices
 
 ### Log Every Fill-Up
@@ -351,22 +273,6 @@ Set up low fuel reminders:
 - ✅ **Check before filling** - Record mileage before pumping
 - ✅ **Use vehicle odometer** - Don't estimate from trip meter
 - ❌ **Don't round** - 45,342 miles, not "about 45,000"
-
-### Track Driving Conditions
-
-Optional but useful:
-- Highway trips (higher MPG)
-- City driving (lower MPG)
-- Towing/cargo (lower MPG)
-- Weather (cold = lower MPG)
-
-### Use Tags
-
-Organize fill-ups with tags:
-- **Road Trip** - Long-distance travel
-- **Towing** - Hauling trailer/cargo
-- **Winter** - Cold weather fill-ups
-- **Highway Only** - Pure highway driving
 
 ---
 
@@ -391,8 +297,8 @@ Organize fill-ups with tags:
 ### Inaccurate MPG Calculation
 
 **Possible Causes**:
-- Missed fill-up → Recalculates over 2 tanks
-- Partial fill → Uncheck "Full Tank?" to exclude from MPG
+- Missed fill-up → Check "Missed Fill-up" so the gap is excluded, not bridged
+- Partial fill → Uncheck "Full Tank?" to exclude from economy
 - Odometer error → Verify odometer reading accuracy
 - Different pump shutoff → Some pumps shut off early/late
 

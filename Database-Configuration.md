@@ -94,8 +94,6 @@ volumes:
 **Full `docker-compose.yml` with PostgreSQL**:
 
 ```yaml
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -266,6 +264,8 @@ If required:
 
 ### SQLite Backup
 
+> SQLite runs in WAL mode, so copying `mygarage.db` while the container is running is a torn copy (it misses committed data in the `-wal` sidecar). Stop the container first, or use **Settings → Backup & Restore**, which snapshots via SQLite's Online Backup API.
+
 **Method 1: File Copy (Simple)**:
 
 ```bash
@@ -283,7 +283,7 @@ docker-compose start mygarage
 
 ```bash
 # Dump to SQL file (without stopping MyGarage)
-docker exec mygarage-dev sqlite3 /data/mygarage.db .dump > mygarage-backup.sql
+docker exec mygarage sqlite3 /data/mygarage.db .dump > mygarage-backup.sql
 ```
 
 **Automated Backup Script**:
@@ -296,8 +296,10 @@ DATE=$(date +%Y-%m-%d)
 BACKUP_DIR="/backups/mygarage"
 mkdir -p "$BACKUP_DIR"
 
-# Copy SQLite database
-cp /path/to/data/mygarage.db "$BACKUP_DIR/mygarage-$DATE.db"
+# WAL-safe online backup (no container stop needed)
+docker exec mygarage sqlite3 /data/mygarage.db ".backup '/data/backup-$DATE.db'"
+docker cp "mygarage:/data/backup-$DATE.db" "$BACKUP_DIR/mygarage-$DATE.db"
+docker exec mygarage rm "/data/backup-$DATE.db"
 
 # Keep last 30 days of backups
 find "$BACKUP_DIR" -name "mygarage-*.db" -mtime +30 -delete
@@ -359,8 +361,9 @@ find "$BACKUP_DIR" -name "mygarage-*.sql.gz" -mtime +30 -delete
 # Stop MyGarage
 docker-compose stop mygarage
 
-# Replace database file
+# Replace database file and clear stale WAL/SHM sidecars
 cp mygarage-backup-2024-12-02.db data/mygarage.db
+rm -f data/mygarage.db-wal data/mygarage.db-shm
 
 # Restart MyGarage
 docker-compose start mygarage
@@ -371,8 +374,8 @@ docker-compose start mygarage
 # Stop MyGarage
 docker-compose stop mygarage
 
-# Delete existing database
-rm data/mygarage.db
+# Delete existing database and stale WAL/SHM sidecars
+rm -f data/mygarage.db data/mygarage.db-wal data/mygarage.db-shm
 
 # Restore from dump
 sqlite3 data/mygarage.db < mygarage-backup.sql
@@ -410,19 +413,19 @@ gunzip < mygarage-backup.sql.gz | docker exec -i mygarage-postgres psql -U mygar
 Reclaim unused space and defragment:
 
 ```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "VACUUM;"
+docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
 ```
 
 **Analyze (Update Statistics)**:
 
 ```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "ANALYZE;"
+docker exec mygarage sqlite3 /data/mygarage.db "ANALYZE;"
 ```
 
 **Check Integrity**:
 
 ```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
+docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
 ```
 
 ### PostgreSQL Maintenance
@@ -457,25 +460,7 @@ docker exec mygarage-postgres psql -U mygarage -c "SELECT pg_size_pretty(pg_data
 
 ### SQLite Optimization
 
-**Enable WAL Mode** (Write-Ahead Logging):
-
-Improves concurrent read performance:
-
-```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA journal_mode=WAL;"
-```
-
-**Increase Cache Size**:
-
-```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA cache_size=10000;"  # 10,000 pages
-```
-
-**Enable Memory Mapping**:
-
-```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA mmap_size=268435456;"  # 256MB
-```
+MyGarage enables WAL mode, a 30-second `busy_timeout`, and `foreign_keys=ON` automatically on every connection (since v2.30). No manual PRAGMA tuning is required.
 
 ### PostgreSQL Optimization
 
@@ -483,12 +468,7 @@ docker exec mygarage-dev sqlite3 /data/mygarage.db "PRAGMA mmap_size=268435456;"
 
 MyGarage uses SQLAlchemy connection pooling by default.
 
-**Adjust Pool Size** (environment variable):
-```yaml
-environment:
-  - MYGARAGE_DB_POOL_SIZE=20  # Default: 10
-  - MYGARAGE_DB_MAX_OVERFLOW=40  # Default: 20
-```
+The PostgreSQL connection pool is fixed in code at 5 base connections plus 10 overflow, with `pool_pre_ping` enabled. It is not configurable via environment variables.
 
 **PostgreSQL Configuration** (`postgresql.conf`):
 
@@ -538,9 +518,9 @@ ls -lh data/mygarage.db
 **Row Counts**:
 
 ```bash
-docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicles;"
-docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM service_records;"
-docker exec mygarage-dev sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM fuel_entries;"
+docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicles;"
+docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM service_records;"
+docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM fuel_entries;"
 ```
 
 ### PostgreSQL Monitoring
@@ -627,12 +607,7 @@ host    mygarage    mygarage    172.20.0.0/16    md5
 
 ### "Database is locked" (SQLite)
 
-**Cause**: Multiple write operations attempted simultaneously
-
-**Fix**:
-1. Enable WAL mode (see Performance Optimization)
-2. Reduce concurrent users
-3. Migrate to PostgreSQL
+WAL mode and a 30-second `busy_timeout` are enabled automatically (v2.30), so this should not occur under normal use. If it does, the data volume is likely on a network filesystem (NFS/SMB) that doesn't support SQLite locking, or the disk is full — use local storage and check `df -h`.
 
 ### "Connection refused" (PostgreSQL)
 
@@ -665,7 +640,6 @@ docker exec mygarage-postgres psql -U mygarage -c "SELECT 1;"
 
 **SQLite**:
 - Run `VACUUM` and `ANALYZE`
-- Enable WAL mode
 - Consider migrating to PostgreSQL
 
 **PostgreSQL**:

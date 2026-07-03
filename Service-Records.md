@@ -6,7 +6,7 @@ Complete guide to tracking vehicle maintenance, repairs, and service history in 
 
 ## Why Track Service?
 
-- **Maintenance Scheduling** - Never miss oil changes or inspections
+- **Maintenance Reminders** - Never miss oil changes or inspections
 - **Resale Value** - Documented service history increases vehicle value
 - **Warranty Claims** - Proof of regular maintenance for warranty coverage
 - **Tax Deductions** - Business vehicle expense tracking
@@ -63,16 +63,9 @@ Total: $117.95
    - Miscellaneous Fees
 5. Click **"Save"**
 
-### From Maintenance Schedule
+### Creating a Follow-up Reminder
 
-When completing scheduled maintenance:
-
-1. Open **Maintenance Schedule** modal
-2. Find the due item (e.g., "Oil Change - Due Soon")
-3. Click **"Log Service"**
-4. Form pre-populates with schedule item info
-5. Complete details and save
-6. Schedule item automatically marks as completed
+While adding a visit you can create a **Reminder** for the next service (by date, mileage, or both) so it appears on the calendar and dashboard. See [Reminders](#reminders) below.
 
 ---
 
@@ -185,58 +178,26 @@ Attach receipts, invoices, and photos to service visits.
 - Click thumbnail to open in new browser tab
 - Download original files from attachment list
 
-### OCR Benefits
-
-MyGarage extracts text from uploaded images:
-- Search for part numbers across all receipts
-- Find services by shop name
-- Locate specific invoices by keyword
-
 ---
 
-## Maintenance Schedule
+## Reminders
 
-Proactive maintenance tracking with automatic reminders.
+Proactive maintenance is tracked with **Reminders** (the maintenance-schedule system was removed in v2.25.0). Reminders live under the vehicle's **Tracking → Reminders** sub-tab and drive the calendar and dashboard.
 
-### Schedule Items
+### Reminder Types
 
-Each schedule item includes:
-- **Service Type** - What needs to be done
-- **Due Date** - When it's due (by date)
-- **Due Mileage** - When it's due (by odometer)
-- **Status** - Upcoming, Due Soon, Overdue, Completed
+Each reminder is due by:
+- **Date** - a target date
+- **Mileage** - a target odometer reading
+- **Both** - whichever comes first
+- **Smart** - interval-based, projected from recent usage
 
-### Status Colors
+Reminders show as upcoming or overdue, and can be marked **done** or **dismissed**.
 
-- **Green (Upcoming)** - Due in 30+ days / 1,000+ miles
-- **Yellow (Due Soon)** - Due within 30 days / 1,000 miles
-- **Red (Overdue)** - Past due date or mileage
+### Creating Reminders
 
-### Creating Schedule Items
-
-1. Click **"Maintenance Schedule"** button on Service tab
-2. Click **"Add Item"**
-3. Enter service type and due date/mileage
-4. Save
-
-### Using Maintenance Templates
-
-Apply manufacturer-recommended schedules:
-
-1. Open **Maintenance Schedule** modal
-2. Click **"Apply Template"** at top
-3. Select template for your vehicle type
-4. Templates create multiple schedule items at once
-
-### Completing Schedule Items
-
-When you perform scheduled maintenance:
-
-1. Click **"Log Service"** on the schedule item
-2. Service visit form opens with item pre-selected
-3. Complete the form and save
-4. Schedule item status changes to "Completed"
-5. Create a new schedule item for the next interval
+- From the **Reminders** sub-tab, add a reminder directly, or
+- Create a follow-up reminder inline while logging a service visit.
 
 ---
 
@@ -314,9 +275,9 @@ Search across:
 **Basic**: "Oil change"
 **Better**: "Oil change - Mobil 1 Extended Performance 5W-30 (6 quarts), Fram Ultra XG10575 filter"
 
-### Set Up Maintenance Schedule
+### Set Up Reminders
 
-Create schedule items for:
+Create reminders for:
 - Oil changes (every 5,000 mi / 6 months)
 - Tire rotations (every 7,500 mi)
 - Inspections (annual)
@@ -359,7 +320,7 @@ Create vendor entries for:
 ## Need Help?
 
 - **Attachment Issues** - See [Troubleshooting Guide](Troubleshooting)
-- **Schedule Problems** - See [FAQ](FAQ)
+- **Reminder Problems** - See [FAQ](FAQ)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---

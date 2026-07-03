@@ -15,8 +15,6 @@ Get MyGarage running in under 5 minutes with Docker Compose.
 Create a new directory and add this `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   mygarage:
     image: ghcr.io/homelabforge/mygarage:latest
@@ -27,6 +25,8 @@ services:
       - ./data:/data
     restart: unless-stopped
 ```
+
+> **Note:** The container runs as UID 1000. If `./data` is owned by root, fix it first: `sudo chown -R 1000:1000 ./data`.
 
 ### 2. Start MyGarage
 

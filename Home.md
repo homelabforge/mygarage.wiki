@@ -4,18 +4,21 @@ Welcome to the MyGarage documentation! MyGarage is a self-hosted vehicle mainten
 
 ## What is MyGarage?
 
-MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python 3.14 + FastAPI backend, React 19 + Bun 1.3.4 frontend), it combines powerful features with ease of deployment.
+MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python 3.14 + FastAPI backend, React 19 + Bun 1.3.14 frontend), it combines powerful features with ease of deployment.
 
 ### Key Features
 
 - **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
 - **Service Visits** - Track maintenance with line items, tax/fees, and attachments
-- **Maintenance Scheduling** - Proactive maintenance tracking with due date/mileage alerts
+- **Reminders** - Date, mileage, or smart maintenance reminders with due alerts
+- **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via WiCAN devices
 - **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
-- **Fuel Tracking** - Log fill-ups and analyze fuel economy trends
+- **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
 - **Document Management** - Store registration, insurance, and manuals with OCR
+- **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, or email
 - **Multi-Vehicle Support** - Manage cars, trucks, motorcycles, and RVs
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
+- **Languages & Currencies** - English, Polish, Ukrainian, Russian; 16 currencies
 - **Self-Hosted** - Your data stays on your infrastructure
 
 ## Getting Started

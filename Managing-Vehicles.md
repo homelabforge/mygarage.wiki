@@ -70,7 +70,8 @@ For vehicles that don't decode or international vehicles:
    - Engine (e.g., "2.0L Turbo I4")
    - Transmission (e.g., "CVT", "6-Speed Manual")
    - Drive Type (FWD, RWD, AWD, 4WD)
-   - Fuel Type (Gasoline, Diesel, Propane, Hybrid)
+   - Fuel Type - chosen from a fixed list (Gasoline, Diesel, Electric, Hybrid, Plug-in Hybrid, E85, Propane/LPG, CNG, Hydrogen, Other); unknown values are rejected
+   - Secondary Fuel Type - optional, for multi-fuel vehicles (plug-in hybrid, flex-fuel, dual-fuel)
    - Purchase Date
    - Purchase Price
    - Current Odometer
@@ -146,22 +147,17 @@ Mark sold or inactive vehicles as archived instead of deleting them:
 **How to Archive**:
 
 1. Go to vehicle detail page
-2. Click **"Edit Vehicle"**
-3. Check **"Archive this vehicle"**
-4. Optionally add **"Archive Reason"**:
-   - Sold
-   - Totaled
-   - Donated
-   - Scrapped
-   - Stored (long-term)
-5. Optionally add **"Archive Date"** (e.g., sale date)
+2. Open the **Archive** action
+3. Select an **Archive Reason** (required): Sold, Totaled, Gifted, Trade-in, or Other
+4. Optionally add sale price, sale/disposal date, and notes
+5. Choose visibility:
+   - **Visible** (default) - stays in the main list with an "archived" watermark
+   - **Hidden** - removed from the dashboard, widgets, and lists
 6. Click **"Save"**
 
 **Archived vehicles**:
-- ❌ Do not appear on main dashboard
-- ✅ Accessible via "Archived Vehicles" page
-- ✅ Service history remains intact
-- ✅ Can be restored to active status
+- Service history remains intact
+- Can be restored to active status
 
 **To View Archived Vehicles**:
 - Go to **Settings → Archived Vehicles**
@@ -207,56 +203,14 @@ Give vehicles memorable names for quick identification:
 
 Nicknames display prominently on dashboard cards.
 
-### Vehicle Tags
-
-Categorize vehicles with tags:
-- **Status**: Active, Stored, Project, For Sale
-- **Type**: Daily Driver, Weekend, Track, Show Car
-- **Fuel Type**: Gas, Diesel, Propane, Hybrid
-- **Custom tags**: Add your own categories
-
-**How to Add Tags**:
-1. Edit vehicle
-2. Scroll to **"Tags"** section
-3. Select existing tags or create new ones
-4. Click **"Save"**
-
-**Filter by Tags**:
-- Dashboard → Filter panel → Select tags
-- View only vehicles matching selected tags
-
-### Sorting Vehicles
+### Sorting and Filtering
 
 Sort dashboard vehicle cards by:
 - **Name** - Alphabetical (A-Z)
-- **Last Service** - Most recent first
-- **Odometer** - Highest mileage first
-- **Fuel Economy** - Best MPG first
-- **Purchase Date** - Newest first
-- **Custom Order** - Drag-and-drop to arrange manually
+- **Year** - Newest or oldest first
+- **Maintenance** - Most overdue reminders first
 
----
-
-## Multi-Vehicle Comparison
-
-Compare metrics across your garage:
-
-1. Go to **Analytics → Vehicle Comparison**
-2. Select 2-4 vehicles to compare
-3. View side-by-side:
-   - Total service costs
-   - Average cost per service
-   - Fuel economy (MPG)
-   - Cost per mile driven
-   - Service frequency
-   - Most common service types
-4. Export comparison report as PDF or CSV
-
-**Use Cases**:
-- Compare fuel economy between vehicles
-- Identify which vehicle costs more to maintain
-- Decide which vehicle to sell
-- Track costs before/after modifications
+If you have shared vehicles, a filter lets you show All Vehicles, My Vehicles, or Shared With Me.
 
 ---
 
@@ -269,22 +223,16 @@ Add free-form notes to any vehicle:
 - Modifications ("Installed K&N cold air intake")
 - Future plans ("Need new tires by spring")
 - Quirks ("Requires 2 pumps on gas pedal to start in winter")
-- Warranty info ("Bumper-to-bumper expires 3/2025")
 
 **How to Add Notes**:
 
 1. Go to vehicle detail page
 2. Click **"Notes"** tab
 3. Click **"Add Note"**
-4. Enter note title and content (supports Markdown)
-5. Optionally attach photos or documents
-6. Click **"Save Note"**
+4. Enter a date, an optional title, and the note content
+5. Click **"Save Note"**
 
-**Notes Features**:
-- Supports **Markdown** formatting (bold, lists, links)
-- **Pinned notes** - Keep important notes at the top
-- **Timestamped** - Auto-tracks when note was created/edited
-- **Searchable** - Find notes via global search
+Each note records when it was created and last edited.
 
 ---
 
@@ -328,45 +276,16 @@ Export individual vehicle data:
 
 ---
 
-## Sharing Vehicle Information
+## Sharing and Transferring Vehicles
 
-Share vehicle details with mechanics, buyers, or insurance:
+Vehicles are shared and transferred between MyGarage user accounts (multi-user mode). There are no public links or QR codes.
 
-1. Go to vehicle detail page
-2. Click **"Share"** button
-3. Choose sharing method:
-   - **Public Link** - Generate read-only URL (no login required)
-   - **PDF Report** - Download and email
-   - **QR Code** - Print for easy mobile access
-4. Set expiration (24 hours, 7 days, 30 days, never)
-5. Copy link or download PDF
+- **Share** - Grant another user read or write access without changing ownership, from the vehicle's **Sharing** tab.
+- **Transfer** - An admin reassigns ownership to another user account. Ownership moves immediately and the vehicle's history stays with it.
 
-**Security**:
-- Shared links are read-only (no edits possible)
-- Can revoke access at any time
-- No sensitive data exposed (purchase price hidden by default)
-- Only shares selected vehicle (not entire garage)
+See [Family Multi-User](Family-Multi-User) for details.
 
----
-
-## Vehicle Ownership Transfer
-
-When selling a vehicle, transfer data to the new owner:
-
-1. Go to vehicle detail page
-2. Click **"Transfer Ownership"**
-3. Enter new owner's email (they must have MyGarage account)
-4. Choose what to transfer:
-   - ✅ Service history
-   - ✅ Fuel logs
-   - ✅ Documents (registration, manuals)
-   - ❌ Purchase price (optional - exclude for privacy)
-   - ❌ Personal notes (optional)
-5. Click **"Send Transfer Request"**
-6. New owner accepts transfer
-7. Vehicle removed from your garage, added to theirs
-
-**Note**: This feature requires both parties to have MyGarage accounts. For one-time sharing, use **PDF Export** instead.
+To hand records to someone without an account, use **Export** (PDF/CSV/JSON) above.
 
 ---
 

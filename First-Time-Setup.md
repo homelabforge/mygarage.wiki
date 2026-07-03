@@ -36,27 +36,22 @@ On first launch, MyGarage defaults to **no authentication mode** for easy initia
 - Traditional username/password
 - JWT-based sessions
 - Best for single-user or family deployments
-- Set via environment variable: `MYGARAGE_AUTH_MODE=local`
+- Enable in **Settings → System**
 
 **OIDC/SSO Authentication**:
-- Integrate with Authentik, Keycloak, Google, Azure AD
-- Enterprise-grade single sign-on
+- Integrate with Rauthy, Keycloak, Google, Azure AD, or any OIDC provider
+- Single sign-on
 - Best for multi-user deployments
-- Requires OIDC configuration
+- Configure in **Settings → System → OIDC**
 
 ### Switching Authentication Modes
 
 To enable local authentication:
 
-1. Stop the MyGarage container
-2. Add environment variable to your `docker-compose.yml`:
-   ```yaml
-   environment:
-     - MYGARAGE_AUTH_MODE=local
-   ```
-3. Restart the container
-4. Visit the web interface - you'll see a registration page
-5. Create your first user account
+1. Visit **Settings → System**
+2. Change **Authentication Mode** to **Local** and save (takes effect immediately)
+3. Visit the web interface — you'll see a registration page
+4. Create your first user account
 
 For detailed OIDC setup, see [Authentication Guide](Authentication).
 

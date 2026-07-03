@@ -164,7 +164,7 @@ POI Finder uses your browser's geolocation API:
 
 ### Search Radius
 
-Default search radius is 5 miles from your location.
+Default search radius is 5 miles (8 km) from your location, and respects your unit preference.
 
 ### Provider API Keys
 

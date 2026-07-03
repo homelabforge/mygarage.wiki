@@ -52,16 +52,11 @@ Yes. MyGarage has a responsive web interface that works on mobile browsers. Ther
 
 ### Can I install MyGarage without Docker?
 
-Yes. See the [Installation Guide](Installation.md#bare-metal-installation) for bare metal installation instructions. You'll need Python 3.14+ and Node.js 18+.
+Yes. See the [Installation Guide](Installation.md#bare-metal-installation) for bare metal installation instructions. You'll need Python 3.14+ and Bun 1.3+.
 
 ### Does MyGarage work on Raspberry Pi?
 
-Yes! MyGarage runs on ARM architecture. Use the `ghcr.io/homelabforge/mygarage:latest` image - it's multi-arch (supports ARM64 and ARMv7).
-
-**Tested Devices**:
-- ✅ Raspberry Pi 4 (4GB RAM recommended)
-- ✅ Raspberry Pi 3B+
-- ⚠️ Raspberry Pi Zero (limited performance)
+No. The published `ghcr.io/homelabforge/mygarage:latest` image is amd64-only, so it won't run on ARM boards like the Raspberry Pi. Run it on an x86-64 host, or build your own ARM image from source.
 
 ### Can I install MyGarage on Synology or QNAP NAS?
 
@@ -103,15 +98,7 @@ By default, MyGarage starts with authentication disabled for easy initial setup.
 
 ### How do I enable authentication?
 
-See the [Authentication Guide](Authentication). TL;DR:
-
-```yaml
-environment:
-  - MYGARAGE_AUTH_MODE=local
-  - MYGARAGE_JWT_SECRET=<random-32-char-secret>
-```
-
-Restart, then visit the web interface to register the first user.
+See the [Authentication Guide](Authentication). TL;DR: open **Settings → System → Authentication** and switch to **Local** (username/password) or **OIDC**. The change takes effect immediately — no restart or environment variables. In Local mode, register the first account from the login screen.
 
 ### I forgot my password. How do I reset it?
 
@@ -160,9 +147,15 @@ See [Fuel Tracking - Electric Vehicles](Fuel-Tracking.md#electric-vehicles-evs) 
 
 ### Can I track fuel in liters instead of gallons?
 
-Not currently. MyGarage uses gallons (US) for fuel tracking. International unit support (liters, kilometers) is planned for a future release.
+Yes. Set your unit preference to metric in Settings and fuel, distance, and economy display in liters, kilometers, and L/100km. Values are stored in metric-canonical units, so switching units doesn't lose precision.
 
-**Workaround**: Track in gallons, then convert using a formula (1 gallon = 3.785 liters).
+### Does MyGarage track DEF (Diesel Exhaust Fluid)?
+
+Yes, for diesel vehicles. Fill-ups, tank level, consumption rate, and cost appear on a dedicated DEF tab, with optional low-DEF alerts. DEF is diesel-only; other vehicles don't see it.
+
+### What extra details can I log on a fuel fill-up?
+
+Beyond odometer, volume, and cost, a fill-up can record time, station, driver, payment method, trip type, outside temperature, and trip-computer (OBC) values. "Auto-fill from last drive" pulls OBC values from the most recent LiveLink drive session.
 
 ### How does VIN decoding work?
 
@@ -187,10 +180,7 @@ Map columns during import (date, odometer, cost, etc.).
 
 ### Does MyGarage send reminders automatically?
 
-Yes, if you configure email notifications:
-- Settings → Email → Configure SMTP settings
-- Add service reminders (see [Service Records](Service-Records))
-- Receive emails 7 days before due, on due date, and overdue
+Yes. Set `SCHEDULER_ENABLED=true` and configure a notification backend. A background scheduler checks for due/overdue maintenance, insurance/warranty expiry, NHTSA recalls, and odometer milestones, and sends notifications via ntfy, Gotify, Pushover, Slack, Discord, Telegram, or email (Settings → Notifications).
 
 ### Can I share my garage with family members?
 
@@ -247,11 +237,11 @@ You can use both simultaneously — LiveLink deduplicates data automatically.
 - ❌ Drive sessions during this time have gaps
 - ✅ Data resumes when you return to WiFi range
 
-WiCAN doesn't currently buffer and replay data when WiFi reconnects, so drives away from home will have gaps.
+When the device reconnects to WiFi, MyGarage backfills the gap from the WiCAN's SD-card log (SD-equipped devices) — automatically on reconnect, or via a manual admin trigger — so drives away from home are filled in after the fact.
 
 ### Why are there gaps in my telemetry data?
 
-Gaps occur when the WiCAN device loses WiFi connectivity — typically when the vehicle is away from home. This is expected behavior. Data resumes when the vehicle returns to WiFi range.
+Gaps occur when the WiCAN device loses WiFi connectivity — typically when the vehicle is away from home. On reconnect, MyGarage backfills the gap from the device's SD-card log (SD-equipped WiCAN devices), so most gaps fill in automatically once you return to WiFi range.
 
 ### How much storage does LiveLink telemetry use?
 
@@ -319,17 +309,16 @@ TL;DR: Export data as JSON, switch database, import JSON.
 
 ### How do I backup my data?
 
-**SQLite** (simple):
-```bash
-cp data/mygarage.db data/mygarage-backup.db
-```
+Easiest: **Settings → Backup & Restore** (works for both databases; SQLite backups use the Online Backup API, so they're safe while the app is running).
 
-**PostgreSQL**:
+Manual:
 ```bash
+# SQLite — stop the container first (a live copy is a torn copy under WAL)
+docker-compose stop mygarage && cp data/mygarage.db data/mygarage-backup.db && docker-compose start mygarage
+
+# PostgreSQL
 docker exec mygarage-postgres pg_dump -U mygarage mygarage > backup.sql
 ```
-
-Or use Settings → Export Data → JSON (works for both).
 
 See [Database Configuration - Backups](Database-Configuration.md#database-backups).
 
@@ -489,9 +478,7 @@ MyGarage is a self-hosted tool, so **you** are the data controller (not us). As 
 
 ### Can I customize the MyGarage interface?
 
-Not without modifying the source code. MyGarage doesn't currently support themes or customization via UI.
-
-**Planned for future release**: Dark mode, color themes.
+MyGarage includes a light/dark theme toggle. Deeper customization (custom color themes) requires modifying the source code.
 
 ### Can I contribute to MyGarage?
 
@@ -576,14 +563,6 @@ No. Use [GitHub Discussions](https://github.com/homelabforge/mygarage/discussion
 ### Will MyGarage support mobile apps (iOS/Android)?
 
 It's on the roadmap! For now, use the mobile-optimized web interface.
-
-### Will MyGarage support kilometers/liters (metric units)?
-
-Yes, this is a high-priority feature request. Planned for a future release.
-
-### Will MyGarage support multiple currencies?
-
-Yes, planned for a future release.
 
 ### Does MyGarage support OBD-II integration?
 

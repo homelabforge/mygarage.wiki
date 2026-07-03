@@ -129,30 +129,24 @@ docker-compose up -d
 
 ### Database Migration Fails on Startup
 
-**Error**: `Alembic migration failed: ...`
+MyGarage uses a custom migration runner (not Alembic). Migrations live in `backend/app/migrations/NNN_*.py` and are tracked in the `schema_migrations` table; the app stops on the first failed migration.
 
 **Fix**:
 ```bash
-# Stop MyGarage
-docker-compose stop mygarage
+# Find the failing migration number and error
+docker logs mygarage
 
-# Backup database
+# Back up the database before any manual intervention
 cp data/mygarage.db data/mygarage-backup.db
-
-# Reset migrations (DANGEROUS - only if backup exists)
-docker exec mygarage-dev python -c "from app.db import engine; Base.metadata.drop_all(engine)"
-
-# Restart (auto-runs migrations)
-docker-compose start mygarage
 ```
 
-If problem persists, restore from backup and report issue on GitHub.
+Report the failing migration and error on GitHub, then restore from backup if needed.
 
 ---
 
 ## Bun Development Issues
 
-> **Note**: MyGarage frontend uses Bun 1.3.4 as of version 2.14.3. These troubleshooting steps apply to local development only.
+> **Note**: MyGarage frontend uses Bun (currently 1.3.14; it replaced Node.js in v2.14.3). These troubleshooting steps apply to local development only.
 
 ### "Command not found: bun"
 
@@ -168,7 +162,7 @@ curl -fsSL https://bun.sh/install | bash
 source ~/.bashrc  # or ~/.zshrc
 
 # Verify installation
-bun --version  # Should show 1.3.4 or higher
+bun --version  # Should show 1.3.14 or higher
 ```
 
 ### "lockfile out of sync"
@@ -287,7 +281,7 @@ bun test
 
 **Diagnosis**:
 ```bash
-# Check Bun version (should be 1.3.4+)
+# Check Bun version (should be 1.3.14+)
 bun --version
 
 # Check disk space
@@ -402,29 +396,12 @@ docker restart mygarage
 
 **Symptoms**:
 - Error: `database is locked`
-- Slow write operations
-- Timeouts on service record creation
 
-**Causes**:
-- Multiple write operations attempted simultaneously
-- Corrupted database
-- Insufficient resources
+Since v2.30, MyGarage runs SQLite in WAL mode with a 30-second `busy_timeout`, so this error should not occur under normal concurrent writes. If it still appears:
 
-**Immediate Fix**:
-```bash
-# Restart MyGarage
-docker restart mygarage
-```
-
-**Long-Term Solutions**:
-
-#### Enable WAL Mode
-```bash
-docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA journal_mode=WAL;"
-```
-
-#### Migrate to PostgreSQL
-See [Database Configuration - Migration](Database-Configuration.md#migrating-from-sqlite-to-postgresql).
+- Ensure the data volume is on local storage — network filesystems (NFS/SMB) don't implement SQLite locking reliably.
+- Check the disk isn't full: `df -h`.
+- If the database is corrupted, see [Database Corruption](#database-corruption) below.
 
 ### Database Corruption
 
@@ -1153,25 +1130,21 @@ docker exec mygarage sqlite3 /data/mygarage.db \
 ### Alerts Not Sending
 
 **Symptoms**:
-- Threshold exceeded but no ntfy notification
+- Threshold exceeded but no notification
 - Device offline but no alert
 
 **Diagnosis**:
 ```bash
-# Check ntfy connectivity
-curl -d "test" https://ntfy.local/mygarage
-
-# Check alert settings
-docker logs mygarage 2>&1 | grep -i "alert\|ntfy"
+# Check alert settings and delivery
+docker logs mygarage 2>&1 | grep -i "alert\|notif"
 ```
 
 **Solutions**:
 
-#### ntfy Not Configured
+#### Notification Backend Not Configured
 
 **Fix**:
-- Verify ntfy server is running
-- Check Settings → Notifications for ntfy configuration
+- MyGarage supports ntfy, Gotify, Pushover, Slack, Discord, Telegram, and email. Configure at least one under Settings → Notifications and send a test.
 
 #### Alert Cooldown Active
 

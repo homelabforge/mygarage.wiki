@@ -1,287 +1,57 @@
 # Dashboard Overview
 
-The MyGarage dashboard is your central hub for monitoring all vehicles, viewing recent activity, and accessing quick actions.
-
----
-
-## Dashboard Layout
-
-The dashboard consists of three main sections:
-
-1. **Statistics Bar** (top) - High-level metrics across all vehicles
-2. **Vehicle Cards** (center) - Individual vehicle status and quick actions
-3. **Recent Activity** (bottom) - Timeline of recent events
-
----
-
-## Statistics Bar
-
-Located at the top of the dashboard, this section displays aggregate metrics:
-
-### Total Vehicles
-- Count of all vehicles in your garage
-- Click to view full vehicle list
-
-### Total Service Visits
-- Sum of all service visits across all vehicles
-- Includes oil changes, repairs, inspections, tire rotations, etc.
-- Click to view all service history
-
-### Total Spent (All Time)
-- Combined cost of all services and fuel purchases
-- Displayed in your configured currency (default: USD)
-- Useful for budgeting and tax purposes
-
-### Average Fuel Economy
-- Garage-wide MPG average (if tracking fuel)
-- Only vehicles with 2+ fill-ups contribute to this metric
-- Updates automatically with each new fuel entry
-
-### Upcoming Reminders
-- Count of service reminders due in the next 30 days
-- Red badge indicates overdue reminders
-- Click to view reminder details
+The dashboard is the MyGarage home page. It shows a grid of vehicle cards — one per vehicle — with sort and filter controls and an **Add Vehicle** button.
 
 ---
 
 ## Vehicle Cards
 
-Each vehicle is displayed as a card with key information:
+Each vehicle is a card; click it to open the full vehicle page.
 
-### Card Header
+- **Photo** with year / make / model and the VIN below it
+- **Maintenance badge** — count of overdue or upcoming reminders (red when overdue)
+- **Shared badge** — on vehicles shared with you, with a tooltip showing who shared it and whether you have view or edit access
+- **ARCHIVED watermark** — on archived vehicles
+- **Counts** — service records, fuel fill-ups, maintenance items, and documents
+- **Recent activity** — last service date, last fill-up date, and latest odometer
+- **Fuel economy** — your all-time average, plus recent economy (the average of your last 3 fill-ups)
+- **Live telemetry** — a compact LiveLink panel when the vehicle has a linked WiCAN device
+- **View Details** button
 
-- **Vehicle Photo** - Main image (click to view full size)
-- **Nickname/Name** - Display name (e.g., "Daily Driver", "2020 Honda Civic")
-- **Year, Make, Model** - Vehicle identification
-- **License Plate** - If entered
-
-### Status Indicators
-
-**Last Service**:
-- Shows days since last maintenance
-- Green: Serviced within 30 days
-- Yellow: 30-90 days since last service
-- Red: 90+ days since last service
-
-**Odometer**:
-- Current mileage reading
-- Based on most recent service or fuel entry
-
-**Fuel Economy** (if tracking):
-- Recent MPG average (last 5 fill-ups)
-- Trend indicator (↑ improving, ↓ declining, → stable)
-
-**Next Reminder**:
-- Displays soonest upcoming service reminder
-- Shows days until due or miles remaining
-- Red text if overdue
-
-### Quick Actions
-
-Each vehicle card includes quick action buttons:
-
-- **Add Service** - Record new maintenance
-- **Add Fuel** - Log a fill-up
-- **View Details** - Open full vehicle page
-- **Edit Vehicle** - Modify vehicle information
-
-### Card Sorting and Filtering
-
-**Sort** vehicle cards by:
-- **Name** (alphabetical)
-- **Newest First** (by model year)
-- **Oldest First** (by model year)
-- **By Reminders** (most overdue/upcoming first)
-
-**Filter** by ownership (if you have shared vehicles):
-- **All Vehicles** - Show everything
-- **My Vehicles** - Only vehicles you own
-- **Shared With Me** - Only vehicles shared by others
-
-Change sort and filter options via the dropdown menus above vehicle cards.
+Distances and fuel economy are shown in your unit preference (miles / MPG or km / L/100km), set in Settings.
 
 ---
 
-## Recent Activity Timeline
+## Sorting and Filtering
 
-Located at the bottom of the dashboard, this section shows a chronological timeline of events:
+Controls above the grid:
 
-### Event Types
-
-**Service Visits** (🔧):
-- Date, vehicle, vendor, service types
-- Total cost and odometer reading
-- Click to view full visit details
-
-**Fuel Fill-Ups** (⛽):
-- Date, vehicle, gallons, cost
-- MPG calculated (if previous fill-up exists)
-- Click to view fuel history
-
-**Reminders** (🔔):
-- Upcoming or overdue service reminders
-- Days/miles until due
-- Click to view reminder details
-
-**Document Uploads** (📄):
-- New registration, insurance, or other documents
-- Click to view/download document
-
-### Timeline Filters
-
-Filter recent activity by:
-- **All Events** - Show everything
-- **Services Only** - Maintenance records only
-- **Fuel Only** - Fill-ups only
-- **Reminders Only** - Upcoming/overdue reminders
-- **By Vehicle** - Filter by specific vehicle
-
-### Timeline Time Range
-
-Adjust how far back the timeline displays:
-- **Last 7 Days** (default)
-- **Last 30 Days**
-- **Last 90 Days**
-- **Last Year**
-- **All Time**
+- **Sort**: Sort by Name, Newest First, Oldest First, By Maintenance (most overdue/upcoming first)
+- **Filter** (appears only when vehicles are shared with you): All Vehicles, My Vehicles, Shared With Me
 
 ---
 
-## Search and Filters
+## Archived Vehicles
 
-### Global Search
-
-Use the search bar (top-right) to find:
-- Vehicle names/nicknames
-- Service descriptions
-- Document text (via OCR)
-- Shop/mechanic names
-- Part numbers or notes
-
-### Filter Panel
-
-Open the filter panel (left sidebar) to refine dashboard view:
-
-**By Vehicle**:
-- Select one or more vehicles to display
-
-**By Date Range**:
-- Custom date range for recent activity
-
-**By Service Type**:
-- Oil Change, Tire Rotation, Inspection, etc.
-
-**By Cost Range**:
-- Filter services by price range
+Archived vehicles show an **ARCHIVED** watermark. Turning off a vehicle's visibility ("Hide from garage") removes it from the dashboard and the [widget API](Homepage-Integration) entirely. Manage archiving from the vehicle page or Settings.
 
 ---
 
-## Dashboard Customization
+## Adding a Vehicle
 
-### Dark Mode
-
-Toggle dark mode via Settings menu (top-right):
-- **Auto** - Follow system preference
-- **Light** - Always light theme
-- **Dark** - Always dark theme
-
-### Dashboard Widgets
-
-Enable/disable dashboard widgets in Settings:
-- [ ] Show statistics bar
-- [ ] Show recent activity timeline
-- [ ] Show upcoming reminders
-- [ ] Show fuel economy charts
-
-### Default View
-
-Set your preferred default dashboard view:
-- **Grid View** - Vehicle cards in grid layout (default)
-- **List View** - Compact list with all vehicles
-- **Calendar View** - Service and reminder calendar
+Click **Add Vehicle** (top right) to open the vehicle wizard.
 
 ---
 
-## Quick Add Button
+## Mobile
 
-The **floating action button** (bottom-right, + icon) provides quick access to:
-- Add Vehicle
-- Add Service Visit
-- Add Fuel Entry
-- Add Reminder
-- Upload Document
-
-Available from any page, not just the dashboard.
+The grid collapses to one card per row on small screens. On a phone, signing in redirects to a streamlined **Quick Entry** page for fast fuel, service, and mileage logging; toggle it in **Settings → Mobile Experience**.
 
 ---
 
-## Mobile Dashboard View
+## Multi-User
 
-On mobile devices, the dashboard adapts:
-- Statistics bar stacks vertically
-- Vehicle cards display one per row
-- Recent activity shows condensed timeline
-- Quick actions accessible via swipe gestures
-
----
-
-## Multi-User Dashboards
-
-If using **local authentication** or **OIDC** mode:
-
-- Each user sees their own dashboard
-- Admin users can view all vehicles
-- Standard users only see owned and shared vehicles
-- Shared vehicles display a blue **"Shared"** badge with tooltip showing who shared and permission level
-
-### Shared Vehicle Filter
-
-When you have vehicles shared with you, a filter dropdown appears:
-- **All Vehicles** - Show both owned and shared
-- **My Vehicles** - Show only vehicles you own
-- **Shared With Me** - Show only vehicles shared by others
-
-### Family Dashboard (Admin)
-
-Admins can access the **Family Dashboard** for a unified view of all family members' vehicles:
-- Navigate to **Family** in the menu
-- See all members with their vehicles and reminder counts
-- Manage which members appear on the dashboard
-
-See [Family Multi-User](Family-Multi-User) for complete details.
-
-Configure user access in **Settings → Users** (admin only).
-
----
-
-## Export Dashboard Summary
-
-Generate a dashboard summary report:
-
-1. Click **"Export"** button (top-right)
-2. Select export format:
-   - **PDF** - Visual summary with charts
-   - **CSV** - Raw data for spreadsheets
-   - **JSON** - Complete data export
-3. Choose date range
-4. Click **"Download"**
-
-Useful for:
-- Tax records
-- Insurance documentation
-- Vehicle sale records
-- Annual maintenance review
-
----
-
-## Dashboard Performance Tips
-
-For optimal dashboard performance:
-
-- **Limit Recent Activity** - Use 7-day view instead of "All Time"
-- **Archive Old Vehicles** - Mark sold/inactive vehicles as archived
-- **Regular Backups** - Export data monthly to keep database lean
-- **Image Optimization** - Use compressed photos (< 2MB per image)
+With **local** or **OIDC** authentication, each user sees the vehicles they own plus any shared with them. Shared vehicles carry a **Shared** badge and enable the ownership filter above the grid. Family and multi-user management live under **Settings** — see [Family Multi-User](Family-Multi-User).
 
 ---
 

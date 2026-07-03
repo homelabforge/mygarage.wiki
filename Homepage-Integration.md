@@ -10,14 +10,14 @@ MyGarage exposes read-only widget endpoints for [gethomepage](https://gethomepag
 ## Create a Widget API Key
 
 1. Open MyGarage → **Settings → Integrations**.
-2. Scroll to **Homepage / Widget API Keys** and click **New Key**.
+2. Scroll to **API Keys** and click **New Key**.
 3. Name it (e.g. `Homepage`).
 4. Pick the scope:
    - **All my vehicles** — key sees every vehicle you currently own; new vehicles are included automatically.
    - **Selected vehicles only** — pick specific VINs; the key only ever reads those.
 5. Click **Create Key**. The plaintext key is shown **once**. Copy it immediately — you cannot retrieve it again. Store it alongside your other homepage secrets.
 
-Keys start with `mgwk_`. If a key ever leaks, revoke it from the same panel — the row stays for audit, but it stops working immediately.
+Keys start with `mgwk_`. If a key ever leaks, revoke it from the same panel — the row stays for audit, but it stops working immediately. A key unused for 90+ days is flagged with a **stale** badge.
 
 ## Endpoints
 
@@ -109,7 +109,7 @@ Same tile, metric mappings — just swap the two unit-bearing fields:
 
 Fuel economy uses the same full-tank pairwise logic as the in-app dashboard: `recent_*` is the average of your last 3 full-tank fill-ups; `average_*` is bounded to the last 10 to keep polled widgets fast. The metric (`l_per_100km`, `km_per_l`) and imperial (`mpg`) values are the same economy expressed three ways — pick whichever your tile shows.
 
-> **Legacy v1** (`/api/widget/*`) returns the same fields **minus** the metric ones (`odometer`, `recent_mpg`, `average_mpg`, the maintenance/record counts, etc.). Because v2 is a strict superset, migrating a tile is a pure URL change — your existing `mappings:` keep working.
+> **Legacy v1** (`/api/widget/*`) returns every field above **except** the five metric ones (`odometer_km`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`). The imperial fields (`odometer`, `recent_mpg`, `average_mpg`) and all the counts are in both. Because v2 is a strict superset, migrating a tile is a pure URL change — your existing `mappings:` keep working.
 
 ## Troubleshooting
 

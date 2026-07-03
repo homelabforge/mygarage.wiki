@@ -62,9 +62,9 @@ Share vehicles with other family members without changing ownership.
 | Permission | View Records | Add Records | Edit Records | Delete Records |
 |------------|--------------|-------------|--------------|----------------|
 | **Read** | Yes | No | No | No |
-| **Write** | Yes | Yes | Yes | No |
+| **Write** | Yes | Yes | Yes | Yes |
 
-**Note:** Only the vehicle owner (or admin) can delete records or transfer/archive the vehicle.
+**Note:** A write share covers a vehicle's child records (service, fuel, documents, etc.), including deleting them. Vehicle-level actions stay restricted: archive, share, and deleting the vehicle are owner-only; transfer is admin-only.
 
 ### Sharing a Vehicle
 
@@ -157,8 +157,7 @@ A unified view of all family members and their vehicles.
 
 **Admin Only:**
 
-1. Click **Family** in the navigation menu
-2. Or go to `/family-dashboard` directly
+Open **Settings → Family**. Family management lives under Settings; there is no top-nav item or standalone page.
 
 ### Dashboard Features
 
@@ -177,22 +176,12 @@ A unified view of all family members and their vehicles.
 
 ### Managing Dashboard Members
 
-Control which users appear on the family dashboard and their display order:
+Control which users appear on the family dashboard and their display order from the unified Family Management view (**Settings → Family**). Each member card has inline controls:
 
-1. Click **Manage Members** button (top-right of Family Dashboard)
-2. In the modal:
-   - **Toggle visibility** - Click Eye icon to show/hide member
-   - **Reorder** - Use up/down arrows to change display order
-3. Changes save automatically
+- **Toggle visibility** - Eye icon shows or hides the member
+- **Reorder** - Up/down arrows change the display order
 
-**Visible Members:**
-- Listed first with reorder controls
-- Eye icon (visible)
-
-**Hidden Members:**
-- Listed in separate section
-- EyeOff icon (hidden)
-- Can be re-enabled anytime
+Changes save automatically. Hidden members can be re-enabled at any time.
 
 ---
 
@@ -206,7 +195,7 @@ Control which users appear on the family dashboard and their display order:
 | View records | Yes | Yes | Yes | Yes |
 | Add records | Yes | Yes | No | Yes |
 | Edit records | Yes | Yes | No | Yes |
-| Delete records | Yes | No | No | Yes |
+| Delete records | Yes | Yes | No | Yes |
 | Share vehicle | Yes | No | No | Yes |
 | Transfer vehicle | No | No | No | Yes |
 | Archive vehicle | Yes | No | No | Yes |
