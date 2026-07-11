@@ -7,9 +7,10 @@ MyGarage supports multiple display languages. You can switch languages from Sett
 | Language | Code | Status |
 |----------|------|--------|
 | English | en | Complete (default) |
-| Polish | pl | 99% |
-| Ukrainian | uk | 100% |
-| Russian | ru | 100% |
+| Russian | ru | 99% |
+| Ukrainian | uk | 99% |
+| Polish | pl | 98% |
+| Brazilian Portuguese | pt-BR | 98% |
 
 ## Changing Your Language
 
@@ -29,6 +30,16 @@ Independent of language, you can set your preferred currency for displaying cost
 3. Select from 16 supported currencies (USD, EUR, GBP, PLN, UAH, and more)
 
 Currency only changes how values are displayed -- it does not convert existing amounts.
+
+## Time Format
+
+Choose how times of day are shown throughout the app:
+
+1. Go to **Settings**
+2. Under **System**, find **Time Format**
+3. Choose **12-hour** (2:30 PM) or **24-hour** (14:30)
+
+The default is 12-hour. The setting applies everywhere a time appears -- fuel fill-up times, LiveLink, backups, analytics, and the calendar's day/week view. Like language, it saves to your account (or your browser when you're not logged in).
 
 ## Contributing Translations
 

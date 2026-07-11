@@ -16,6 +16,12 @@ Configure reverse proxies (Traefik, Nginx, Caddy) to expose MyGarage with HTTPS,
 
 ---
 
+## Serving Under a Subpath
+
+By default MyGarage is served at the root of its domain (`https://mygarage.example.com/`). To serve it under a subpath instead (e.g. `https://home.example.com/mygarage/`), set **`MYGARAGE_ROOT_PATH=/mygarage`** and put a prefix-stripping proxy in front (Traefik `StripPrefix`, Nginx `location /mygarage/ { proxy_pass … }`, etc.). No image rebuild is needed — the app injects the base path at runtime, and OIDC redirects, the PWA, media, and deep links all follow the prefix. See the [README](https://github.com/homelabforge/mygarage/blob/main/README.md) for a worked example.
+
+---
+
 ## Traefik Configuration
 
 ### Overview
