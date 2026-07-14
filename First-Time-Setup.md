@@ -150,7 +150,7 @@ Track fuel economy and fill-up history:
 
 ### Fuel Tracking Tips
 
-- **Always fill to full** - Partial fills don't calculate MPG accurately
+- **Mark full tanks accurately** - Partial fills are fine; their fuel is folded into the next full tank's economy automatically
 - **Record odometer precisely** - Accuracy matters for fuel economy calculations
 - **First fill-up won't show MPG** - You need at least 2 fill-ups to calculate MPG
 - **Track consistently** - The more data, the better your analytics

@@ -832,8 +832,7 @@ docker exec mygarage top
 - Gallons entry error (half the actual amount)
 
 **Too Low** (e.g., 10 MPG on a sedan):
-- Partial fill marked as "Full Tank?"
-- Previous fill was partial (baseline inaccurate)
+- Partial fill mistakenly marked as "Full Tank?"
 - Odometer recorded incorrectly
 
 **Fix**: Edit recent fill-ups to correct data

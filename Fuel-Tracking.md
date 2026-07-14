@@ -27,7 +27,8 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
    - **Full Tank?** - Check if filled to full (needed for a fuel-economy figure)
 3. Add optional details:
    - **Price per Unit** - Cost per gallon/liter (auto-calculates total)
-   - **Total Cost** - Total amount paid (manual override)
+   - **Rebate** - Points, discounts, or cash back applied to this fill-up
+   - **Total Cost** - Amount actually paid, net of any rebate (auto-calculated, or enter manually)
    - **Gas Station** - Where you filled up
 4. Click **"Save"**
 
@@ -59,13 +60,15 @@ Imperial accounts display **MPG**; metric accounts display **L/100km** (the unit
 
 ### How MPG is Calculated
 
+At each **full tank**, MyGarage divides the distance since the previous full tank by **all fuel added since then** — the full fill-up plus any partial fills in between:
+
 ```
-MPG = (Current Odometer - Previous Odometer) / Gallons Added
+MPG = (Current Odometer - Previous full-tank Odometer) / (All gallons added since the previous full tank)
 ```
 
-**Example**:
-- Previous fill-up: 45,000 miles
-- Current fill-up: 45,350 miles
+**Example** (no partials in between):
+- Previous full tank: 45,000 miles
+- Current full tank: 45,350 miles
 - Gallons added: 12.5 gallons
 
 **Calculation**:
@@ -82,7 +85,7 @@ MPG = 28.0 MPG
 ✅ **Consistent fill method** - Always fill until pump auto-stops
 ✅ **2+ fill-ups** - First fill-up has no MPG (needs previous baseline)
 
-❌ **Partial fills skew data** - Adds fuel without accurate distance measurement
+ℹ️ **Partial fills are handled automatically** - Their fuel is folded into the next full tank's figure, so they no longer skew the numbers
 
 ### First Fill-Up
 
@@ -104,12 +107,12 @@ If you can't fill to full (e.g., budget constraints, topping off), you can still
 3. Enter gallons and cost
 4. Click **"Save"**
 
-**Limitations**:
-- ❌ No MPG calculated for partial fills
-- ❌ Next full fill-up MPG may be inaccurate (spans multiple fill-ups)
+**How they're handled**:
+- ℹ️ A partial fill shows no economy figure of its own
+- ✅ Its fuel is counted toward the **next full tank's** MPG/L100km, so the figure stays accurate
 - ✅ Fuel costs still tracked
 
-**Best Practice**: Mark as partial fill, and MyGarage will skip this entry when calculating MPG trends.
+**Best Practice**: Just uncheck "Full Tank?" for top-offs. MyGarage rolls that fuel into the next full-tank calculation automatically — you don't need to fill to full every time for accurate trends.
 
 ---
 
