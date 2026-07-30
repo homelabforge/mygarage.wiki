@@ -18,7 +18,43 @@ Configure reverse proxies (Traefik, Nginx, Caddy) to expose MyGarage with HTTPS,
 
 ## Serving Under a Subpath
 
-By default MyGarage is served at the root of its domain (`https://mygarage.example.com/`). To serve it under a subpath instead (e.g. `https://home.example.com/mygarage/`), set **`MYGARAGE_ROOT_PATH=/mygarage`** and put a prefix-stripping proxy in front (Traefik `StripPrefix`, Nginx `location /mygarage/ { proxy_pass … }`, etc.). No image rebuild is needed — the app injects the base path at runtime, and OIDC redirects, the PWA, media, and deep links all follow the prefix. See the [README](https://github.com/homelabforge/mygarage/blob/main/README.md) for a worked example.
+By default MyGarage is served at the root of its domain (`https://mygarage.example.com/`). To serve it under a subpath instead (e.g. `https://home.example.com/mygarage/`), set **`MYGARAGE_ROOT_PATH=/mygarage`** and put a prefix-stripping proxy in front. No image rebuild is needed — the app injects the base path at runtime, and OIDC redirects, the PWA, media, and deep links all follow the prefix.
+
+### nginx (subpath)
+
+```nginx
+location = /mygarage { return 308 /mygarage/; }   # bare prefix -> trailing slash
+location /mygarage/ {
+    proxy_pass http://mygarage:8686/;             # trailing slash strips /mygarage
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+### Traefik (subpath)
+
+```yaml
+# Traefik dynamic config — the router MUST attach the strip middleware, plus a
+# redirect so the bare /mygarage lands inside the /mygarage/ service-worker scope.
+http:
+  routers:
+    mygarage:
+      rule: "Host(`example.com`) && PathPrefix(`/mygarage`)"
+      middlewares: ["mygarage-bare-redirect", "mygarage-strip"]
+      service: mygarage
+  middlewares:
+    mygarage-bare-redirect:
+      redirectRegex:
+        regex: "^(https?://[^/]+)/mygarage$"
+        replacement: "${1}/mygarage/"
+        permanent: true
+    mygarage-strip:
+      stripPrefix:
+        prefixes: ["/mygarage"]
+```
+
+**OIDC:** register the redirect URI with the prefix in the full path — `https://example.com/mygarage/api/auth/oidc/callback`.
 
 ---
 
