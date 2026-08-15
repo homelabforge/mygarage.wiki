@@ -1,6 +1,10 @@
 # LiveLink
 
-Real-time vehicle telemetry monitoring using WiCAN OBD2 devices. LiveLink connects your vehicle's onboard diagnostics to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
+Real-time vehicle telemetry monitoring. LiveLink connects your vehicle's onboard diagnostics to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
+
+Telemetry can reach MyGarage two ways: a **WiCAN** OBD2 device (covered first
+below), or the **Torque Pro** Android app with any ELM327 adapter — see
+[Torque Pro](#torque-pro-no-wican-required) if you'd rather not buy hardware.
 
 ---
 
@@ -196,6 +200,62 @@ wican/{device_id}/can/rx      → Telemetry parameters
 ### Running Both Simultaneously
 
 You can enable both HTTPS POST and MQTT at the same time. LiveLink's payload deduplication ensures the same telemetry isn't stored twice if it arrives through both channels.
+
+---
+
+## Torque Pro (No WiCAN Required)
+
+[Torque Pro](https://torque-bhp.com/) is an Android OBD2 app that works with any
+cheap ELM327 Bluetooth adapter. Its built-in **Web Upload** feature can send
+telemetry straight to MyGarage, so you get live data, drive sessions and trip
+history without buying a WiCAN device.
+
+Each Torque source gets its own upload URL and token, so you can connect more
+than one phone to the same vehicle and revoke them individually.
+
+### Setting Up a Torque Source
+
+1. Go to the vehicle detail page
+2. Open **Vehicle Settings**
+3. Click **Torque Source**
+4. Click **Add source**, give it a label (e.g. "My Phone"), and click **Create**
+5. Copy the **Upload URL** — this is the full address to paste into Torque
+
+> **Copy the token now.** The device token is shown once, at creation, and
+> cannot be retrieved afterwards. If you lose it, revoke the source and create
+> a new one.
+
+Then in Torque Pro, open its web-upload settings (**Data Logging & Upload** in
+current versions), enable uploading to a web server, and paste the Upload URL
+into the web server address field. Start a session and Torque uploads while you
+drive.
+
+### ⚠️ Set Torque to Metric
+
+**In Torque Pro, set units to metric for all values** (Settings → Units).
+
+MyGarage stores telemetry in metric internally and expects Torque's values in
+metric. If Torque uploads imperial readings they are taken at face value, and
+every speed, temperature and distance imported will be wrong. This is the single
+most common cause of nonsense Torque data.
+
+Your MyGarage display units are unaffected — you can still read everything in
+MPH and °F. This setting is only about what Torque puts on the wire.
+
+### How It Works
+
+Torque sends telemetry as an HTTP **GET** with the readings encoded in the query
+string. MyGarage accepts that, and also accepts POST for other tools. Tokens are
+redacted from the server logs, so an upload URL never appears in plaintext there.
+
+### Managing and Revoking Sources
+
+The Torque Source panel lists each source with its device ID and when it was last
+seen. Click **Revoke** to cut a source off — Torque will no longer be able to
+upload until you configure it with a new source.
+
+Revoking keeps everything the source already sent. Its telemetry, drive sessions
+and DTCs stay on the vehicle; only the ability to upload more is withdrawn.
 
 ---
 

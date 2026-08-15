@@ -7,10 +7,26 @@ MyGarage supports multiple display languages. You can switch languages from Sett
 | Language | Code | Status |
 |----------|------|--------|
 | English | en | Complete (default) |
-| Russian | ru | 99% |
-| Ukrainian | uk | 99% |
-| Polish | pl | 98% |
-| Brazilian Portuguese | pt-BR | 98% |
+| German | de | 95% |
+| French | fr | 94% |
+| Polish | pl | 46% |
+| Brazilian Portuguese | pt-BR | 46% |
+| Russian | ru | 46% |
+| Ukrainian | uk | 46% |
+
+*Snapshot as of v3.0.0. The always-current figures live in
+[TRANSLATIONS.md](https://github.com/homelabforge/mygarage/blob/main/TRANSLATIONS.md),
+which is generated from the locale files.*
+
+Anything not yet translated falls back to English, so a partly translated
+language is always usable — you'll just see some English mixed in.
+
+Percentages read low even for finished work: a translation identical to its
+English source (`VIN`, `Diesel`, `{{size}} MB`) is counted as untranslated. French
+is effectively complete despite reading 94%. Polish, Portuguese, Russian and
+Ukrainian each came from a single contribution round and have not been topped
+up since, so roughly half of their UI now renders in English —
+[contributions very welcome](#contributing-translations).
 
 ## Changing Your Language
 

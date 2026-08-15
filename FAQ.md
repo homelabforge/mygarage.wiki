@@ -478,7 +478,10 @@ MyGarage is a self-hosted tool, so **you** are the data controller (not us). As 
 
 ### Can I customize the MyGarage interface?
 
-MyGarage includes a light/dark theme toggle. Deeper customization (custom color themes) requires modifying the source code.
+MyGarage includes a light/dark theme toggle in the top bar, and an accent colour
+picker offering six colours (blue, amber, teal, red, violet, green) under the
+gear icon → **Quick Settings**. Both save to your account, so the choice follows
+you between devices. Customization beyond that requires modifying the source code.
 
 ### Can I contribute to MyGarage?
 

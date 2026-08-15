@@ -1,0 +1,114 @@
+# Analytics
+
+MyGarage has two analytics views: one for a single vehicle, and one across your
+whole garage. Both are built from the records you've already entered — there's
+nothing extra to set up, though the charts get more useful the more history you
+have.
+
+Both pages have a **Help** button that explains each section in place, so this
+page covers what the views are for rather than repeating every definition.
+
+## Vehicle Analytics
+
+From a vehicle's detail page, open **Analytics & Reports**.
+
+### Cost Summary
+
+Total spend on the vehicle, how many months it covers, the monthly average, and
+the record count behind it. This is the honest answer to "what does this thing
+actually cost me?"
+
+### Spending Trends and Rolling Averages
+
+Spending by month, overlaid with **3-, 6- and 12-month rolling averages**. A
+single expensive month is noise; a rolling average that keeps climbing is a
+trend. The three windows let you separate the two — the 3-month line reacts to
+recent changes, the 12-month line shows the long-run picture.
+
+### Cost Projection
+
+Projected spend for the **next 6 and 12 months**, based on your history. Useful
+for budgeting, and for the "is it worth keeping?" conversation.
+
+### Fuel Economy Trend
+
+Economy over time, in MPG or L/100km according to your units. On hour-metered
+vehicles this is replaced by an **Engine Hours Efficiency Trend** (fuel per
+hour) and an **Engine Hours Accumulated** chart — see
+[Engine Hours Tracking](Engine-Hours-Tracking).
+
+### Fuel Efficiency Alerts
+
+Automatic flags when economy is dropping or trending down, with the recent
+figure against its baseline. It's not a diagnosis — economy falls in winter,
+towing, and city driving too — but it's a prompt to check tyre pressure and
+service intervals before something expensive develops.
+
+### Spending Anomalies
+
+Months where spend departed noticeably from your normal pattern, with the amount,
+the baseline, and how far off it was. Most have an obvious explanation (a big
+service visit); the value is in the ones that don't.
+
+### PDF Report
+
+Export the vehicle's analytics as a formatted PDF with charts — useful for
+resale, warranty claims, or handing a vehicle's history to a buyer.
+
+> PDF reports are generated in English regardless of your selected language.
+> Translation of PDF output is planned but not yet implemented.
+
+## Garage Analytics
+
+**Analytics** in the top navigation covers every vehicle at once.
+
+### Garage Cost Summary
+
+Total cost of ownership across the fleet, and what each vehicle contributes.
+
+### Cost Breakdown by Category
+
+A donut chart splitting spend into fuel, service, insurance, tax and the rest,
+with a per-category breakdown beside it. This is usually where people discover
+that fuel isn't their biggest line.
+
+### Cost by Vehicle
+
+Which vehicles cost the most to run. Compare like with like — an older car with
+more maintenance may still be cheaper overall than a newer one with payments.
+
+### Monthly Spending Trend
+
+Household spend over time across all vehicles, so seasonal patterns (winter
+tyres, holiday driving, registration renewals) become visible.
+
+### Vehicle Cost Comparison Table
+
+Side-by-side figures for every vehicle, sortable, for when the charts have told
+you *that* something differs and you want to know by how much.
+
+### Export
+
+Garage analytics can be exported for spreadsheet work. Values follow your
+configured currency and units.
+
+## Getting Good Numbers
+
+Analytics is only as good as the records behind it:
+
+- **Log every fill-up**, including partials. Gaps make economy figures wrong, not
+  just incomplete.
+- **Enter service costs including parts.** If you fit your own parts, record them
+  as [supplies](Supplies) so their cost lands on the visit.
+- **A few months of history** is the minimum before trends and projections mean
+  anything. Rolling averages need enough months to average.
+- **Currency and units follow your settings** — change them in Settings → System
+  and every figure re-renders. Values are stored independently of display units,
+  so switching never alters your data.
+
+## See Also
+
+- [Fuel Tracking](Fuel-Tracking) — the records behind economy and fuel cost
+- [Service Visits](Service-Records) — the records behind maintenance cost
+- [Engine Hours Tracking](Engine-Hours-Tracking) — analytics for hour-metered vehicles
+- [Parts & Supplies](Supplies) — getting parts cost into the numbers

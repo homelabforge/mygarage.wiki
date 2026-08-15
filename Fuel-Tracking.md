@@ -239,21 +239,57 @@ A missed fill-up produces no economy figure of its own and is excluded from the 
 
 ## Exporting Fuel Data
 
-Generate fuel reports:
+Open the vehicle's **Fuel** tab and click **Export** to download every fill-up
+as a CSV.
 
-1. Go to **"Fuel History"** → **"Export"**
-2. Select format:
-   - **PDF** - Visual report with charts
-   - **CSV** - Raw data for spreadsheets
-   - **JSON** - Complete data export
-3. Choose date range (e.g., "2024 Tax Year", "Last 12 Months")
-4. Download report
+For a formatted PDF report with charts, use the vehicle's **Analytics** page
+instead — see [Analytics](Analytics).
+
+### Exports Use Your Units
+
+**The file is written in the units you read the app in.** If your account is set
+to Imperial you get miles, gallons and price per gallon; a metric account gets
+kilometres, litres and price per litre. You don't have to choose — MyGarage uses
+your existing unit preference.
+
+The file also records which unit system it was written in, in two leading
+columns (`units_version` and `unit_system`). Those exist so that re-importing
+your own export converts the values back correctly instead of guessing. Leave
+them in place if you edit the file in a spreadsheet.
+
+Values are stored internally in metric no matter what you export, so switching
+your display units never alters the underlying data.
+
+### Round-Tripping
+
+Exporting a CSV, editing it, and importing it again is a supported workflow —
+bulk-correcting old records in a spreadsheet is much faster than clicking
+through them one at a time.
+
+> **Fixed in v3.0.0**: earlier versions mis-read their own exports on re-import,
+> multiplying distances by 1.609 and volumes by 3.785 on every round trip, and
+> imperial imports recorded price per gallon as though it were per litre. If you
+> imported fuel data on an older version, upgrading repairs the affected price
+> records automatically. Distances and volumes inflated by repeated round trips
+> cannot be recovered automatically — check a few older records against your
+> receipts.
+
+### Other Exports
+
+CSV export is also available for service visits, DEF and odometer records, and
+they follow your unit preference the same way. Engine-hours, warranty, insurance,
+tax and note exports are unaffected by units — hours and currency aren't
+converted.
+
+A whole-vehicle **JSON** export is available too. It always stores metric with
+explicitly named fields (`odometer_km`, `liters`), so it is unambiguous and
+round-trips safely regardless of your display preference.
 
 **Use Cases**:
 - Tax deductions (business mileage)
 - Expense reports (company vehicle reimbursement)
 - Personal budgeting
-- Vehicle comparison (multiple vehicles)
+- Bulk-editing records in a spreadsheet
 
 ---
 

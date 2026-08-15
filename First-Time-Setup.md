@@ -227,7 +227,7 @@ Now that you've set up your first vehicle, explore these features:
 - **Analytics** - View fuel economy trends, spending over time, and service frequency charts
 - **Export Data** - Backup your data as JSON or CSV
 - **Multi-Vehicle Comparison** - Compare fuel economy and costs across vehicles
-- **Dark Mode** - Toggle in Settings (top-right menu)
+- **Appearance** - Light/dark toggle in the top bar; six accent colours under the gear icon → Quick Settings
 - **Authentication** - Switch to local or OIDC mode for security (see [Authentication](Authentication))
 
 ---

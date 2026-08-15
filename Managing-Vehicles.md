@@ -84,7 +84,7 @@ For vehicles that don't decode or international vehicles:
 ### Primary Photo
 
 1. Go to vehicle detail page
-2. Click **"Edit Vehicle"**
+2. Open the **Photos** tab
 3. Click **"Upload Photo"** or drag-and-drop
 4. **Supported formats**: JPG, PNG, WEBP
 5. **Max size**: 10MB
@@ -118,19 +118,37 @@ Add multiple photos to showcase your vehicle:
 
 ## Editing Vehicle Information
 
-Update vehicle details at any time:
+**You edit a field by clicking the card that shows it.** Each card on the
+vehicle's Overview tab opens a slide-in panel containing just that card's
+fields, so you change what you're looking at instead of hunting through one
+long form.
 
-1. Go to vehicle detail page
-2. Click **"Edit Vehicle"** button (top-right)
-3. Modify any fields:
-   - Basic info (year, make, model, trim)
-   - Identifiers (VIN, license plate, nickname)
-   - Appearance (color, photos)
-   - Purchase info (date, price)
-   - Current odometer
-4. Click **"Save Changes"**
+| Click this card | To edit |
+|-----------------|---------|
+| **Basic Information** | Year, make, model, licence plate, exterior/interior colour, assembly location |
+| **Vehicle Details** | Trim, body class, drive type, doors, GVWR class, wheel and tyre specs |
+| **Powertrain** | Displacement, cylinders, engine and transmission description, transmission type/speeds, drivetrain |
+| **Warranty** | Warranty coverage details |
+| **Pricing** | Purchase and sale dates and prices, plus the MSRP figures |
+| **Equipment** | Standard and optional equipment — add and remove items |
+
+Make your changes and click **Save Changes**.
+
+### Vehicle Settings
+
+A handful of settings aren't shown on any card. Those live in the
+**Vehicle Settings** panel, opened from the button next to the cards:
+
+- Nickname and vehicle type
+- Usage tracking (distance, engine hours, or both)
+- Fuel type and DEF tracking
+- Window sticker upload
+- Torque Pro sources
 
 **Note**: Editing core vehicle info (year, make, model) does not affect historical service records - they remain associated with the vehicle.
+
+**Note**: The VIN cannot be changed after a vehicle is created — it's the vehicle's
+permanent identifier. Add the vehicle again if you entered the wrong VIN.
 
 ---
 
@@ -147,9 +165,9 @@ Mark sold or inactive vehicles as archived instead of deleting them:
 **How to Archive**:
 
 1. Go to vehicle detail page
-2. Open the **Archive** action
+2. Click **"Remove"** (red button in the actions row), then choose **Archive**
 3. Select an **Archive Reason** (required): Sold, Totaled, Gifted, Trade-in, or Other
-4. Optionally add sale price, sale/disposal date, and notes
+4. Optionally add notes. Sale price and date are offered for **Sold** and **Trade-in** only
 5. Choose visibility:
    - **Visible** (default) - stays in the main list with an "archived" watermark
    - **Hidden** - removed from the dashboard, widgets, and lists
@@ -182,11 +200,9 @@ Deleting a vehicle removes:
 **How to Delete**:
 
 1. Go to vehicle detail page
-2. Click **"Edit Vehicle"**
-3. Scroll to bottom
-4. Click **"Delete Vehicle"** (red button)
-5. Type vehicle name to confirm
-6. Click **"Permanently Delete"**
+2. Click **"Remove"** (red button in the actions row)
+3. Choose **Delete** rather than **Archive**
+4. Confirm when prompted
 
 ---
 

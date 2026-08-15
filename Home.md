@@ -11,14 +11,17 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
 - **Service Visits** - Track maintenance with line items, tax/fees, and attachments
 - **Reminders** - Date, mileage, or smart maintenance reminders with due alerts
-- **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via WiCAN devices
+- **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via a WiCAN device or the Torque Pro app
 - **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
+- **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
+- **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
+- **Analytics** - Cost trends, rolling averages, projections, and PDF reports
 - **Document Management** - Store registration, insurance, and manuals with OCR
 - **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, or email
-- **Multi-Vehicle Support** - Manage cars, trucks, motorcycles, and RVs
+- **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
-- **Languages & Currencies** - English, Polish, Ukrainian, Russian; 16 currencies
+- **Languages & Currencies** - English, German, French, Polish, Brazilian Portuguese, Russian, Ukrainian; 16 currencies
 - **Self-Hosted** - Your data stays on your infrastructure
 
 ## Getting Started
@@ -34,9 +37,12 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Dashboard Overview](Dashboard) - Understanding your garage at a glance
 - [Managing Vehicles](Managing-Vehicles) - Adding and editing vehicles
 - [Service Visits](Service-Records) - Tracking maintenance history
+- [Parts & Supplies](Supplies) - Fluids, filters and parts on hand, and their real cost
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
-- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN devices
+- [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
+- [Analytics](Analytics) - Cost trends, projections, and reports
+- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles
 - [Documents](Documents) - Storing and organizing vehicle documents
 - [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
