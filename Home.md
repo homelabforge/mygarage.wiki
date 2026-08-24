@@ -14,12 +14,15 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via a WiCAN device or the Torque Pro app
 - **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
+- **EV Charge Sessions** - Charge level, start and end state of charge, and battery health
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
+- **Tires** - Per-position tread, DOT and pressure tracking with wear projection and low-tread reminders
 - **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
 - **Analytics** - Cost trends, rolling averages, projections, and PDF reports
 - **Document Management** - Store registration, insurance, and manuals with OCR
-- **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, or email
-- **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
+- **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or email
+- **Inbound Webhooks** - Log fuel, odometer readings, and completed reminders from scripts or automations
+- **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, UTVs, snowmobiles, boats, bicycles and e-bikes, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
 - **Languages & Currencies** - English, German, French, Polish, Brazilian Portuguese, Russian, Ukrainian; 16 currencies
 - **Self-Hosted** - Your data stays on your infrastructure
@@ -41,8 +44,9 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
+- [Tires](Tires) - Tread readings, wear projection, and low-tread reminders
 - [Analytics](Analytics) - Cost trends, projections, and reports
-- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro
+- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles
 - [Documents](Documents) - Storing and organizing vehicle documents
 - [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
@@ -54,6 +58,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Database Configuration](Database-Configuration) - SQLite vs PostgreSQL
 - [Reverse Proxy](Reverse-Proxy) - Traefik, Nginx, and Caddy setup
 - [Homepage Integration](Homepage-Integration) - Widget API keys for gethomepage-style dashboards
+- [Inbound Webhooks](Webhooks) - Logging fuel, odometer, and reminders from scripts or automations
 
 ## Help & Support
 

@@ -259,6 +259,47 @@ and DTCs stay on the vehicle; only the ability to upload more is withdrawn.
 
 ---
 
+## Trips & Location (Torque Only)
+
+Torque Pro can report GPS position alongside its OBD2 readings. When it does,
+MyGarage records those points and builds them into trips.
+
+**This is Torque-only.** WiCAN devices do not report position, so a WiCAN-only
+setup records no location data at all, whatever the setting below says.
+
+### What You Get
+
+- **Trips** — a sub-tab on the vehicle's LiveLink tab, listing each drive session
+  that carried GPS points, with its route drawn on a map.
+- **Last known location** — a card on the vehicle's Overview showing where it was
+  last seen.
+- **GPS distance** — for Torque sessions, trip distance is calculated from the
+  GPS track rather than the odometer.
+
+### Turning It Off
+
+Location tracking is **on by default** for every vehicle, but it does nothing
+until a Torque source actually sends GPS.
+
+To turn it off, open the vehicle's **LiveLink → Trips** tab and switch off
+**Location tracking**. It is a per-vehicle setting, so turning it off on one
+vehicle leaves the others unchanged. Telemetry, drive sessions and DTCs keep
+working — only position stops being recorded.
+
+Switching it off stops new points being stored. Points already recorded stay
+until they age out (see below).
+
+### How Long Points Are Kept
+
+Location points are pruned on the same schedule and the same retention setting as
+raw telemetry — **90 days by default**, adjustable in LiveLink settings. The
+prune runs once a day.
+
+There is no button to delete location history on demand; shortening the retention
+window is the way to clear it out sooner.
+
+---
+
 ## Using LiveLink
 
 Once a device is linked to a vehicle, a **LiveLink** tab appears on that vehicle's detail page.
@@ -294,6 +335,11 @@ Monitor diagnostic trouble codes reported by the vehicle's ECU.
 
 **Bundled DTC database:** MyGarage includes ~3,000 SAE J2012 standard DTC definitions covering generic OBD2 codes (P0xxx, P2xxx, B0xxx, C0xxx, U0xxx).
 
+**Guidance on common codes:** for the codes that turn up most often, the DTC
+detail also lists likely **causes**, the **symptoms** you would expect to notice,
+and suggested **next steps**. It is a starting point for deciding whether
+something needs a shop, not a diagnosis.
+
 ### Sessions Tab
 
 Drive session history with statistics for each trip.
@@ -305,6 +351,8 @@ Drive session history with statistics for each trip.
 - Average and max speed
 - Average and max RPM
 - Coolant temperature range
+- **Idle time** - how much of the session was spent stopped with the engine running
+- **Harsh acceleration and braking counts** - derived from the speed trace
 
 **Session detection:** LiveLink automatically creates sessions when:
 - ECU status transitions from **offline → online** (engine start)

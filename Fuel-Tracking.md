@@ -52,6 +52,18 @@ The full fuel form (vehicle detail page → **Fuel** tab → **Add Fill-Up**) ad
 
 On multi-fuel vehicles (flex / PHEV / dual-fuel), a per-fill **Fuel Type** dropdown records which fuel was used.
 
+### Receipt Drafting (Optional)
+
+If you enable it under **Settings → Integrations**, MyGarage can read a pump
+receipt and pre-fill the form. Paste the text, or upload a photo or PDF.
+
+It is **off by default** and needs an LLM you point it at - a local Ollama
+instance, or any OpenAI-compatible endpoint. Nothing is sent anywhere unless you
+turn this on and configure a destination.
+
+The result is always a **draft**. It populates the form and waits for you to
+check the numbers before saving; it never writes a record on its own.
+
 ---
 
 ## Understanding MPG Calculations
@@ -185,6 +197,15 @@ MyGarage now supports **Electric** and **Hybrid** vehicles with smart charging t
 - **Hybrid vehicles**: Form shows BOTH gallons and kWh fields (track gas and electric usage)
 - **Form auto-calculates**: Total cost from kWh × price per kWh
 
+**Charge Session Details** (optional, on any record with kWh):
+- **State of charge** - the battery percentage at the start and end of the session
+- **Charge level** - Level 1, Level 2, or DC fast charging
+- **Location** - home or public
+- **Battery health** - state of health as a percentage, to watch degradation over time
+
+All five are optional. Fill in what you have; a session with only kWh still
+counts toward efficiency.
+
 **EV Analytics**:
 - **kWh/100mi** - Energy efficiency (replaces MPG for electric vehicles)
 - **Charging costs** - Total spent on electricity vs gasoline (for hybrids)
@@ -260,6 +281,16 @@ them in place if you edit the file in a spreadsheet.
 Values are stored internally in metric no matter what you export, so switching
 your display units never alters the underlying data.
 
+### US or UK Gallons
+
+If you read the app in Imperial, **Settings → System** lets you pick which
+gallon you mean: the **US** gallon (3.785 L) or the **UK / imperial** gallon
+(4.546 L). Volumes, price per gallon, and MPG all follow the choice.
+
+The two differ by about 20%, so this is worth setting before you log much. UK
+drivers who leave it on the US default will see MPG figures noticeably lower
+than the ones on their dashboard.
+
 ### Round-Tripping
 
 Exporting a CSV, editing it, and importing it again is a supported workflow —
@@ -290,6 +321,27 @@ round-trips safely regardless of your display preference.
 - Expense reports (company vehicle reimbursement)
 - Personal budgeting
 - Bulk-editing records in a spreadsheet
+
+---
+
+## Importing From Another App
+
+The **Fuel** tab's **Import** action reads MyGarage's own CSV plus exports from
+other trackers:
+
+- **Fuelio**
+- **Drivvo**
+- **Tesla / ABRP** charge exports
+- **Auto-detect**, if you are not sure which you have
+
+Pick the **odometer unit** and the **decimal separator** on the import form.
+MyGarage asks rather than guessing, because a file using `528,25` for a decimal
+comma is indistinguishable from one using a thousands comma, and guessing wrong
+silently corrupts every row.
+
+Re-importing a file you corrected in the source app is safe. Records are matched
+on the fill's own timestamp, so two charge sessions on the same day stay
+separate and a re-import updates rather than duplicates.
 
 ---
 

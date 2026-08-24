@@ -22,12 +22,25 @@ Distances and fuel economy are shown in your unit preference (miles / MPG or km 
 
 ---
 
+## Search and Notifications
+
+Two controls live in the top bar on every page:
+
+- **Search** — find a vehicle or a reminder by name from anywhere in the app
+- **Notification bell** — an inbox of overdue and upcoming reminders across all
+  your vehicles. Dismissing an item hides it from the inbox; it does **not**
+  complete the reminder, which stays due on the vehicle. Dismissals are stored
+  in the browser, so they don't follow you to another device.
+
+---
+
 ## Sorting and Filtering
 
 Controls above the grid:
 
 - **Sort**: Sort by Name, Newest First, Oldest First, By Maintenance (most overdue/upcoming first)
 - **Filter** (appears only when vehicles are shared with you): All Vehicles, My Vehicles, Shared With Me
+- **Select** — pick several vehicles at once to archive them in one action
 
 ---
 

@@ -180,6 +180,23 @@ Mark sold or inactive vehicles as archived instead of deleting them:
 **To View Archived Vehicles**:
 - Go to **Settings → Archived Vehicles**
 - Click **"Restore"** to bring back to active status
+- **Export** a vehicle's data before deleting it, so the history survives even
+  if the record does not
+
+**Archiving Several at Once**:
+
+From the dashboard, select multiple vehicles and archive them in one pass with a
+shared reason and visibility. Handy after selling off a batch or cleaning up a
+garage you inherited from an import.
+
+**Auto-Archiving**:
+
+**Settings → System → Auto-archive inactive vehicles** archives anything with no
+fuel, service, odometer, or hours activity after N days. Set `0` to disable,
+which is the default. It runs daily when the scheduler is enabled.
+
+> This setting is instance-wide. It applies to every vehicle on the instance,
+> including other users', so on a shared instance agree on the number first.
 
 ---
 

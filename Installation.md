@@ -352,7 +352,7 @@ docker run -d \
 
 - The scheduler runs **in-process** using APScheduler. Only **one instance** should have `SCHEDULER_ENABLED=true` at a time.
 - If running multiple replicas, only enable the scheduler on a single replica.
-- Notification delivery requires at least one notification service configured in Settings (ntfy, Gotify, Pushover, Slack, Discord, Telegram, or Email).
+- Notification delivery requires at least one notification service configured in Settings (ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or Email).
 - Each notification type can be toggled individually in Settings → Notifications.
 
 ---

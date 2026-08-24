@@ -149,6 +149,20 @@ See [Fuel Tracking - Electric Vehicles](Fuel-Tracking.md#electric-vehicles-evs) 
 
 Yes. Set your unit preference to metric in Settings and fuel, distance, and economy display in liters, kilometers, and L/100km. Values are stored in metric-canonical units, so switching units doesn't lose precision.
 
+### Can I type a comma as the decimal separator?
+
+Yes, since v3.0.1. Number fields accept either separator, so `528,25` and `528.25`
+are both read as the same value. This matters most on a phone, where the keyboard
+often offers only the separator matching your system locale.
+
+Thousands separators are understood too — `1 234,56`, `1.234,56` and `1,234.56`
+all work. If a value is genuinely ambiguous, your selected language decides how
+it's read.
+
+One exception: the **window sticker** MSRP fields don't yet handle a *typed*
+comma decimal. Pasted and scanned values are fine. See
+[Troubleshooting](Troubleshooting#window-sticker-msrp-reads-the-wrong-amount).
+
 ### Does MyGarage track DEF (Diesel Exhaust Fluid)?
 
 Yes, for diesel vehicles. Fill-ups, tank level, consumption rate, and cost appear on a dedicated DEF tab, with optional low-DEF alerts. DEF is diesel-only; other vehicles don't see it.
@@ -180,7 +194,7 @@ Map columns during import (date, odometer, cost, etc.).
 
 ### Does MyGarage send reminders automatically?
 
-Yes. Set `SCHEDULER_ENABLED=true` and configure a notification backend. A background scheduler checks for due/overdue maintenance, insurance/warranty expiry, NHTSA recalls, and odometer milestones, and sends notifications via ntfy, Gotify, Pushover, Slack, Discord, Telegram, or email (Settings → Notifications).
+Yes. Set `SCHEDULER_ENABLED=true` and configure a notification backend. A background scheduler checks for due/overdue maintenance, insurance/warranty expiry, NHTSA recalls, and odometer milestones, and sends notifications via ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or email (Settings → Notifications).
 
 ### Can I share my garage with family members?
 
@@ -446,6 +460,28 @@ See [Documents - OCR Text Extraction](Documents.md#ocr-text-extraction).
 
 No. All data stays on your server. The only external API call is VIN decoding (NHTSA), which sends only the VIN (no personal info).
 
+### Does MyGarage record my location?
+
+Only if you connect a **Torque Pro** source. Torque can send GPS coordinates
+alongside its OBD2 readings, and MyGarage stores those as trip routes and a
+last-known-location card. This arrived in v3.0.0.
+
+**WiCAN devices do not report position**, so a WiCAN-only setup records no
+location data at all.
+
+Location tracking is **on by default** for each vehicle, though it does nothing
+until a Torque source is actually sending GPS. To switch it off, open the
+vehicle's **LiveLink → Trips** tab and turn off **Location tracking**. It's
+per-vehicle, so each one is set independently.
+
+Points already recorded are kept for **90 days by default** and then pruned
+automatically, on the same retention setting as raw telemetry (adjustable in
+LiveLink settings). There's no on-demand delete button — shortening the retention
+window is how you clear history sooner.
+
+As with everything else, location data stays on your server. See
+[Trips & Location](LiveLink#trips--location-torque-only) for the full picture.
+
 ### Can I disable VIN decoding?
 
 VIN decoding is optional. You can always use manual entry instead of VIN decoding.
@@ -573,15 +609,20 @@ It's on the roadmap! For now, use the mobile-optimized web interface.
 
 ### Does MyGarage support vehicle telematics?
 
-**Yes, via LiveLink.** MyGarage supports real-time telemetry monitoring through WiCAN devices:
+**Yes, via LiveLink.** MyGarage supports real-time telemetry monitoring through WiCAN devices and the Torque Pro app:
 - ✅ Live engine data (RPM, speed, temperatures)
 - ✅ Drive session tracking
 - ✅ Diagnostic trouble codes (DTCs)
 - ✅ Automatic odometer sync
+- ✅ GPS trips and last known location — **Torque Pro sources only**, and switchable per vehicle. WiCAN devices don't report position. See [Trips & Location](LiveLink#trips--location-torque-only).
 
 **Not supported:**
-- ❌ GPS tracking (privacy concern, different scope)
 - ❌ Remote vehicle control
+
+> **Changed in v3.0.0.** Earlier versions of this page said GPS tracking was not
+> supported. That is no longer accurate — GPS trips arrived in v3.0.0 for Torque
+> sources. See [Does MyGarage record my location?](#does-mygarage-record-my-location)
+> for what is stored and how to switch it off.
 
 ---
 

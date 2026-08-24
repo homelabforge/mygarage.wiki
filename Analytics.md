@@ -50,6 +50,11 @@ Months where spend departed noticeably from your normal pattern, with the amount
 the baseline, and how far off it was. Most have an obvious explanation (a big
 service visit); the value is in the ones that don't.
 
+Use the range selector on the card to choose the window: last 3, 6, or 12
+months, current year, all time, or a custom start and end date. It defaults to
+the last 12 months, so a vehicle with years of history won't surface anomalies
+from long-closed chapters. The selection resets to the default each visit.
+
 ### PDF Report
 
 Export the vehicle's analytics as a formatted PDF with charts — useful for

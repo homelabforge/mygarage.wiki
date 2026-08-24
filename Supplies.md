@@ -29,6 +29,8 @@ the oil really cost you, not at nothing.
    - **Name** (required) — e.g. "5W-30 Full Synthetic"
    - **Unit Type** — **Volume** (litres/quarts) or **Count** (filters, wipers, plugs)
    - **Part Number** and **Category** (optional)
+   - **Barcode** (optional) — scan the UPC, EAN or QR off the packaging with
+     your device camera, or type it in
    - **Vehicle** — tie it to one vehicle, or leave it shared across all of them
 4. Save
 

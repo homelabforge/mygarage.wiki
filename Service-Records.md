@@ -197,7 +197,21 @@ Reminders show as upcoming or overdue, and can be marked **done** or **dismissed
 ### Creating Reminders
 
 - From the **Reminders** sub-tab, add a reminder directly, or
-- Create a follow-up reminder inline while logging a service visit.
+- Create a follow-up reminder inline while logging a service visit, or
+- Apply a **reminder pack**.
+
+### Reminder Packs
+
+A pack is a ready-made set of maintenance intervals you can apply in one click
+instead of typing out a schedule: oil and filter, tire rotation, seasonal ATV
+and UTV service, snowmobile pre-season, boat winterization, and so on.
+
+The catalog filters itself by vehicle type, so you are only offered packs that
+make sense for what you are looking at - a boat is offered winterization and not
+tire rotation.
+
+Applied reminders are ordinary reminders. Edit the intervals, or delete the ones
+you don't want, exactly as if you had entered them yourself.
 
 ---
 

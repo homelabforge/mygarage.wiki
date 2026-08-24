@@ -91,6 +91,25 @@ On the main dashboard, shared vehicles display:
 - **Tooltip** - Shows who shared and permission level
 - **Filter dropdown** - Filter by "All Vehicles", "My Vehicles", or "Shared With Me"
 
+Vehicles shared with you also get their own **Family & Friends** section on the
+dashboard, so they stay visually separate from the ones you own.
+
+---
+
+## Reference Vehicles
+
+Sometimes you want a vehicle in the app that nobody here owns: a parent's car you
+help maintain, or a friend's truck you service once a year. A **reference
+vehicle** is a lightweight record for exactly that, with no fuel log, telemetry,
+or full history behind it.
+
+Turn it on under **Settings → System → Family & Friends**. It is **off by
+default**.
+
+Adding one asks for the basics plus an optional **contact name and phone**. If
+you supply a VIN it is decoded through NHTSA the same way a real vehicle is, so
+year, make, and model fill themselves in.
+
 ---
 
 ## Vehicle Transfer
@@ -133,6 +152,11 @@ When transferring a vehicle, you choose which data to include:
 - Cannot transfer to inactive/disabled users
 - Only admins can perform transfers
 - Recipient must be an active user
+
+A vehicle with **no current owner** can be transferred too. That assigns
+ownership for the first time, which is how you adopt records that predate
+multi-user, or vehicles left behind when a user was removed. The history shows
+the previous owner as **Unassigned**.
 
 ### Transfer History
 
