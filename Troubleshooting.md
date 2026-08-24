@@ -636,22 +636,6 @@ docker stats mygarage
 # Docker Desktop → Settings → Resources → CPUs (increase to 2+)
 ```
 
-### Window Sticker MSRP Reads the Wrong Amount
-
-**Symptom**: You type an MSRP using a comma decimal — `52 528,25` — and it saves as
-`5252825`, inflating the figure by a hundred times. No error is shown.
-
-**Cause**: v3.0.1 taught number fields across MyGarage to accept either decimal
-separator, but the four MSRP fields on the window sticker screen were not
-converted. They still strip the comma instead of reading it as a decimal point.
-
-**Workarounds**:
-- Type the value with a period: `52528.25`
-- Or paste it — pasted and OCR-scanned values are handled correctly
-
-Only the window sticker MSRP fields are affected. Every other number field in the
-app, including the vehicle Pricing card, accepts either separator.
-
 ---
 
 ## Reverse Proxy Problems
