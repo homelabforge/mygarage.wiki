@@ -147,7 +147,7 @@ See [Fuel Tracking - Electric Vehicles](Fuel-Tracking.md#electric-vehicles-evs) 
 
 ### Can I track fuel in liters instead of gallons?
 
-Yes. Set your unit preference to metric in Settings and fuel, distance, and economy display in liters, kilometers, and L/100km. Values are stored in metric-canonical units, so switching units doesn't lose precision.
+Yes. Set **Metric** under **Settings → System → Units** and fuel, distance, and economy display in liters, kilometers, and L/100km. You can also mix them: **Custom** sets each quantity separately, so litres with miles, or PSI on an otherwise metric account, are both valid. Values are stored in metric-canonical units, so switching units doesn't lose precision. See [Units](Units).
 
 ### Can I type a comma as the decimal separator?
 

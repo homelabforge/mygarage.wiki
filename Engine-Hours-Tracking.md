@@ -67,7 +67,7 @@ reading and alerts you the same way it does for distance.
 Fuel economy in miles per gallon is meaningless for a generator. On an
 hour-tracked vehicle MyGarage reports:
 
-- **Fuel rate** — gallons per hour (GPH) on imperial accounts, litres per hour
+- **Fuel rate** — gallons per hour (`gal/hr`) or litres per hour
   (L/hr) on metric ones
 - **Cost per hour** — running cost per hour of operation
 

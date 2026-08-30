@@ -33,7 +33,7 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
 4. Click **"Save"**
 
 MyGarage automatically calculates:
-- **Fuel economy** - MPG on imperial accounts, L/100km on metric accounts
+- **Fuel economy** - MPG, L/100km or km/L, whichever you have set under [Units](Units)
 - **Cost per distance** - Fuel cost divided by distance driven
 - **Cost per unit** - If you enter total cost without price per unit
 
@@ -68,7 +68,7 @@ check the numbers before saving; it never writes a record on its own.
 
 ## Understanding MPG Calculations
 
-Imperial accounts display **MPG**; metric accounts display **L/100km** (the unit stored internally). MyGarage calculates economy using the **distance-per-volume method**:
+Fuel economy is shown in the unit you picked under [Units](Units): MPG, L/100km or km/L. It is stored internally as L/100km. MyGarage calculates economy using the **distance-per-volume method**:
 
 ### How MPG is Calculated
 
@@ -268,13 +268,17 @@ instead — see [Analytics](Analytics).
 
 ### Exports Use Your Units
 
-**The file is written in the units you read the app in.** If your account is set
-to Imperial you get miles, gallons and price per gallon; a metric account gets
-kilometres, litres and price per litre. You don't have to choose — MyGarage uses
-your existing unit preference.
+**The file is written in the units you read the app in.** If you read miles,
+gallons and price per gallon, that is what you get; a metric reader gets
+kilometres, litres and price per litre. You don't have to choose, MyGarage uses
+the units you already have set.
 
-The file also records which unit system it was written in, in two leading
-columns (`units_version` and `unit_system`). Those exist so that re-importing
+**Each column names its own unit**, in the header: `Odometer (mi)`,
+`Volume (gal_uk)`, `Price Per Unit (gal_us)`. Import takes each column's unit
+from the file rather than from your account, so a file exported by someone using
+different units still imports correctly. Older files that carried the unit system
+in two leading columns (`units_version` and `unit_system`) still import
+unchanged. Those exist so that re-importing
 your own export converts the values back correctly instead of guessing. Leave
 them in place if you edit the file in a spreadsheet.
 
@@ -283,9 +287,16 @@ your display units never alters the underlying data.
 
 ### US or UK Gallons
 
-If you read the app in Imperial, **Settings → System** lets you pick which
-gallon you mean: the **US** gallon (3.785 L) or the **UK / imperial** gallon
-(4.546 L). Volumes, price per gallon, and MPG all follow the choice.
+Pick the gallon you mean under **Settings → System → Units**: the **US** gallon
+(3.785 L) or the **UK / imperial** gallon (4.546 L). Volume and MPG have separate
+controls, because MPG names a gallon even if you fill up in litres.
+
+The standalone US/UK gallon switch that used to live in **Settings → System** is
+gone; these controls replace it. If your instance was set to UK gallons before
+upgrading, nothing you read changes, but **some older prices may read about 20%
+high**: a price entered while the instance was already on UK gallons was stored
+too high by that factor. Re-entering the price you actually paid corrects it.
+See [Units](Units#if-you-use-uk-gallons) for the details.
 
 The two differ by about 20%, so this is worth setting before you log much. UK
 drivers who leave it on the US default will see MPG figures noticeably lower
@@ -308,9 +319,15 @@ through them one at a time.
 ### Other Exports
 
 CSV export is also available for service visits, DEF and odometer records, and
-they follow your unit preference the same way. Engine-hours, warranty, insurance,
-tax and note exports are unaffected by units — hours and currency aren't
-converted.
+they follow your units the same way. Engine-hours, warranty, insurance,
+tax and note exports are unaffected by units, since hours and currency aren't
+converted. The LiveLink session export is the one exception that stays metric for
+everyone, writing `distance_km` and raw km/h speeds.
+
+**Report CSVs cannot be imported.** A report is a printable summary rather than a
+backup, and importing an all-records report used to create a service visit out of
+every fuel fill-up. MyGarage now refuses one with a clear error. Backups from
+**Export** still import, older files included.
 
 A whole-vehicle **JSON** export is available too. It always stores metric with
 explicitly named fields (`odometer_km`, `liters`), so it is unambiguous and

@@ -18,7 +18,7 @@ Each vehicle is a card; click it to open the full vehicle page.
 - **Live telemetry** — a compact LiveLink panel when the vehicle has a linked WiCAN device
 - **View Details** button
 
-Distances and fuel economy are shown in your unit preference (miles / MPG or km / L/100km), set in Settings.
+Distances and fuel economy are shown in your own units, set under **Settings → System → Units**. Each quantity is chosen separately, so miles with litres is a valid combination. See [Units](Units).
 
 ---
 

@@ -16,7 +16,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
 - **EV Charge Sessions** - Charge level, start and end state of charge, and battery health
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
-- **Tires** - Per-position tread, DOT and pressure tracking with wear projection and low-tread reminders
+- **Tires** - Per-position tread, DOT and pressure tracking with reading history, wear projection and low-tread reminders
 - **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
 - **Analytics** - Cost trends, rolling averages, projections, and PDF reports
 - **Document Management** - Store registration, insurance, and manuals with OCR
@@ -25,6 +25,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, UTVs, snowmobiles, boats, bicycles and e-bikes, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
 - **Languages & Currencies** - English, German, French, Polish, Brazilian Portuguese, Russian, Ukrainian; 16 currencies
+- **Units** - Imperial, metric, or a custom set with a separate unit for each of eleven quantities
 - **Self-Hosted** - Your data stays on your infrastructure
 
 ## Getting Started
@@ -44,13 +45,14 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
-- [Tires](Tires) - Tread readings, wear projection, and low-tread reminders
+- [Tires](Tires) - Tread and pressure readings, wear projection, and low-tread reminders
 - [Analytics](Analytics) - Cost trends, projections, and reports
 - [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles
 - [Documents](Documents) - Storing and organizing vehicle documents
 - [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
 - [Language & Translations](Language-And-Translations) - Switching languages and contributing translations
+- [Units](Units) - Imperial, metric, or per-quantity custom units
 
 ## Configuration
 
