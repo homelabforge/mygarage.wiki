@@ -1,7 +1,7 @@
 # Units
 
 MyGarage lets you set the unit for each kind of measurement separately, so you
-can read distances in miles while filling up in litres, or keep tyre pressure in
+can read distances in miles while filling up in litres, or keep tire pressure in
 PSI on an otherwise metric account.
 
 Find it in **Settings → System → Units**.
