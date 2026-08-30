@@ -41,7 +41,7 @@ hour) and an **Engine Hours Accumulated** chart — see
 
 Automatic flags when economy is dropping or trending down, with the recent
 figure against its baseline. It's not a diagnosis — economy falls in winter,
-towing, and city driving too — but it's a prompt to check tyre pressure and
+towing, and city driving too — but it's a prompt to check tire pressure and
 service intervals before something expensive develops.
 
 ### Spending Anomalies
@@ -85,7 +85,7 @@ more maintenance may still be cheaper overall than a newer one with payments.
 ### Monthly Spending Trend
 
 Household spend over time across all vehicles, so seasonal patterns (winter
-tyres, holiday driving, registration renewals) become visible.
+tires, holiday driving, registration renewals) become visible.
 
 ### Vehicle Cost Comparison Table
 

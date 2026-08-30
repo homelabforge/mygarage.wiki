@@ -126,7 +126,7 @@ long form.
 | Click this card | To edit |
 |-----------------|---------|
 | **Basic Information** | Year, make, model, licence plate, exterior/interior colour, assembly location |
-| **Vehicle Details** | Trim, body class, drive type, doors, GVWR class, wheel and tyre specs |
+| **Vehicle Details** | Trim, body class, drive type, doors, GVWR class, wheel and tire specs |
 | **Powertrain** | Displacement, cylinders, engine and transmission description, transmission type/speeds, drivetrain |
 | **Warranty** | Warranty coverage details |
 | **Pricing** | Purchase and sale dates and prices, plus the MSRP figures |
