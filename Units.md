@@ -49,6 +49,21 @@ this is the control that decides which MPG you get.
 
 ---
 
+## Engine Oil Is Quoted in Quarts
+
+One quantity does not follow your volume unit directly. Nobody quotes an engine's
+oil capacity in gallons, so **oil capacity is read in quarts wherever fuel is read
+in gallons**: US volume gives the US quart, UK volume gives the Imperial quart,
+and a litre reader sees litres as before.
+
+This was wrong before v3.3.0. Oil capacity shared the fuel volume unit, so a
+reader on US gallons was asked for gallons of engine oil. Entering `12` for a
+twelve-quart engine stored 45.4 litres, and the card then read `12 gal` straight
+back, so nothing on screen looked wrong. If you recorded an oil capacity before
+upgrading, open **Fluids & Torque** on the vehicle and check it.
+
+---
+
 ## If You Use UK Gallons
 
 There used to be a standalone US/UK gallon switch in **Settings → System**. It is

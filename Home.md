@@ -16,7 +16,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
 - **EV Charge Sessions** - Charge level, start and end state of charge, and battery health
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
-- **Tires** - Per-position tread, DOT and pressure tracking with reading history, wear projection and low-tread reminders
+- **Tires** - Tread, DOT and pressure tracking with reading history, mount periods, rotation and sets, wear projection and low-tread reminders
 - **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
 - **Analytics** - Cost trends, rolling averages, projections, and PDF reports
 - **Document Management** - Store registration, insurance, and manuals with OCR
@@ -45,7 +45,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
-- [Tires](Tires) - Tread and pressure readings, wear projection, and low-tread reminders
+- [Tires](Tires) - Tread and pressure readings, mount history, rotation and sets, wear projection, and low-tread reminders
 - [Analytics](Analytics) - Cost trends, projections, and reports
 - [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles

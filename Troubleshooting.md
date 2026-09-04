@@ -17,6 +17,7 @@ Comprehensive troubleshooting for common MyGarage issues, organized by category.
 - [Fuel Tracking Problems](#fuel-tracking-problems)
 - [LiveLink Issues](#livelink-issues)
 - [Docker Issues](#docker-issues)
+- [Maintenance Mode and Repair Tools](#maintenance-mode-and-repair-tools)
 
 ---
 
@@ -1211,6 +1212,63 @@ sudo apt install docker-compose
 # Or use `docker compose` (Compose V2)
 docker compose up -d
 ```
+
+---
+
+## Maintenance Mode and Repair Tools
+
+Added in v3.3.0.
+
+`backend/tools/` ships in the runtime image and holds the scripts that repair
+LiveLink data in place. Before v3.3.0 the directory was built and then discarded,
+so every one of these commands failed with `can't open file`.
+
+**Maintenance mode.** Setting `MYGARAGE_MAINTENANCE_MODE=1` starts the instance
+for migrations only: the scheduler and MQTT subscriber do not start, the ingest
+endpoints and the admin SD-card backfill answer 503, and the telemetry writers
+refuse. The rest of the admin API stays open, so you can watch a repair and turn
+the mode back off. It exists because these tools have to see the data exactly as
+a migration left it, before any new reading arrives, and a dongle replaying its
+buffer mid-repair would corrupt the result.
+
+```
+# add to the service's environment, then restart
+MYGARAGE_MAINTENANCE_MODE=1
+```
+
+**The tools.**
+
+| Tool | What it does |
+|------|--------------|
+| `backfill_livelink_odometer.py` | Rebuilds odometer records lost to the pre-v3.3.0 units bug, from telemetry already on disk |
+| `normalize_telemetry_odometer_units.py` | Converts stored odometer telemetry to canonical kilometres |
+| `fix_session_odometer_units.py` | Converts drive-session odometers recorded in the wrong unit |
+| `recompute_session_aggregates.py` | Recomputes each session's distance, speed and RPM from the telemetry inside its own window |
+
+Run them in that order. The order matters: the backfill reads telemetry as the
+device reported it, so it has to run before the converters make the history
+metric.
+
+Each is **dry run by default**, works against the instance's own configured
+database (`--db` only if you need another), supports SQLite and PostgreSQL, and
+reads from the data whether its work is still outstanding, so running one twice
+cannot double a value. Where that cannot be decided safely the tool **exits 2**
+rather than guess, and a dry run that refused something exits 2 as well, so a
+script can gate `--apply` on it.
+
+**Expect `recompute_session_aggregates.py` to lower old drive distances, often
+sharply.** A session's distance used to be the gap between the vehicle's newest
+odometer reading at each end, so distance driven while no session was open was
+charged to whichever session opened next. Your vehicle's mileage is unaffected:
+odometer records are a separate table and nothing here writes to it.
+
+**How far back a repair reaches.** All four work from telemetry still on disk,
+and telemetry is pruned to `livelink_telemetry_retention_days` (default 90).
+Anything older is gone. If you want more history repaired, raise that setting and
+let data age out more slowly *before* upgrading.
+
+Full detail, including the exact `docker exec` sequence, is in the v3.3.0
+release notes.
 
 ---
 

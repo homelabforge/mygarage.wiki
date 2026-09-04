@@ -131,8 +131,37 @@ long form.
 | **Warranty** | Warranty coverage details |
 | **Pricing** | Purchase and sale dates and prices, plus the MSRP figures |
 | **Equipment** | Standard and optional equipment — add and remove items |
+| **Fluids & Torque** | Oil viscosity, oil capacity, oil and fuel filter part numbers, lug nut torque, coolant, brake and transmission fluid types, plus free-text notes |
 
 Make your changes and click **Save Changes**.
+
+### Fluids & Torque
+
+Added in v3.3.0. The maintenance numbers you look up in a manual and then forget:
+oil viscosity and capacity, oil filter and fuel filter part numbers, lug nut
+torque, and coolant, brake and transmission fluid types.
+
+Two things worth knowing:
+
+- **Every value is entered and shown in your own units.** Lug nut torque follows
+  your torque unit (Nm or lb-ft). Oil capacity follows your volume unit, with one
+  deliberate exception below.
+- **Oil capacity is read in quarts wherever fuel is read in gallons.** Nobody
+  quotes an engine in gallons. If your volume unit is US gallons you enter
+  quarts, and a UK volume unit gets the Imperial quart. A litre reader is
+  unaffected. Before v3.3.0 this shared the fuel unit, so entering `12` for a
+  twelve-quart engine stored 45.4 litres and the card read `12 gal` straight back
+  again, which hid the error completely. **If you entered an oil capacity before
+  upgrading, check it.**
+
+The fuel filter field is offered on every vehicle, not only diesels. A diesel's
+filters are a scheduled item and an older petrol vehicle's inline filter is a
+real service part. Leave it blank and the card omits the row.
+
+These fields also feed **Ask My Garage**, which answers oil and torque questions
+from what you have recorded rather than guessing from the year, make and model.
+
+---
 
 ### Vehicle Settings
 

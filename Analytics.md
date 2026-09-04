@@ -55,6 +55,21 @@ months, current year, all time, or a custom start and end date. It defaults to
 the last 12 months, so a vehicle with years of history won't surface anomalies
 from long-closed chapters. The selection resets to the default each visit.
 
+### Tires
+
+Added in v3.3.0.
+
+- **Tread over time** for each tire, so uneven wear between corners is visible in
+  one place rather than one card at a time
+- **Projected life**, the same distance-based estimate the tire card shows
+- **Distance on tire**, summed over the tire's mount periods
+- A **readiness** block naming the one reading to record next. Most tire numbers
+  need two readings that each carry a tread depth and an odometer, so this says
+  what is actually missing instead of leaving the panel blank.
+
+This section is on the Analytics page only. The PDF report and the garage export
+do not include it yet.
+
 ### PDF Report
 
 Export the vehicle's analytics as a formatted PDF with charts — useful for

@@ -347,18 +347,40 @@ Drive session history with statistics for each trip.
 **Session data:**
 - Start and end time
 - Duration
-- Distance traveled (if odometer available)
+- Distance traveled, read from the finest distance signal the device publishes
 - Average and max speed
 - Average and max RPM
 - Coolant temperature range
 - **Idle time** - how much of the session was spent stopped with the engine running
 - **Harsh acceleration and braking counts** - derived from the speed trace
 
-**Session detection:** LiveLink automatically creates sessions when:
-- ECU status transitions from **offline → online** (engine start)
-- ECU status transitions from **online → offline** (engine stop)
+**Session detection:** a drive is recorded when the vehicle actually moves.
+Movement means a speed at or above 5 km/h (about 3 mph), or an odometer reading
+that has gone up. An engine running while the vehicle sits still does not open a
+drive on its own, so a remote start, a winter warm-up or an idle in the driveway
+is not recorded as a trip.
 
-A configurable grace period (0-300s, default 60s) delays ending a session after WiFi drops, preventing phantom micro-sessions.
+Before v3.3.0 a session opened whenever the device connected, so a parked vehicle
+checking in became a drive. On the instance this was developed against that was
+2,921 of 3,262 recorded sessions. Those rows are kept rather than deleted: the
+Sessions tab hides the ones in which nothing moved and says how many it is
+holding back, and one click shows them again.
+
+Two settings in the LiveLink settings modal control this:
+
+- **Stop before a new drive** (default 15 minutes). How long the vehicle can sit
+  still, while still connected, before the next movement counts as a separate
+  drive. A fuel stop or a charging stop stays one drive; a longer stop becomes
+  two. This is deliberately not the five-minute session timeout: a stationary EV
+  reports neither speed nor RPM, so a five-minute window would split a drive at
+  every school pickup.
+- **How drives are detected** (default **By movement**). Switching to **By device
+  connection** restores the pre-v3.3.0 rule. It is an escape hatch for a device
+  whose speed and odometer readings MyGarage does not recognise, not a feature.
+  Settings shows a warning naming any device in that state.
+
+A configurable grace period (0-300s, default 60s) still delays ending a session
+after WiFi drops, preventing phantom micro-sessions.
 
 Trip-computer (OBC) values from the most recent drive session can auto-fill a new fuel record via the fuel form's **Auto-fill from last drive** button.
 
@@ -447,10 +469,29 @@ When your WiCAN configuration includes an odometer PID, LiveLink automatically u
 - ✅ Duplicate entries for the same day are skipped
 - ✅ LiveLink entries integrate with service reminders and fuel economy calculations
 
+**Odometer units.** A standard `A6-ODOMETER` PID reports kilometres, per SAE
+J1979. A custom autopid reports whatever the dash shows, which on a US-market
+car is usually miles. LiveLink infers the unit from the key shape and you can
+override it per device in **LiveLink settings -> Odometer units**. Set it if
+recorded mileage looks wrong. Changing it after a device has recorded readings
+is refused, with the conversion named, because it would only affect later
+readings and leave the stored ones in the other unit.
+
+**Drive distance is measured separately from the odometer.** Many dongles report
+their odometer coarsely: one WiCAN stepped only every 24 km, which recorded no
+distance at all for any trip shorter than that, and most trips are shorter than
+that. LiveLink now reads distance from the finest distance signal the device
+publishes, such as the standard `31-DISTANCESINCECODECLEAR` PID, which resolves
+to 1 km. A device whose odometer is already at least that fine is unchanged, and
+a distance counter is never used as a session's odometer reading.
+
 **If odometer isn't syncing:**
 - Verify your vehicle supports the odometer PID (not all do)
 - Check WiCAN's AutoPID includes the correct odometer PID for your make/model
 - Some vehicles require manufacturer-specific PIDs
+- Check **Odometer units** on the device if the reading lands far below the real
+  one: a miles value read as kilometres is discarded by the "must be higher"
+  guard, silently before v3.3.0 and with a log line since
 
 ---
 
