@@ -132,10 +132,29 @@ without an odometer on both there is nothing to measure the wear against and the
 estimate stays blank. If your **Wear Estimate** never fills in, that is almost
 always the reason.
 
-Since v3.3.0 the wear rate is measured against the distance driven **on that
-tire**, using its mount periods, rather than the whole odometer span between the
-two readings. If you run two sets, the old calculation counted the distance
-driven on the other set as well and over-stated how much life was left.
+Since v3.3.1 the wear rate is measured against the distance actually driven
+**on that tire** between those two readings, using its mount periods, rather
+than the vehicle's whole odometer span between them. If you run two sets, the
+earlier calculation counted the distance driven on the other set as well and
+over-stated how much life was left. v3.3.0 announced this change but did not
+complete it, so v3.3.1 is the release where it takes effect.
+
+Because of that, a **Wear Estimate** you have seen before can drop sharply after
+upgrading, and a seasonal set is where it drops most. Nothing about the tire
+changed; the earlier figure was measured over too much distance.
+
+When the mount history cannot support an honest figure, the estimate is withheld
+rather than published as a confident number. That happens when a mount period
+covering the interval is missing an odometer bound, when two periods claim the
+same kilometres (a tire cannot be in two places), when the dates and odometers
+describe different histories (which is what an odometer reset looks like), or
+when a period runs backwards. Supplying the missing odometer, or correcting the
+wrong one, fills the estimate in.
+
+A tire already at or below its minimum tread says **replace it now** whatever
+its mount history. There is no remaining life to project, so an incomplete mount
+history does not hold that answer back, and the card no longer asks for an
+odometer instead.
 
 ---
 
@@ -145,6 +164,16 @@ When a tire's current tread drops to or below its **minimum tread**, MyGarage
 creates a reminder called **Tire tread low (FL)** for that position. It shows up
 alongside your other reminders, so the calendar and your notification channels
 pick it up with no extra setup.
+
+A tire in storage gets **Tire tread low (in storage)** rather than a corner. The
+reminder belongs to the tire itself rather than to its title, so two stored tires
+no longer collide on one reminder, and a reminder you wrote yourself under the
+same name is neither adopted nor completed for you.
+
+These reminders can be edited like any other. A pending one left uneditable by an
+older version (a combined date-and-mileage reminder carrying no mileage, which
+every edit rejected) repairs itself to a plain date reminder the next time its
+tire syncs; one you have since given a real mileage target is left alone.
 
 Record a tread above the threshold, or replace the tire, and the reminder is
 marked done on its own. Clearing the tread field does not: an unknown tread
