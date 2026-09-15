@@ -465,8 +465,9 @@ When your WiCAN configuration includes an odometer PID, LiveLink automatically u
 3. The entry is marked with a **LiveLink** badge to distinguish from manual entries
 
 **Behavior:**
-- ✅ Manual entries always take precedence
-- ✅ Duplicate entries for the same day are skipped
+- ✅ LiveLink never changes an entry it did not make: a manual entry, a service visit's, a fuel-up's or a tire's stays as it is
+- ✅ LiveLink keeps one entry of its own per day and updates it as the odometer climbs; a reading no higher than what is already recorded adds nothing
+- ✅ A vehicle's current odometer is the highest reading of its latest day, whichever record entered it
 - ✅ LiveLink entries integrate with service reminders and fuel economy calculations
 
 **Odometer units.** A standard `A6-ODOMETER` PID reports kilometres, per SAE

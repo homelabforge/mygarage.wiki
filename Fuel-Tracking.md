@@ -360,6 +360,10 @@ Re-importing a file you corrected in the source app is safe. Records are matched
 on the fill's own timestamp, so two charge sessions on the same day stay
 separate and a re-import updates rather than duplicates.
 
+The file must be comma-separated, with a header row. A row that cannot be read
+is skipped and listed in the result, and the rest of the file still imports. An
+import that fails outright saves nothing from that file.
+
 ---
 
 ## Fuel Tracking Best Practices

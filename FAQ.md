@@ -185,12 +185,13 @@ MyGarage queries the [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/) (free pub
 
 **Solution**: Use manual entry for vehicles that don't decode.
 
-### Can I import data from other apps (Fuelly, Car Minder, etc.)?
+### Can I import data from other apps (Fuelio, Drivvo, etc.)?
 
-Yes. Export your data as CSV, then import via:
-- Settings → Import Data → Upload CSV
-
-Map columns during import (date, odometer, cost, etc.).
+Yes, for fuel records from **Fuelio**, **Drivvo** and **Tesla / ABRP**. Open the
+vehicle's **Fuel** tab, choose **Import**, and pick the format. Columns are
+matched by name, so there is no mapping step. A file from any other app imports
+once it uses MyGarage's own CSV columns; export a record first to see them. See
+[Fuel Tracking](Fuel-Tracking#importing-from-another-app).
 
 ### Does MyGarage send reminders automatically?
 

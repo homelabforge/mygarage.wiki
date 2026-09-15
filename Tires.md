@@ -36,14 +36,31 @@ MyGarage project when the tire will reach its wear limit.
    - **Minimum tread** - the depth that counts as worn out, `2.0` mm by
      default, shown in your own unit
    - **Notes**
+   - **Mounted**, the date the tire went on, which defaults to today, and
+     **Odometer**, in your own distance unit. Beneath the odometer MyGarage
+     offers the vehicle's reading nearest to the date you chose, with its
+     own date, and **Use** fills it in. Both appear only when you pick a
+     corner; a tire going straight to storage has no mount to date.
 4. Either mount it at a corner, or leave it **In storage**
+
+A tire going to storage can carry a **Storage location**, free text such as
+"garage shelf B". It can also be set when editing the tire or when
+dismounting it.
 
 Nothing is required beyond the tire itself. A tire added without a position goes
 to the **In storage** group, which is how you record a set you own but have not
 fitted.
 
-When you mount a tire, enter the **odometer now**. Without it the tire's distance
-cannot be worked out, and the card will say so rather than guess.
+Every operation that moves a tire, Mount, Dismount, Retire, Rotate and fitting a
+set, asks for a **date** and an **odometer**, with the same nearest-reading
+suggestion. The date defaults to today; change it when you are logging something
+you did last weekend. Without the odometer the tire's distance cannot be worked
+out, and the card says so rather than guessing.
+
+The odometer is also saved to the vehicle's odometer history as the tire's own
+entry. It never changes an entry made by you, a service visit, a fuel-up or
+LiveLink, and it adds nothing on a day that already has a reading at least as
+high.
 
 Add and Edit are separate actions, so opening a tire to check it will never
 overwrite what you already entered.
@@ -62,6 +79,12 @@ overwrite what you already entered.
 - **Retire** is what replacing a worn tire means. The tire comes off for good and
   keeps every reading and mount period. **Delete**, in the edit drawer, destroys
   that history instead, and is meant for a tire entered by mistake.
+- **Restore**, on a retired tire, puts it back in storage with its history.
+  Retired tires are hidden until you turn on **Show retired**.
+- A mount date earlier than a period the tire has already finished is
+  refused, because it would say the tire was on the vehicle twice at once. Correct
+  an existing period in the tire's mount history instead. To record a period
+  you never logged at the time, use **Add past period** in the tire's history.
 
 ## Tire Sets
 
@@ -82,6 +105,10 @@ than showing a wrong number or a blank:
   opening odometer
 - *Not recorded yet* - the tire has no mount periods
 - *Spare, never rolled* - exactly what it says
+
+When a period is missing a number, or contradicts the rest of the history, the
+card shows a **Fix** button. It opens the tire's history, where the period that
+needs attention carries a badge.
 
 ---
 
@@ -105,16 +132,34 @@ them.
 Backdated readings are safe: entering a reading from three months ago will not
 overwrite a newer measurement.
 
+A reading entered wrongly, with a mistyped odometer or the wrong date, can be
+deleted from the tire's history with **Delete**; log the correct one again
+afterwards. Deleting the tire's newest reading sets its tread and pressure back
+to the most recent earlier reading that measured them, or clears them if none
+did, unless you have changed that value on the tire since. A reading with a
+wrong odometer or date can also stop a mount, dismount, retire, rotation, set
+fit or mount history edit of that tire: the message names the reading by its
+date and odometer, so you know which one to delete.
+
 ---
 
 ## Viewing the History
 
-**Click a tire card** to open its readings, newest first, with the tread,
-pressure and odometer recorded each time and any note you left. Values are shown
-in your own units, so the history always agrees with the card it came from.
-
-Editing the tire and logging a reading still work from their own buttons on the
-card.
+**Click a tire card** to open its history. **Mount history** comes first: when
+the tire was first installed, then every period it spent on a corner, oldest
+first, each with its mount and dismount date and odometer. A period the app had
+to assume at upgrade time carries an **Assumed** badge; one that blocks a figure
+carries **Needs an odometer** or **Check this period**. **Edit** on a period lets
+you correct its dates, odometers and notes. The open period is closed with
+Dismount, not here, and a closed period is never reopened; mount the tire again
+instead. Correcting a period recorded before 3.4.0 leaves its old vehicle
+odometer record in place; delete that on the Odometer tab if it was wrong.
+A period that contradicts another period or a reading carries **Check this
+period** on both sides, with the reason beneath it. **Add past period** records
+a period you never logged at the time: pick the corner, the dates it went on
+and came off, and the odometers if you know them. It is checked against the rest
+of the history and never changes where the tire is now.
+**Readings** follow, newest first, each with **Delete**.
 
 ---
 
