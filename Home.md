@@ -10,7 +10,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 
 - **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
 - **Service Visits** - Track maintenance with line items, tax/fees, and attachments
-- **Reminders** - Date, mileage, or smart maintenance reminders with due alerts
+- **Reminders** - Date, mileage, hours or smart maintenance reminders that can repeat after each service, with due alerts and snooze
 - **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via a WiCAN device or the Torque Pro app
 - **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends

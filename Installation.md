@@ -5,6 +5,7 @@ Comprehensive installation guide for MyGarage covering Docker Compose, Docker Ru
 ## Table of Contents
 
 - [Docker Compose (Recommended)](#docker-compose-recommended)
+  - [Time Zone](#time-zone)
 - [Docker Run](#docker-run)
 - [Bare Metal Installation](#bare-metal-installation)
 - [Unraid Installation](#unraid-installation)
@@ -29,6 +30,8 @@ services:
       - "8686:8686"
     volumes:
       - ./data:/data
+    environment:
+      - TZ=America/Chicago  # your household's IANA time zone (see Time Zone below)
     restart: unless-stopped
 ```
 
@@ -77,6 +80,22 @@ volumes:
 ```
 
 ---
+
+### Time Zone
+
+MyGarage computes every calendar date (due dates, overdue badges,
+notifications, the dates forms fill in) in one household time zone,
+resolved in this order:
+
+1. **Settings -> System -> Timezone** (recommended; no restart needed)
+2. `MYGARAGE_TIMEZONE` environment variable
+3. The container's zone (`TZ`, as in the compose file above)
+4. UTC
+
+Without any of these, a default install computes dates in UTC, which shifts
+every "today" for households west of Greenwich during the evening. Log
+timestamps always stay in UTC. Scheduled jobs compute their *dates* in the
+household zone, but their *trigger times* follow the container's zone.
 
 ## Docker Run
 

@@ -442,6 +442,17 @@ LiveLink checks GitHub daily for new WiCAN firmware releases, matched to your de
 
 ⚠️ MyGarage cannot update WiCAN firmware directly — you must use the device's web UI.
 
+**Notifications fire once per release.** Since v3.5.0 you are told about a
+given firmware version one time per device, not every day until you update.
+The next release notifies you again.
+
+**Skipping a version.** If you do not intend to install a release, click
+**"Skip this version"** on the device row. The row then shows
+**Skipped v{version}** and that version never notifies again, while the update
+badge stays visible so you do not forget the device is behind. **Resume update
+notifications** undoes it, though a version you were already notified about
+will not notify a second time. Skipping is per device and admin only.
+
 ### Unlinking a Device
 
 To move a device to a different vehicle:

@@ -143,7 +143,19 @@ A vehicle's fuel type is set on the vehicle (prefilled from the VIN decode). Sup
 - Hydrogen
 - Other
 
-Octane grades and diesel sub-grades (87/89/91, B20, etc.) are not tracked separately.
+### Octane and diesel grade
+
+Since v3.5.0 a fill-up can also record what you actually pumped:
+
+- **Octane** - the number posted on the pump (AKI or RON), shown for gasoline
+  and E85 fill-ups.
+- **Diesel grade** - **Regular (on-road)** or **Farm (off-road, dyed)**, shown
+  for diesel fill-ups.
+
+Both are optional, and both are prefilled from your last fill-up for that
+vehicle, so the common case is one tap. Change the fuel type on the entry form
+and the matching field appears. They are included in CSV and JSON exports, and
+older backups without them import fine.
 
 ### Propane (Fifth Wheels & RVs)
 

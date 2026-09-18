@@ -23,6 +23,12 @@ services:
       - "8686:8686"
     volumes:
       - ./data:/data
+    environment:
+      # Your household's IANA time zone. Drives every calendar date MyGarage
+      # computes (due dates, overdue badges, the dates forms fill in). Also
+      # settable later in Settings -> System -> Timezone; without either, the
+      # container's zone (usually UTC) applies.
+      - TZ=America/Chicago
     restart: unless-stopped
 ```
 

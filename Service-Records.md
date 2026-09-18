@@ -182,36 +182,77 @@ Attach receipts, invoices, and photos to service visits.
 
 ## Reminders
 
-Proactive maintenance is tracked with **Reminders** (the maintenance-schedule system was removed in v2.25.0). Reminders live under the vehicle's **Tracking → Reminders** sub-tab and drive the calendar and dashboard.
+Proactive maintenance is tracked with **Reminders**. Reminders live under the
+vehicle's **Tracking → Reminders** sub-tab and drive the calendar and dashboard.
 
-### Reminder Types
+Since v3.5.0 a reminder can repeat. The model has three parts:
 
-Each reminder is due by:
-- **Date** - a target date
-- **Mileage** - a target odometer reading
-- **Both** - whichever comes first
-- **Smart** - interval-based, projected from recent usage
+- A **maintenance rule** says how often something is due: a distance, a number
+  of months, or engine hours, on one vehicle. Rules come from a reminder pack,
+  from the reminder form (switch on **Repeat this maintenance**), or from a
+  service line item (**Repeat after this service**).
+- A **service record** says when the work was actually done.
+- The **reminder** is what is due next, counted from the most recent matching
+  service: its date and its odometer or hours reading, never the vehicle's
+  latest reading. A rule of 7,500 mi or 6 months after an oil change on
+  June 13 at 88,896 mi is due at 96,396 mi **or** on December 13, whichever
+  comes first. The projected date you reach the mileage at your current driving
+  rate is shown separately and moves as you drive; the calendar threshold does
+  not.
 
-Reminders show as upcoming or overdue, and can be marked **done** or **dismissed**.
+### Completing a reminder
 
-### Creating Reminders
+**Mark done** asks for the completion date and reading and records the work as
+a new service visit (default), links an existing visit, or just closes the
+reminder. A repeating reminder's next cycle is created from what you enter.
 
-- From the **Reminders** sub-tab, add a reminder directly, or
-- Create a follow-up reminder inline while logging a service visit, or
-- Apply a **reminder pack**.
+Logging a service visit works the other way round too: a line item whose
+maintenance type matches an active rule completes that rule's pending reminder
+and creates the next one.
+
+### Snoozing a reminder
+
+Something due that you cannot get to yet can be snoozed from the reminder's
+clock button: **1 week**, **1 month**, or a date you pick. While a reminder is
+snoozed it is hidden from the overdue and upcoming counts, the notification
+inbox and scheduled notifications, and the row shows **Snoozed until** that
+date.
+
+Snoozing changes nothing about when the work is actually due. The due date and
+the mileage target stay exactly as they were, the reminder still appears in the
+list and on the calendar, and on the chosen date it comes back with its real
+status - so a reminder that was overdue returns overdue. **Unsnooze** clears it
+early, and completing the reminder clears it too.
+
+### Maintenance types
+
+Every service line item and reminder carries a maintenance type (engine oil and
+filter, tire rotation, brake fluid, and so on). MyGarage classifies a
+description when you leave the type blank, but only when it is sure: "Oil
+Change" and "Oil & Filter Change" are the same type, "Tire Replacement" is not
+a tire rotation, and "Rotate and replace tires" is left for you to type. Pick
+the type on the line item when the description is ambiguous.
 
 ### Reminder Packs
 
-A pack is a ready-made set of maintenance intervals you can apply in one click
-instead of typing out a schedule: oil and filter, tire rotation, seasonal ATV
-and UTV service, snowmobile pre-season, boat winterization, and so on.
+A pack is a ready-made set of maintenance rules you can apply in one click:
+oil and filter, tire rotation, seasonal ATV and UTV service, snowmobile
+pre-season, boat winterization, and so on. The catalog filters itself by
+vehicle type.
 
-The catalog filters itself by vehicle type, so you are only offered packs that
-make sense for what you are looking at - a boat is offered winterization and not
-tire rotation.
+Applying a pack shows a preview first. Each item reports the rule it creates
+or reuses, the service it will count from ("Existing maintenance history
+found"), and any reminder of the same type it adopts instead of duplicating.
+You can point an item at a service the classifier left untyped, or treat the
+work as done today, before you apply. Applying the same pack twice changes
+nothing; editing a rule's intervals on one vehicle never touches the pack.
 
-Applied reminders are ordinary reminders. Edit the intervals, or delete the ones
-you don't want, exactly as if you had entered them yourself.
+### Duplicates
+
+Installations upgraded from earlier versions may hold two pending reminders
+for one maintenance item (one from a pack, one linked to a service). They are
+flagged as possible duplicates with a **Review** action: keep one, and the
+others are marked superseded, never deleted.
 
 ---
 
