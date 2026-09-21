@@ -235,17 +235,60 @@ the type on the line item when the description is ambiguous.
 
 ### Reminder Packs
 
-A pack is a ready-made set of maintenance rules you can apply in one click:
-oil and filter, tire rotation, seasonal ATV and UTV service, snowmobile
-pre-season, boat winterization, and so on. The catalog filters itself by
-vehicle type.
+A pack is a set of maintenance rules you can apply in one click. MyGarage
+ships a catalog of them: oil and filter, tire rotation, seasonal ATV and UTV
+service, snowmobile pre-season, boat winterization, and so on. The list
+filters itself by vehicle type.
 
 Applying a pack shows a preview first. Each item reports the rule it creates
 or reuses, the service it will count from ("Existing maintenance history
 found"), and any reminder of the same type it adopts instead of duplicating.
 You can point an item at a service the classifier left untyped, or treat the
 work as done today, before you apply. Applying the same pack twice changes
-nothing; editing a rule's intervals on one vehicle never touches the pack.
+nothing.
+
+#### Changing an interval as you apply
+
+Any interval in the preview can be typed over before you apply: a pack that
+says 5,000 miles becomes 7,500 on this vehicle if that is what you run. The
+preview re-reads as you type, so the due date and odometer you see are the
+ones you will get.
+
+An interval you type is YOUR instruction and wins, including over a rule the
+vehicle already has. That is the one exception to the line below: left alone,
+a pack never overwrites intervals you have already tuned on a vehicle.
+
+#### Saving your own pack
+
+Since v3.6.0 you can save a vehicle's own recurring reminders as a named pack
+and apply it to your other vehicles. Get one vehicle's schedule right with the
+tools you already use, then open its **Tracking → Reminders** sub-tab and
+choose **Save as pack**.
+
+There is no separate pack editor, by design: the vehicle IS the editor. To
+change a saved pack, adjust the vehicle and save over the pack again.
+
+The dialog lists that vehicle's repeating reminders with everything ticked.
+Untick anything you do not want to carry over, name the pack, and choose which
+vehicle types it suits. Leave them all unticked to offer it on every vehicle.
+
+Two kinds of reminder cannot go in a pack, and both are shown greyed out with
+the reason rather than quietly dropped:
+
+- one with **no maintenance type**, because a pack finds its rule by type and
+  a typeless reminder would come back typed and start matching services it
+  should not, and
+- the **second reminder of a type you have already ticked**, because both
+  would resolve to the same rule and one would vanish.
+
+Saved packs appear in the same list as the shipped ones, marked as saved, and
+are visible to everyone who uses your MyGarage. The person who saved a pack,
+and any admin, can rename it, delete it, or save a vehicle over it. A pack
+saved before you turned authentication on has no owner recorded, so only an
+admin can change it.
+
+Renaming a pack keeps its identity, so reminders already created from it stay
+linked to it.
 
 ### Duplicates
 

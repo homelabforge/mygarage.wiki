@@ -43,7 +43,7 @@ Documents are listed newest first. There is no document search.
 
 ## OCR
 
-MyGarage does not extract or index text from documents. OCR is used only by the **Insurance** feature to read fields from an uploaded insurance card.
+MyGarage does not extract or index text from documents. OCR is used only by the [Insurance](Insurance) feature to read a policy's details from an uploaded declarations page.
 
 ---
 

@@ -18,6 +18,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
 - **Tires** - Tread, DOT and pressure tracking with reading history, mount periods, rotation and sets, wear projection and low-tread reminders
 - **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
+- **Insurance** - Household policies that cover several vehicles, with a standard coverage sheet per vehicle, per-vehicle shares, renewals and history
 - **Analytics** - Cost trends, rolling averages, projections, and PDF reports
 - **Document Management** - Store registration, insurance, and manuals with OCR
 - **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or email
@@ -42,6 +43,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Managing Vehicles](Managing-Vehicles) - Adding and editing vehicles
 - [Service Visits](Service-Records) - Tracking maintenance history
 - [Parts & Supplies](Supplies) - Fluids, filters and parts on hand, and their real cost
+- [Insurance](Insurance) - One policy covering many vehicles, standard coverages, renewals, switching insurers, and policy history
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators

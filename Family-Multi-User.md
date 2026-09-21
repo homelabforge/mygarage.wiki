@@ -132,6 +132,7 @@ When transferring a vehicle, you choose which data to include:
 
 **Not Transferred:**
 - Any existing shares (cleared on transfer)
+- Insurance: the vehicle is removed from the previous owner's [policies](Insurance), which stay with them and their other vehicles
 - LiveLink device associations (stay with vehicle)
 
 ### Performing a Transfer
