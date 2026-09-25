@@ -4,7 +4,7 @@ MyGarage lets you set the unit for each kind of measurement separately, so you
 can read distances in miles while filling up in litres, or keep tire pressure in
 PSI on an otherwise metric account.
 
-Find it in **Settings → System → Units**.
+Find it in **Quick settings** (the gear icon in the top bar), under **Unit System**.
 
 ---
 
@@ -16,7 +16,8 @@ Three choices:
   thirty-seconds of an inch
 - **Metric** - kilometres, litres, L/100km, kPa, Celsius, kilograms, and tread
   in millimetres
-- **Custom** - eleven separate controls, one per quantity
+- **Custom** - eleven separate controls, one per quantity, in the **Custom units**
+  section below the buttons (click it to open or close it)
 
 Picking **Imperial** or **Metric** clears any per-quantity choices you have made
 and applies the preset everywhere. MyGarage asks you to confirm before it does,
@@ -39,13 +40,31 @@ Under **Custom** you choose each of these independently:
 | Temperature | °F, °C |
 | Mass | lb, kg |
 | Torque | lb-ft, Nm |
-| Tread depth | /32 in, mm |
-| MPG gallon | US, UK |
+| Tire tread depth | /32 in, mm |
+| Gallon used for MPG | US, UK |
 
 That last one looks redundant and is not. **MPG names a gallon even when you fill
 up in litres**, so the gallon your economy is measured in is a separate choice
 from the volume you enter fuel in. If you buy fuel by the litre but think in MPG,
 this is the control that decides which MPG you get.
+
+---
+
+## A Vehicle's Own Odometer Unit
+
+A vehicle can use a different distance unit from your account, for example an
+imported car whose odometer reads kilometres on a miles account. Open the
+vehicle, click **Edit**, and set **Odometer unit**:
+
+- **Account default (...)** - follows your own units (the default)
+- **Kilometres (km)**
+- **Miles (mi)**
+
+That vehicle's distances and speeds are then shown and entered in its unit:
+odometer, service intervals, trips, speeds, and its reports and exports. Fuel
+economy and cost per distance keep your account setting.
+
+The field appears on vehicles that track distance.
 
 ---
 
@@ -67,7 +86,7 @@ upgrading, open **Fluids & Torque** on the vehicle and check it.
 ## If You Use UK Gallons
 
 There used to be a standalone US/UK gallon switch in **Settings → System**. It is
-gone, replaced by the volume and MPG-gallon controls above.
+gone, replaced by the **Volume** and **Gallon used for MPG** controls above.
 
 If your instance was set to UK gallons before upgrading, your account was
 converted to a Custom unit set holding the UK gallon, so what you read does not
@@ -90,8 +109,8 @@ Units work without an account. If you are signed out, or the instance runs with
 authentication disabled, your choices are saved in that browser instead of to an
 account, and you get the full set of controls either way.
 
-An administrator can set the **instance default unit set**, also under
-**Settings → System**. It applies to signed-out visitors, to every client when
+An administrator can set the instance default in **Settings → System**, under
+**Default units for this instance**. It applies to signed-out visitors, to every client when
 authentication is disabled, and to each new account when it is created.
 
 ---

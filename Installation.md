@@ -135,7 +135,7 @@ Replace `user`, `password`, and `postgres-host` with your PostgreSQL credentials
 ### Prerequisites
 
 - Python 3.14 or higher
-- Bun 1.3.14 or higher ([Install guide](https://bun.sh/docs/installation))
+- Bun 1.4.2 or higher ([Install guide](https://bun.sh/docs/installation))
 - Git
 
 ### Backend Setup
@@ -367,10 +367,14 @@ docker run -d \
 | NHTSA recall check | Sunday 2 AM UTC | Auto-checks for new vehicle recalls |
 | API limit resets | Daily/Monthly midnight UTC | Resets usage counters for rate-limited APIs |
 
+Times are for a container running in UTC. With `TZ` set, jobs trigger at these
+times in that zone (see [Time Zone](#time-zone)).
+
 ### Important Notes
 
 - The scheduler runs **in-process** using APScheduler. Only **one instance** should have `SCHEDULER_ENABLED=true` at a time.
 - If running multiple replicas, only enable the scheduler on a single replica.
+- Telegram fuel commands run in every instance, whatever `SCHEDULER_ENABLED` says. With several replicas they would compete for the bot's messages, so leave **Accept fuel commands** off.
 - Notification delivery requires at least one notification service configured in Settings (ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or Email).
 - Each notification type can be toggled individually in Settings → Notifications.
 

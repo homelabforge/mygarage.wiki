@@ -3,7 +3,8 @@
 Track tires per wheel position, log tread and pressure readings over time, and
 let MyGarage warn you before a tire gets dangerously low.
 
-Find it on the vehicle detail page, **Tires** tab.
+Find it on the vehicle detail page, under **Maintenance → Tires**. Trailers,
+fifth wheels and travel trailers have no Tires tab.
 
 ---
 
@@ -29,15 +30,14 @@ MyGarage project when the tire will reach its wear limit.
 2. Click **Add Tire**
 3. Fill in what you know:
    - **Brand**, **Model**, **Size** (e.g. `265/70R17`)
-   - **DOT code** - the date code from the sidewall
-   - **Tread depth** - in your own tread unit, millimetres or thirty-seconds
-     of an inch
+   - **DOT** - the date code from the sidewall
+   - **Tread** - the tread depth, in your own tread unit, millimetres or
+     thirty-seconds of an inch
    - **Pressure** - in your own pressure unit, PSI, kPa or bar
-   - **Minimum tread** - the depth that counts as worn out, `2.0` mm by
+   - **Min Tread** - the depth that counts as worn out, `2.0` mm by
      default, shown in your own unit
-   - **Notes**
    - **Mounted**, the date the tire went on, which defaults to today, and
-     **Odometer**, in your own distance unit. Beneath the odometer MyGarage
+     **Odometer**, in the vehicle's odometer unit. Beneath the odometer MyGarage
      offers the vehicle's reading nearest to the date you chose, with its
      own date, and **Use** fills it in. Both appear only when you pick a
      corner; a tire going straight to storage has no mount to date.
@@ -69,8 +69,8 @@ overwrite what you already entered.
 
 ## Mounting, Rotating and Retiring
 
-- **Mount** puts a stored tire on a corner and opens a mount period. Anything
-  already there comes off first.
+- **Mount** puts a stored tire on an empty corner and opens a mount period.
+  Dismount the tire already on a corner before mounting another there.
 - **Dismount** takes it off. The tire keeps every reading and its history; it
   simply has no position.
 - **Rotate** moves all four in one action. Pick a pattern: **Forward cross**
@@ -126,8 +126,8 @@ are watching a slow leak and own no tread gauge, log the pressure on its own; a
 reading with no tread leaves the tire's recorded tread alone rather than
 erasing it.
 
-Every field is entered in your own units. See [Units](Units) for how to set
-them.
+Tread and pressure are entered in your own units, and the odometer in the
+vehicle's odometer unit. See [Units](Units) for how to set them.
 
 Backdated readings are safe: entering a reading from three months ago will not
 overwrite a newer measurement.
@@ -173,9 +173,9 @@ odometer**, MyGarage works out the wear rate and estimates:
 
 One reading is not enough, because there is no rate to measure yet. Neither are
 two readings with no odometer on them: the projection is distance-based, so
-without an odometer on both there is nothing to measure the wear against and the
-estimate stays blank. If your **Wear Estimate** never fills in, that is almost
-always the reason.
+without an odometer on both there is nothing to measure the wear against. Until
+it can project, **Wear Estimate** says what is missing, such as **Needs a second
+tread reading** or **Add an odometer to the tread readings**.
 
 Since v3.3.1 the wear rate is measured against the distance actually driven
 **on that tire** between those two readings, using its mount periods, rather
@@ -196,7 +196,7 @@ describe different histories (which is what an odometer reset looks like), or
 when a period runs backwards. Supplying the missing odometer, or correcting the
 wrong one, fills the estimate in.
 
-A tire already at or below its minimum tread says **replace it now** whatever
+A tire already at or below its minimum tread says **Replace now** whatever
 its mount history. There is no remaining life to project, so an incomplete mount
 history does not hold that answer back, and the card no longer asks for an
 odometer instead.

@@ -6,7 +6,8 @@ Complete guide to adding, editing, organizing, and managing vehicles in MyGarage
 
 ## Adding Vehicles
 
-MyGarage offers two methods for adding vehicles: **VIN decoding** (automatic) and **manual entry**.
+Every vehicle needs its 17-character VIN. MyGarage can **decode** it to fill in
+the details, or you can type them yourself.
 
 ### Method 1: VIN Decoding (Recommended)
 
@@ -26,24 +27,23 @@ The VIN (Vehicle Identification Number) decoder automatically populates vehicle 
    - ✅ Year
    - ✅ Make
    - ✅ Model
-   - ✅ Trim/Series
-   - ✅ Body Style
-   - ✅ Engine Type
-   - ✅ Engine Displacement
+   - ✅ Trim
+   - ✅ Body Class
+   - ✅ Drive Type
+   - ✅ Doors
+   - ✅ Displacement
    - ✅ Cylinders
-   - ✅ Transmission
-   - ✅ Drive Type (FWD, RWD, AWD)
    - ✅ Fuel Type
-   - ✅ GVWR (Gross Vehicle Weight Rating)
-5. **Review and edit** decoded data (some fields may be missing)
-6. Add optional fields:
-   - **Nickname** - "Daily Driver", "Weekend Car", "The Red Rocket"
+   - ✅ Transmission Type and Speeds
+5. Click **"Next"** to **review and edit** the decoded data (some fields may be missing)
+6. Fill in the rest:
+   - **Nickname** (required, prefilled as year, make and model) - "Daily Driver", "Weekend Car", "The Red Rocket"
+   - **Vehicle Type** (required)
    - **License Plate** - Current registration
    - **Color** - Exterior color (not always decoded)
    - **Purchase Date** - When you acquired the vehicle
    - **Purchase Price** - Original cost (for depreciation tracking)
-   - **Current Odometer** - Current mileage
-7. Click **"Save Vehicle"**
+7. Optionally add photos (the first becomes the main photo), then click **"Create Vehicle"**
 
 **VIN Decoding Notes**:
 - Only works for vehicles sold in the United States (NHTSA database)
@@ -56,57 +56,47 @@ The VIN (Vehicle Identification Number) decoder automatically populates vehicle 
 For vehicles that don't decode or international vehicles:
 
 1. Click **"Add Vehicle"**
-2. Click **"Enter Manually"** (bottom of form)
-3. Fill in required fields:
-   - **Year** (e.g., 2020)
-   - **Make** (e.g., Honda)
-   - **Model** (e.g., Civic)
+2. Enter the 17-character VIN and click **"Next"** without decoding
+3. Fill in the required fields:
+   - **Nickname**
+   - **Vehicle Type**
 4. Fill in optional fields:
-   - Trim (e.g., EX-L, Sport, Touring)
-   - VIN (for reference, even if it doesn't decode)
-   - Nickname
+   - Year, Make, Model
    - License Plate
    - Color
-   - Engine (e.g., "2.0L Turbo I4")
-   - Transmission (e.g., "CVT", "6-Speed Manual")
-   - Drive Type (FWD, RWD, AWD, 4WD)
-   - Fuel Type - chosen from a fixed list (Gasoline, Diesel, Electric, Hybrid, Plug-in Hybrid, E85, Propane/LPG, CNG, Hydrogen, Other); unknown values are rejected
-   - Secondary Fuel Type - optional, for multi-fuel vehicles (plug-in hybrid, flex-fuel, dual-fuel)
+   - Trim, Body Class, Drive Type, Doors
+   - Displacement, Cylinders
+   - Transmission Type and Speeds
+   - Fuel Type - chosen from a fixed list (Gasoline, Diesel, Electric, Hybrid, Plug-in hybrid, E85 / Flex fuel, Propane / LPG, CNG, Hydrogen, Other); unknown values are rejected
    - Purchase Date
    - Purchase Price
-   - Current Odometer
-5. Click **"Save Vehicle"**
+5. Click **"Next"** through Photos and Review, then **"Create Vehicle"**
 
 ---
 
 ## Adding Vehicle Photos
 
-### Primary Photo
+### Uploading a Photo
 
 1. Go to vehicle detail page
-2. Open the **Photos** tab
-3. Click **"Upload Photo"** or drag-and-drop
-4. **Supported formats**: JPG, PNG, WEBP
+2. Open **Media**, then **Photos**
+3. Click **"Upload Photo"** or drag-and-drop (one photo per upload)
+4. **Supported formats**: JPG, PNG, WEBP, HEIC
 5. **Max size**: 10MB
 6. **Recommended size**: 1920×1080 or larger
-7. MyGarage automatically:
-   - Compresses images for web display
-   - Generates thumbnails
-   - Preserves original for download
-8. Click **"Save"**
+7. Optionally add a caption and tick **Set as main vehicle photo**
+8. Click **"Upload Photo"**
 
-### Additional Photos
+MyGarage generates a thumbnail and keeps the original (HEIC is converted to JPEG).
 
-Add multiple photos to showcase your vehicle:
+### Organizing Photos
 
-1. Go to vehicle detail page
-2. Click **"Photos"** tab
-3. Click **"Add Photos"** or drag-and-drop multiple files
-4. Organize photos:
-   - **Drag to reorder** - First photo becomes primary
-   - **Add captions** - "Engine Bay", "Custom Wheels", etc.
-   - **Delete photos** - Click trash icon
-5. Click **"Save"**
+In the gallery, each photo has:
+- **Set as main photo** (star icon) - The main photo shows on the vehicle card
+- **Edit caption** - "Engine Bay", "Custom Wheels", etc.
+- **Delete photo** - Click trash icon
+
+The main photo comes first, then the newest.
 
 **Photo Best Practices**:
 - Use well-lit, high-quality photos
@@ -130,10 +120,12 @@ long form.
 | **Powertrain** | Displacement, cylinders, engine and transmission description, transmission type/speeds, drivetrain |
 | **Warranty** | Warranty coverage details |
 | **Pricing** | Purchase and sale dates and prices, plus the MSRP figures |
-| **Equipment** | Standard and optional equipment — add and remove items |
 | **Fluids & Torque** | Oil viscosity, oil capacity, oil and fuel filter part numbers, lug nut torque, coolant, brake and transmission fluid types, plus free-text notes |
 
-Make your changes and click **Save Changes**.
+Make your changes and click **Save**.
+
+Standard and optional equipment are edited from the **Standard** and
+**Optional** buttons under **Equipment**, next to the vehicle's actions.
 
 ### Fluids & Torque
 
@@ -166,18 +158,30 @@ from what you have recorded rather than guessing from the year, make and model.
 ### Vehicle Settings
 
 A handful of settings aren't shown on any card. Those live in the
-**Vehicle Settings** panel, opened from the button next to the cards:
+**Vehicle Settings** panel, opened with the **Edit** button in the vehicle's
+actions:
 
 - Nickname and vehicle type
 - Usage tracking (distance, engine hours, or both)
+- **Odometer unit** - the unit this vehicle's odometer reads (see below)
 - Fuel type and DEF tracking
 - Window sticker upload
 - Torque Pro sources
+
+Click **Save Changes** when done.
 
 **Note**: Editing core vehicle info (year, make, model) does not affect historical service records - they remain associated with the vehicle.
 
 **Note**: The VIN cannot be changed after a vehicle is created — it's the vehicle's
 permanent identifier. Add the vehicle again if you entered the wrong VIN.
+
+### Odometer Unit
+
+Set **Odometer unit** to **Kilometres (km)** or **Miles (mi)** when this
+vehicle's odometer reads in a different unit from your account. Its distances
+and speeds are then shown and entered in that unit; fuel economy and cost per
+distance keep your account setting. **Account default** (the default) follows
+your units. See [Units](Units#a-vehicles-own-odometer-unit).
 
 ---
 
@@ -194,33 +198,33 @@ Mark sold or inactive vehicles as archived instead of deleting them:
 **How to Archive**:
 
 1. Go to vehicle detail page
-2. Click **"Remove"** (red button in the actions row), then choose **Archive**
-3. Select an **Archive Reason** (required): Sold, Totaled, Gifted, Trade-in, or Other
+2. Click **"Remove"** (red button in the actions row), then choose **Archive (Recommended)**
+3. Select a **Reason** (required): Sold, Totaled, Gifted, Trade-in, or Other
 4. Optionally add notes. Sale price and date are offered for **Sold** and **Trade-in** only
-5. Choose visibility:
-   - **Visible** (default) - stays in the main list with an "archived" watermark
-   - **Hidden** - removed from the dashboard, widgets, and lists
-6. Click **"Save"**
+5. Choose visibility with **Show in main vehicle list with watermark**:
+   - Ticked (default) - stays in the main list with an "ARCHIVED" watermark
+   - Unticked - removed from the dashboard, widgets, and lists
+6. Click **"Archive Vehicle"**
 
 **Archived vehicles**:
 - Service history remains intact
 - Can be restored to active status
 
 **To View Archived Vehicles**:
-- Go to **Settings → Archived Vehicles**
-- Click **"Restore"** to bring back to active status
-- **Export** a vehicle's data before deleting it, so the history survives even
-  if the record does not
+- Go to **Settings → System → Archived Vehicles**
+- Click the restore icon (**Restore to active**) to bring back to active status
+- When deleting from this list, **Export before delete** downloads a PDF of the
+  history first, so it survives even if the record does not
 
 **Archiving Several at Once**:
 
-From the dashboard, select multiple vehicles and archive them in one pass with a
-shared reason and visibility. Handy after selling off a batch or cleaning up a
-garage you inherited from an import.
+From the dashboard, click **Select**, pick the vehicles, then **Archive selected**
+to archive them in one pass with a shared reason and visibility. Handy after
+selling off a batch or cleaning up a garage you inherited from an import.
 
 **Auto-Archiving**:
 
-**Settings → System → Auto-archive inactive vehicles** archives anything with no
+An admin can set **Settings → System → Auto-archive inactive vehicles**. It archives anything with no
 fuel, service, odometer, or hours activity after N days. Set `0` to disable,
 which is the default. It runs daily when the scheduler is enabled.
 
@@ -247,8 +251,8 @@ Deleting a vehicle removes:
 
 1. Go to vehicle detail page
 2. Click **"Remove"** (red button in the actions row)
-3. Choose **Delete** rather than **Archive**
-4. Confirm when prompted
+3. Choose **Delete Permanently** rather than **Archive**
+4. Type `DELETE` and click **Delete Forever**
 
 ---
 
@@ -265,14 +269,18 @@ Give vehicles memorable names for quick identification:
 
 Nicknames display prominently on dashboard cards.
 
-### Sorting and Filtering
+### Sorting
 
-Sort dashboard vehicle cards by:
-- **Name** - Alphabetical (A-Z)
-- **Year** - Newest or oldest first
-- **Maintenance** - Most overdue reminders first
+Sort dashboard vehicle cards from the **Sort** menu:
+- **Sort by Name** - Alphabetical (A-Z)
+- **Newest First** / **Oldest First** - By year
+- **By Maintenance** - Most overdue reminders first
 
-If you have shared vehicles, a filter lets you show All Vehicles, My Vehicles, or Shared With Me.
+To choose the order the dashboard opens in, set **Dashboard Order** in
+**Quick settings** (the gear icon in the top bar). The **Sort** menu still
+changes it for the current browser tab.
+
+Vehicles shared with you appear in their own **Shared with me** section.
 
 ---
 
@@ -289,10 +297,10 @@ Add free-form notes to any vehicle:
 **How to Add Notes**:
 
 1. Go to vehicle detail page
-2. Click **"Notes"** tab
+2. Open **Tracking**, then **Notes**
 3. Click **"Add Note"**
 4. Enter a date, an optional title, and the note content
-5. Click **"Save Note"**
+5. Click **"Create"**
 
 Each note records when it was created and last edited.
 
@@ -303,16 +311,16 @@ Each note records when it was created and last edited.
 MyGarage automatically checks for open recalls (U.S. vehicles only):
 
 1. Go to vehicle detail page
-2. Click **"Recalls"** tab
-3. MyGarage queries NHTSA recall database by VIN
-4. Displays:
-   - **Open Recalls** - Safety issues not yet fixed
-   - **Recall Description** - What's wrong
+2. Open **Maintenance**, then **Recalls**
+3. Click **"Check NHTSA"** to look up recalls for the vehicle's year, make and model
+4. Each recall shows:
+   - **Affected component**
+   - **Summary** - What's wrong
+   - **Consequence**
    - **Remedy** - How to fix (usually free at dealer)
-   - **Affected Components**
-5. Mark recalls as completed when repaired
+5. Click **"Mark as resolved"** when repaired
 
-**Note**: Recall data only available for vehicles with valid VINs in the NHTSA database (U.S. market vehicles).
+**Note**: Recall data only available for U.S. market vehicles in the NHTSA database.
 
 ---
 
@@ -320,14 +328,12 @@ MyGarage automatically checks for open recalls (U.S. vehicles only):
 
 Export individual vehicle data:
 
-1. Go to vehicle detail page
-2. Click **"Export"** button
-3. Select format:
-   - **PDF** - Full vehicle report with photos, service history, fuel logs
-   - **CSV** - Service and fuel data for spreadsheets
-   - **JSON** - Complete data export (for backup or migration)
-4. Choose date range (e.g., "Last Year", "All Time")
-5. Click **"Download"**
+- **JSON** - The **Export** button in the vehicle's actions downloads its
+  complete data (for backup or migration)
+- **PDF and CSV** - Open **Tracking**, then **Reports**. Pick a date range or
+  year, then **Download PDF** (Service History Report, Annual Cost Summary, Tax
+  Deduction Report, Sale history (sanitized)) or **Export CSV** (Service History
+  (CSV), All Records (CSV))
 
 **Use Cases**:
 - Tax documentation (service expenses)
@@ -342,7 +348,7 @@ Export individual vehicle data:
 
 Vehicles are shared and transferred between MyGarage user accounts (multi-user mode). There are no public links or QR codes.
 
-- **Share** - Grant another user read or write access without changing ownership, from the vehicle's **Sharing** tab.
+- **Share** - Grant another user read or write access without changing ownership, with the vehicle's **Share** button.
 - **Transfer** - An admin reassigns ownership to another user account. Ownership moves immediately and the vehicle's history stays with it.
 
 See [Family Multi-User](Family-Multi-User) for details.

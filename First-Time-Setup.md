@@ -29,7 +29,7 @@ On first launch, MyGarage defaults to **no authentication mode** for easy initia
 **No Authentication (Default)**:
 - ⚠️ **Development/testing only**
 - Anyone with the URL can access your data
-- Red warning banner displayed in the interface
+- **No Authentication Enabled** warning shown in **Settings → System**
 - **Do not use if exposed to the internet**
 
 **Local Authentication**:
@@ -42,16 +42,16 @@ On first launch, MyGarage defaults to **no authentication mode** for easy initia
 - Integrate with Authentik, Keycloak, Google, Azure AD, or any OIDC provider
 - Single sign-on
 - Best for multi-user deployments
-- Configure in **Settings → System → OIDC**
+- Configure in **Settings → System → Configure OIDC**
 
 ### Switching Authentication Modes
 
 To enable local authentication:
 
 1. Visit **Settings → System**
-2. Change **Authentication Mode** to **Local** and save (takes effect immediately)
-3. Visit the web interface — you'll see a registration page
-4. Create your first user account
+2. In the **Authentication Mode** card, click **Local** (it saves automatically and takes effect immediately)
+3. Reload the page and click **Register here** on the sign-in page
+4. Create your first user account (it becomes the admin)
 
 For detailed OIDC setup, see [Authentication Guide](Authentication).
 
@@ -70,30 +70,29 @@ For detailed OIDC setup, see [Authentication Guide](Authentication).
    - Make
    - Model
    - Trim
-   - Engine type
+   - Displacement and cylinders
    - Transmission
-5. Add optional information:
-   - **Nickname** (e.g., "Daily Driver", "Weekend Cruiser")
+5. Click **"Next"** and add the rest:
+   - **Nickname** (required; e.g., "Daily Driver", "Weekend Cruiser")
+   - **Vehicle Type** (required)
    - **License Plate**
    - **Color**
    - **Purchase Date**
    - **Purchase Price**
-   - **Current Odometer Reading**
 6. Upload a photo (optional but recommended)
-7. Click **"Save Vehicle"**
+7. Click **"Create Vehicle"**
 
 ### Option 2: Manual Entry
 
 If your VIN doesn't decode (older vehicles, motorcycles, etc.):
 
 1. Click **"Add Vehicle"**
-2. Click **"Enter Manually"**
+2. Enter the VIN and click **"Next"** without decoding
 3. Fill in vehicle details:
-   - Year **(required)**
-   - Make **(required)**
-   - Model **(required)**
-   - Trim, color, etc. (optional)
-4. Click **"Save Vehicle"**
+   - Nickname **(required)**
+   - Vehicle Type **(required)**
+   - Year, make, model, trim, color, etc. (optional)
+4. Click **"Next"** to the end, then **"Create Vehicle"**
 
 ---
 
@@ -102,25 +101,22 @@ If your VIN doesn't decode (older vehicles, motorcycles, etc.):
 Once you've added a vehicle:
 
 1. Click on the vehicle card from the dashboard
-2. Go to the **"Service History"** tab
-3. Click **"Add Service"**
+2. Open the **Maintenance** tab, then **Service**
+3. Click **Log Service Visit**
 4. Fill in the visit details:
-   - **Service Date** - When was the service performed?
-   - **Odometer Reading** - Current mileage
-   - **Vendor** - "Jiffy Lube", "DIY", or search for saved vendors
-5. Add line items (one per service performed):
-   - Click **"Add Line Item"**
+   - **Date** - When was the service performed?
+   - **Mileage** - The odometer reading
+   - **Vendor/Shop** - "Jiffy Lube", "DIY", or search for saved vendors
+5. Add line items (one per service performed) with **Add Item**:
+   - **Category** - Maintenance
    - **Description** - "Oil change - Mobil 1 synthetic 5W-30"
-   - **Category** - Routine Maintenance
-   - **Service Type** - Oil Change
    - **Cost** - $45.99
 6. Add tax and fees (optional):
-   - Tax Amount, Shop Supplies, Misc Fees
-7. **Attach Receipt** (optional):
-   - Click "Upload" in Attachments section
-   - Select photo or PDF of receipt
-   - MyGarage will auto-extract text via OCR
-8. Click **"Save"**
+   - Tax, Shop Supplies, Misc Fees
+7. Click **Create**
+
+To attach a receipt, edit the saved visit and upload it under **Attachments**
+(JPG, PNG, GIF or PDF, up to 10MB).
 
 ### Service Visit Best Practices
 
@@ -136,17 +132,17 @@ Once you've added a vehicle:
 Track fuel economy and fill-up history:
 
 1. Click on your vehicle from the dashboard
-2. Go to the **"Fuel History"** tab
-3. Click **"Add Fill-Up"**
+2. Open the **Fuel** tab
+3. Click **Add Fill-up**
 4. Enter fill-up details:
    - **Date** - When did you fill up?
-   - **Odometer Reading** - Current mileage
-   - **Gallons** - How much fuel did you add?
-   - **Price per Gallon** - $3.45
-   - **Total Cost** - Auto-calculated ($3.45 × gallons)
-   - **Gas Station** - "Shell", "Costco", etc.
-   - **Full Tank?** - Check if you filled to full (required for MPG calculation)
-5. Click **"Save Fill-Up"**
+   - **Mileage** - The odometer reading
+   - **Volume** - How much fuel did you add?
+   - **Price per** - The price per gallon or litre, e.g. $3.45
+   - **Total Cost** - Auto-calculated from price, volume, and rebate
+   - **Fueling station** - "Shell", "Costco", etc.
+   - **Full Tank Fill-up** - Check if you filled to full (required for fuel economy)
+5. Click **Create**
 
 ### Fuel Tracking Tips
 
@@ -165,21 +161,15 @@ After adding your vehicle, the dashboard displays:
 
 - **Photo** - Vehicle image (if uploaded)
 - **Nickname/Name** - Quick identification
-- **Last Service** - Days since last maintenance
-- **Fuel Economy** - Recent MPG average
-- **Quick Actions** - Add service, add fuel, view details
+- **Recent Activity** - Last Service, Last Fill-up, Latest Odometer
+- **Fuel Economy** - Average fuel economy
+- **View Details** - Opens the vehicle
 
-### Statistics Overview
+### Summary Strip
 
-- **Total Vehicles** - Number of vehicles tracked
-- **Total Service Visits** - All maintenance across all vehicles
-- **Total Spent** - Sum of all service costs and fuel
-- **Average MPG** - Across all vehicles (if tracking fuel)
-
-### Recent Activity
-
-- Timeline of recent services, fuel fill-ups, and reminders
-- Click any item to view full details
+- **Overdue** and **Upcoming** (next 30 days) reminders
+- **Spent** this year
+- **Next due** reminder
 
 ---
 
@@ -188,14 +178,13 @@ After adding your vehicle, the dashboard displays:
 Never miss an oil change or inspection:
 
 1. Go to your vehicle's detail page
-2. Click the **"Reminders"** tab
+2. Open **Tracking**, then **Reminders**
 3. Click **"Add Reminder"**
 4. Configure reminder:
-   - **Reminder Type** - Oil Change, Tire Rotation, Inspection, etc.
-   - **Remind By** - Odometer interval (e.g., every 5,000 miles) or time interval (e.g., every 6 months)
-   - **Last Performed** - When was it last done?
-   - **Next Due** - Auto-calculated based on interval
-5. Click **"Save Reminder"**
+   - **Title** - Oil Change, Tire Rotation, Inspection, etc.
+   - **Reminder Type** - Date, Mileage, Both, or Smart (Engine Hours for vehicles that track hours)
+   - For a mileage reminder, a **Service interval** (e.g., every 5,000 miles), counted from now or from the last service; MyGarage works out the target
+5. Click **"Create"**
 
 MyGarage will display alerts on the dashboard when reminders are due.
 
@@ -206,17 +195,17 @@ MyGarage will display alerts on the dashboard when reminders are due.
 Store registration, insurance, and owner's manuals:
 
 1. Go to your vehicle's detail page
-2. Click the **"Documents"** tab
+2. Open **Media**, then **Documents**
 3. Click **"Upload Document"**
-4. Select document type:
-   - **Registration**
+4. Choose the file (PDF, JPG, PNG, or office files) and enter a title
+5. Optionally select a **Document Type**:
    - **Insurance**
-   - **Owner's Manual**
-   - **Warranty**
+   - **Registration**
+   - **Manual**
+   - **Receipt**
+   - **Inspection**
    - **Other**
-5. Upload file (PDF, JPG, PNG)
-6. MyGarage automatically extracts text via OCR for searchability
-7. Click **"Save Document"**
+6. Click **"Upload Document"**
 
 ---
 
@@ -227,7 +216,8 @@ Now that you've set up your first vehicle, explore these features:
 - **Analytics** - View fuel economy trends, spending over time, and service frequency charts
 - **Export Data** - Backup your data as JSON or CSV
 - **Multi-Vehicle Comparison** - Compare fuel economy and costs across vehicles
-- **Appearance** - Light/dark toggle in the top bar; six accent colours under the gear icon → Quick Settings
+- **Appearance** - Light/dark toggle in the top bar; six accent colours under the gear icon → Quick settings
+- **Units, language, currency and time format** - Also under the gear icon → Quick settings (see [Units](Units) and [Language & Translations](Language-And-Translations))
 - **Authentication** - Switch to local or OIDC mode for security (see [Authentication](Authentication))
 
 ---

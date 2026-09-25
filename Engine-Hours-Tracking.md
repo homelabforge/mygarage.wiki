@@ -11,9 +11,9 @@ history, service records, reminders, fuel efficiency and analytics.
 Each vehicle has a **usage tracking** setting:
 
 1. Go to the vehicle detail page
-2. Open **Vehicle Settings**
+2. Click **Edit** to open **Vehicle Settings**
 3. Under **Usage Tracking**, choose:
-   - **Distance (odometer)** — the default, and what every existing vehicle uses
+   - **Distance (odometer)** — the default for most types, and what every existing vehicle uses (a new ATV, UTV / SxS, Boat or Snowmobile starts on hours)
    - **Hours (hour meter)** — for hour-metered equipment
 4. If the vehicle has both, tick **Also track engine hours**
 5. Set **Current Hours** to the reading on the meter today
@@ -34,7 +34,7 @@ sets of readings, showing you both tabs.
 |------------------|---------------|
 | **Odometer** sub-tab | **Engine Hours** sub-tab |
 | Reminders due at a mileage | Reminders due at an hour reading |
-| Fuel economy in MPG or L/100km | Fuel rate in GPH or L/hr |
+| Fuel economy in MPG or L/100km | Fuel rate in gal/hr or L/hr |
 | Cost per mile / per km | Cost per hour |
 
 A dual-tracking vehicle sees both tabs and both sets of figures.
@@ -71,6 +71,9 @@ hour-tracked vehicle MyGarage reports:
   (L/hr) on metric ones
 - **Cost per hour** — running cost per hour of operation
 
+The averages are total fuel (or cost) over total hours, not a mean of each
+tank's figure, and they leave towing tanks out.
+
 The distance-based cost-per-mile figure is hidden on these vehicles rather than
 shown as a misleading zero.
 
@@ -85,10 +88,9 @@ See [Analytics](Analytics) for the rest of the reporting.
 
 ## Exports
 
-Hour readings export to CSV from the **Engine Hours** tab, and engine hours ride
-along on fuel and service exports. Hours are dimensionless, so unlike distance
-and volume they are never unit-converted — the value in the file is the value on
-the meter. See [Fuel Tracking → Exporting Fuel Data](Fuel-Tracking#exporting-fuel-data).
+Engine hours ride along on fuel and service exports. Hours are dimensionless, so
+unlike distance and volume they are never unit-converted: the value in the file
+is the value on the meter. See [Fuel Tracking → Exporting Fuel Data](Fuel-Tracking#exporting-fuel-data).
 
 ## Notes
 

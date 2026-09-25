@@ -4,15 +4,15 @@ Welcome to the MyGarage documentation! MyGarage is a self-hosted vehicle mainten
 
 ## What is MyGarage?
 
-MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python 3.14 + FastAPI backend, React 19 + Bun 1.3.14 frontend), it combines powerful features with ease of deployment.
+MyGarage is a comprehensive vehicle maintenance tracking application designed for homelab enthusiasts and anyone who values privacy and data ownership. Built with modern web technologies (Python 3.14 + FastAPI backend, React 19 + Bun 1.4.2 frontend), it combines powerful features with ease of deployment.
 
 ### Key Features
 
 - **VIN Decoding** - Automatically pull vehicle details from the NHTSA database
 - **Service Visits** - Track maintenance with line items, tax/fees, and attachments
 - **Reminders** - Date, mileage, hours or smart maintenance reminders that can repeat after each service, with due alerts and snooze
-- **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via a WiCAN device or the Torque Pro app
-- **POI Finder** - Discover nearby auto shops, EV charging, and fuel stations
+- **LiveLink Telemetry** - Real-time OBD2 data, drive sessions, and DTCs via a WiCAN device or the Torque Pro app, plus MQTT sensors such as Mopeka propane tank levels
+- **POI Finder** - Discover nearby auto and RV shops, EV charging, gas stations, and propane
 - **Fuel & DEF Tracking** - Log fill-ups (and DEF for diesels) and analyze fuel economy trends
 - **EV Charge Sessions** - Charge level, start and end state of charge, and battery health
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
@@ -26,7 +26,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, UTVs, snowmobiles, boats, bicycles and e-bikes, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
 - **Languages & Currencies** - English, German, French, Polish, Brazilian Portuguese, Russian, Ukrainian; 16 currencies
-- **Units** - Imperial, metric, or a custom set with a separate unit for each of eleven quantities
+- **Units** - Imperial, metric, or a custom set with a separate unit for each of eleven quantities; each vehicle can also read its odometer in km or mi
 - **Self-Hosted** - Your data stays on your infrastructure
 
 ## Getting Started
@@ -44,12 +44,12 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Service Visits](Service-Records) - Tracking maintenance history
 - [Parts & Supplies](Supplies) - Fluids, filters and parts on hand, and their real cost
 - [Insurance](Insurance) - One policy covering many vehicles, standard coverages, renewals, switching insurers, and policy history
-- [POI Finder](POI-Finder) - Discover nearby shops, EV charging, and fuel stations
+- [POI Finder](POI-Finder) - Discover nearby shops, EV charging, gas stations, and propane
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
 - [Tires](Tires) - Tread and pressure readings, mount history, rotation and sets, wear projection, and low-tread reminders
 - [Analytics](Analytics) - Cost trends, projections, and reports
-- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips
+- [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips, MQTT sensors and propane tanks
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles
 - [Documents](Documents) - Storing and organizing vehicle documents
 - [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
@@ -62,7 +62,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Database Configuration](Database-Configuration) - SQLite vs PostgreSQL
 - [Reverse Proxy](Reverse-Proxy) - Traefik, Nginx, and Caddy setup
 - [Homepage Integration](Homepage-Integration) - Widget API keys for gethomepage-style dashboards
-- [Inbound Webhooks](Webhooks) - Logging fuel, odometer, and reminders from scripts or automations
+- [Inbound Webhooks](Webhooks) - Logging fuel, odometer, and reminders from scripts or automations, plus Telegram fuel commands
 
 ## Help & Support
 

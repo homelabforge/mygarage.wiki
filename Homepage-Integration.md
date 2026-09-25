@@ -105,15 +105,17 @@ Same tile, metric mappings — just swap the two unit-bearing fields:
 `total_vehicles`, `active_vehicles`, `archived_vehicles`, `total_overdue_maintenance`, `total_upcoming_maintenance`, `total_service_records`, `total_fuel_records`, `total_documents`, `total_notes`, `total_photos`
 
 **Per vehicle** (`/api/v2/widget/vehicle/{vin}`):
-`label`, `year`, `make`, `model`, `odometer` (miles), `odometer_km`, `odometer_date`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`, `recent_mpg`, `average_mpg`, `upcoming_maintenance`, `overdue_maintenance`, `service_records`, `fuel_records`, `last_service_date`, `last_fuel_date`, `documents`, `notes`, `photos`
+`label`, `year`, `make`, `model`, `odometer` (miles), `odometer_km`, `odometer_date`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`, `recent_mpg`, `average_mpg`, `latest_hours`, `average_l_per_hr`, `average_cost_per_hr`, `upcoming_maintenance`, `overdue_maintenance`, `service_records`, `fuel_records`, `last_service_date`, `last_fuel_date`, `documents`, `notes`, `photos`
 
-Fuel economy uses the same full-tank pairwise logic as the in-app dashboard: `recent_*` is the average of your last 3 full-tank fill-ups; `average_*` is bounded to the last 10 to keep polled widgets fast. The metric (`l_per_100km`, `km_per_l`) and imperial (`mpg`) values are the same economy expressed three ways — pick whichever your tile shows.
+Fuel economy leaves towing tanks out, matching the vehicle card, and leaves out impossible tanks (outside roughly 5-100 MPG, usually a mistyped odometer or volume). `average_*` covers your last 10 full tanks, to keep polled widgets fast, and `recent_*` the last 3 of those. Each is total fuel over total distance, so `average_*` can differ from the card's all-time average. The metric (`l_per_100km`, `km_per_l`) and imperial (`mpg`) values are the same economy expressed three ways; pick whichever your tile shows.
 
-> **Legacy v1** (`/api/widget/*`) returns every field above **except** the five metric ones (`odometer_km`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`). The imperial fields (`odometer`, `recent_mpg`, `average_mpg`) and all the counts are in both. Because v2 is a strict superset, migrating a tile is a pure URL change — your existing `mappings:` keep working.
+`latest_hours`, `average_l_per_hr` (litres per hour) and `average_cost_per_hr` are for hour-metered vehicles and are null otherwise. The two averages are total fuel or cost over total hours, towing tanks left out.
+
+> **Legacy v1** (`/api/widget/*`) returns every field above **except** the five metric ones (`odometer_km`, `recent_l_per_100km`, `average_l_per_100km`, `recent_km_per_l`, `average_km_per_l`) and the three engine-hours ones. The imperial fields (`odometer`, `recent_mpg`, `average_mpg`) and all the counts are in both. Because v2 is a strict superset, migrating a tile is a pure URL change — your existing `mappings:` keep working.
 
 ## Troubleshooting
 
 - **401 Unauthorized** — key missing, wrong, revoked, or auth mode is `none`.
-- **404 Not Found** on a per-vehicle tile — the VIN isn't in your key's scope, or the vehicle was transferred away, or it's archived with "Hide from garage" enabled. (Out-of-scope VINs deliberately return 404, not 403, so a key can't probe which vehicles exist.)
+- **404 Not Found** on a per-vehicle tile — the VIN isn't in your key's scope, or the vehicle was transferred away, or it's archived and hidden with **Hide in main list**. (Out-of-scope VINs deliberately return 404, not 403, so a key can't probe which vehicles exist.)
 - **429 Too Many Requests** — exceeded 60 requests/minute for this key. Homepage polls every 60 seconds by default, so this normally only trips if multiple dashboards share one key.
 - **Widget keys section is disabled/greyed out** — auth mode is `none`. Switch it to `local` or `oidc` in the system settings.

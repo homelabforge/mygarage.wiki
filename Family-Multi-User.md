@@ -25,8 +25,8 @@ The Family Multi-User System extends MyGarage beyond simple user accounts to sup
 
 Admins can assign relationships to users, which display throughout the interface:
 
-1. Go to **Settings → Users**
-2. Click **Edit** on a user
+1. Go to **Settings → System** and click **Manage Family** in the **Family Management** card
+2. Click **Edit user** (pencil icon) on a member
 3. Select **Relationship** from dropdown:
    - None
    - Spouse/Partner
@@ -38,16 +38,15 @@ Admins can assign relationships to users, which display throughout the interface
    - In-Law
    - Friend
    - Other (with custom text)
-4. Click **Save**
+4. Click **Update**
 
 ### Custom Relationships
 
-When "Other" is selected, a text field appears for custom relationship names (e.g., "Roommate", "Cousin", "Au Pair").
+When "Other" is selected, a **Custom Relationship** field appears for custom relationship names (e.g., "Roommate", "Cousin", "Au Pair").
 
 ### Where Relationships Display
 
-- User Management table
-- Family Dashboard member cards
+- Family Management member cards
 - Vehicle sharing dialogs
 - Transfer history timeline
 
@@ -64,22 +63,22 @@ Share vehicles with other family members without changing ownership.
 | **Read** | Yes | No | No | No |
 | **Write** | Yes | Yes | Yes | Yes |
 
-**Note:** A write share covers a vehicle's child records (service, fuel, documents, etc.), including deleting them. Vehicle-level actions stay restricted: archive, share, and deleting the vehicle are owner-only; transfer is admin-only.
+**Note:** A write share covers a vehicle's child records (service, fuel, documents, etc.), including deleting them. Vehicle-level actions stay restricted: archive, share, and deleting the vehicle are for the owner or an admin; transfer is admin-only.
 
 ### Sharing a Vehicle
 
 **As Owner or Admin:**
 
 1. Go to vehicle detail page
-2. Click **Sharing** tab (or gear icon → Sharing)
-3. Click **Share Vehicle**
-4. Select family member from dropdown
+2. Click **Share**
+3. Click **Share with another user**
+4. Select the user from the dropdown
 5. Choose permission level (Read or Write)
 6. Click **Share**
 
 ### Managing Shares
 
-From the Sharing tab, you can:
+From the same **Share Vehicle** panel, you can:
 - **View all shares** - See who has access
 - **Change permission** - Upgrade from Read to Write (or downgrade)
 - **Revoke access** - Remove share entirely
@@ -88,10 +87,9 @@ From the Sharing tab, you can:
 
 On the main dashboard, shared vehicles display:
 - **Blue "Shared" badge** - Top-left corner of vehicle card
-- **Tooltip** - Shows who shared and permission level
-- **Filter dropdown** - Filter by "All Vehicles", "My Vehicles", or "Shared With Me"
+- **Shared by** - Who shared it, and "(can edit)" or "(view only)"
 
-Vehicles shared with you also get their own **Family & Friends** section on the
+Vehicles shared with you also get their own **Shared with me** section on the
 dashboard, so they stay visually separate from the ones you own.
 
 ---
@@ -103,8 +101,9 @@ help maintain, or a friend's truck you service once a year. A **reference
 vehicle** is a lightweight record for exactly that, with no fuel log, telemetry,
 or full history behind it.
 
-Turn it on under **Settings → System → Family & Friends**. It is **off by
-default**.
+An admin turns it on under **Settings → System → Garage sections → Show Family
+& Friends**. It is **off by default**. The dashboard then has a **Family &
+Friends** section with an **Add reference vehicle** button.
 
 Adding one asks for the basics plus an optional **contact name and phone**. If
 you supply a VIN it is decoded through NHTSA the same way a real vehicle is, so
@@ -118,34 +117,26 @@ Permanently transfer vehicle ownership to another family member.
 
 ### What Transfers Include
 
-When transferring a vehicle, you choose which data to include:
+All of the vehicle's data stays with it. The transfer asks you to tick which data
+categories exist (Service Records, Fuel Logs, Documents, Maintenance Schedule,
+Notes, Expenses, Photos), but that is recorded in the transfer history only.
 
-| Data Type | Description |
-|-----------|-------------|
-| **Service Records** | Maintenance history |
-| **Fuel Records** | Fill-up logs |
-| **Odometer Records** | Mileage history |
-| **Documents** | Registration, insurance, manuals |
-| **Photos** | Vehicle images |
-| **Notes** | Personal notes |
-| **Reminders** | Scheduled maintenance alerts |
-
-**Not Transferred:**
-- Any existing shares (cleared on transfer)
+**Also on transfer:**
 - Insurance: the vehicle is removed from the previous owner's [policies](Insurance), which stay with them and their other vehicles
-- LiveLink device associations (stay with vehicle)
+- Existing shares stay; a share the new owner had on the vehicle is removed
+- LiveLink device associations stay with the vehicle
 
 ### Performing a Transfer
 
 **Admin Only:**
 
 1. Go to vehicle detail page
-2. Click **Transfer** button (gear icon → Transfer Ownership)
-3. Select recipient from eligible family members
-4. Choose which data categories to include
-5. Add optional transfer notes
-6. Review summary
-7. Click **Confirm Transfer**
+2. Click **Transfer**
+3. **Select New Owner** from the active users
+4. Tick the data categories to record
+5. Add optional **Transfer Notes**
+6. Review the summary and type `TRANSFER` to confirm
+7. Click **Transfer Vehicle**
 
 ### Transfer Restrictions
 
@@ -164,7 +155,7 @@ the previous owner as **Unassigned**.
 After a transfer, view the complete ownership history:
 
 1. Go to vehicle detail page
-2. Scroll to **Transfer History** section (below Sale Information)
+2. On the **Overview** tab, open the **Transfer History** card (shown once the vehicle has been transferred)
 3. View timeline with:
    - Previous and new owner (with relationship badges)
    - Transfer date
@@ -182,26 +173,26 @@ A unified view of all family members and their vehicles.
 
 **Admin Only:**
 
-Open **Settings → Family**. Family management lives under Settings; there is no top-nav item or standalone page.
+Open **Settings → System** and click **Manage Family** in the **Family Management** card. Family management lives under Settings; there is no top-nav item or standalone page.
 
 ### Dashboard Features
 
 - **Member Cards** - Each family member shown with:
   - Name and relationship
   - Vehicle count
-  - Vehicle thumbnails (click to view details)
+  - Vehicles with last service and next maintenance (expand the card)
   - Overdue reminder count (red badge)
-  - Upcoming reminder count (yellow badge)
+  - Upcoming reminder count
 
 - **Summary Statistics**:
-  - Total family members
-  - Total vehicles
-  - Overdue reminders across all vehicles
+  - Members
+  - Vehicles
   - Upcoming reminders across all vehicles
+  - Overdue reminders across all vehicles
 
 ### Managing Dashboard Members
 
-Control which users appear on the family dashboard and their display order from the unified Family Management view (**Settings → Family**). Each member card has inline controls:
+Control which users appear on the family dashboard and their display order from the same **Family Management** view. Each member card has inline controls:
 
 - **Toggle visibility** - Eye icon shows or hides the member
 - **Reorder** - Up/down arrows change the display order
@@ -242,7 +233,7 @@ Admins have full access plus:
 1. Create user accounts for each teen
 2. Set relationship to "Child"
 3. Share family vehicle(s) with Read permission
-4. Teens can log fuel and view records but not modify service history
+4. Teens can view records; give Write permission if they should log fuel
 5. When teen gets their own car, transfer ownership to them
 
 ### Scenario 2: Shared Household Vehicle
@@ -278,7 +269,6 @@ Admins have full access plus:
 
 ### For Transfers
 
-- Include all data categories unless there's a specific reason to exclude
 - Add transfer notes explaining the reason (gift, sale, etc.)
 - Review transfer history if questions arise about past ownership
 
@@ -311,7 +301,7 @@ Admins have full access plus:
 
 ### "Shared vehicle not showing on dashboard"
 
-- Check filter dropdown (may be set to "My Vehicles" only)
+- Look in the **Shared with me** section, below your own vehicles
 - Verify the share wasn't revoked
 - Ask owner to confirm share still exists
 

@@ -24,10 +24,7 @@ Yes. The MIT License allows commercial use. MyGarage scales to support dozens of
 
 ### Is my data safe and private?
 
-Yes. MyGarage is self-hosted - **all data stays on your server**. Nothing is sent to external services except:
-- VIN decoding (NHTSA public API - no personal data sent)
-- OCR processing (local, not cloud-based)
-- Email notifications (if you configure SMTP)
+Yes. MyGarage is self-hosted - **all data stays on your server**. Only features that need an outside service contact one; see [Does MyGarage send my data anywhere?](#does-mygarage-send-my-data-anywhere). OCR runs locally.
 
 ### Can I access MyGarage from my phone?
 
@@ -52,7 +49,7 @@ Yes. MyGarage has a responsive web interface that works on mobile browsers. Ther
 
 ### Can I install MyGarage without Docker?
 
-Yes. See the [Installation Guide](Installation.md#bare-metal-installation) for bare metal installation instructions. You'll need Python 3.14+ and Bun 1.3+.
+Yes. See the [Installation Guide](Installation.md#bare-metal-installation) for bare metal installation instructions. You'll need Python 3.14+ and Bun 1.4.2+.
 
 ### Does MyGarage work on Raspberry Pi?
 
@@ -110,13 +107,13 @@ See the [Authentication Guide](Authentication). TL;DR: open **Settings → Syste
 5. Restore data from backup
 
 **If you have an admin account**:
-- Admin can reset passwords in Settings → Users
+- Admin can reset passwords in **Settings → System → Manage Family**, with **Reset password** (key icon) on the member's card
 
 **Better option**: Switch to OIDC/SSO for centralized password management.
 
 ### Can I use Google/Microsoft/Okta for login?
 
-Yes! MyGarage supports OIDC/OAuth2 authentication. See [Authentication - OIDC Configuration](Authentication.md#oidc-sso-authentication).
+Yes! MyGarage supports OIDC/OAuth2 authentication. See [Authentication - OIDC Configuration](Authentication.md#oidcsso-authentication).
 
 ### Is HTTPS required?
 
@@ -147,7 +144,7 @@ See [Fuel Tracking - Electric Vehicles](Fuel-Tracking.md#electric-vehicles-evs) 
 
 ### Can I track fuel in liters instead of gallons?
 
-Yes. Set **Metric** under **Settings → System → Units** and fuel, distance, and economy display in liters, kilometers, and L/100km. You can also mix them: **Custom** sets each quantity separately, so litres with miles, or PSI on an otherwise metric account, are both valid. Values are stored in metric-canonical units, so switching units doesn't lose precision. See [Units](Units).
+Yes. Set **Metric** under **Unit System** in **Quick settings** (the gear icon) and fuel, distance, and economy display in liters, kilometers, and L/100km. You can also mix them: **Custom** sets each quantity separately, so litres with miles, or PSI on an otherwise metric account, are both valid. A vehicle can also have its own **Odometer unit** (km or mi) in its edit form. Values are stored in metric-canonical units, so switching units doesn't lose precision. See [Units](Units).
 
 ### Can I type a comma as the decimal separator?
 
@@ -160,8 +157,7 @@ all work. If a value is genuinely ambiguous, your selected language decides how
 it's read.
 
 One exception: the **window sticker** MSRP fields don't yet handle a *typed*
-comma decimal. Pasted and scanned values are fine. See
-[Troubleshooting](Troubleshooting#window-sticker-msrp-reads-the-wrong-amount).
+comma decimal. Pasted and scanned values are fine.
 
 ### Does MyGarage track DEF (Diesel Exhaust Fluid)?
 
@@ -199,14 +195,16 @@ Yes. Set `SCHEDULER_ENABLED=true` and configure a notification backend. A backgr
 
 ### Can I share my garage with family members?
 
-Yes! Use `auth_mode=local` or `auth_mode=oidc` and create user accounts for family members. Vehicles can be shared with all users or assigned to specific users.
+Yes! Use `auth_mode=local` or `auth_mode=oidc` and create user accounts for family members. Vehicles can be shared with all users or assigned to specific users. Members who aren't admins see only their own settings; the Files, Notifications and Backup tabs are hidden from them.
 
 ### Can I export my data?
 
-Yes. Settings → Export Data supports:
-- **JSON** - Complete data backup
-- **CSV** - Service records and fuel logs
-- **PDF** - Visual reports with charts
+Yes, per vehicle, from the vehicle's page:
+- **JSON** - Complete vehicle data
+- **CSV** - Service records, fuel logs and other records
+- **PDF** - Reports
+
+For a backup of everything, use **Settings → Backup & Restore**.
 
 ---
 
@@ -214,13 +212,13 @@ Yes. Settings → Export Data supports:
 
 ### What is LiveLink?
 
-LiveLink is MyGarage's real-time vehicle telemetry integration. It connects WiCAN OBD2 devices to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
+LiveLink is MyGarage's real-time vehicle telemetry integration. It takes data from WiCAN OBD2 devices, the Torque Pro app, and MQTT sensors (such as Mopeka propane tank sensors), providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
 
 See the full [LiveLink Guide](LiveLink) for setup and usage.
 
 ### What hardware do I need for LiveLink?
 
-You need a **WiCAN** device from [MeatPi Electronics](https://www.meatpi.com/products/wican):
+For OBD2 data, a **WiCAN** device from [MeatPi Electronics](https://www.meatpi.com/products/wican), or the **Torque Pro** app with its OBD2 adapter. MQTT sensors need an MQTT broker.
 
 | Device | HTTPS POST | MQTT | Price |
 |--------|------------|------|-------|
@@ -231,7 +229,7 @@ The WiCAN PRO is recommended because it supports both transport methods. Standar
 
 ### Can I use LiveLink with any OBD2 scanner?
 
-No. LiveLink specifically integrates with **WiCAN devices** that can push data via HTTPS POST or MQTT. Generic Bluetooth OBD2 scanners (like ELM327) are not supported.
+Not directly. LiveLink takes OBD2 data from **WiCAN devices** (HTTPS POST or MQTT) and from the **Torque Pro** app. A generic Bluetooth OBD2 scanner (like an ELM327) works only through Torque Pro.
 
 ### What's the difference between HTTPS POST and MQTT?
 
@@ -267,7 +265,7 @@ It depends on:
 
 **Rough estimate**: 10-50 MB per vehicle per month with typical usage.
 
-Configure retention periods (30-365 days) in Settings → LiveLink to manage storage. Daily aggregation preserves trends even after raw data is purged.
+Configure retention periods (30-365 days) under **LiveLink settings** (the gear on the LiveLink card in Settings → Integrations) to manage storage. Daily aggregation preserves trends even after raw data is purged.
 
 ### Why is my device showing as "offline"?
 
@@ -296,7 +294,7 @@ Some vehicles (especially older or non-US models) don't expose odometer via OBD2
 
 ### Can I use LiveLink with multiple vehicles?
 
-Yes! Each vehicle needs its own WiCAN device. Link each device to its respective vehicle in Settings → LiveLink → Devices.
+Yes! Each vehicle needs its own WiCAN device. Link each device to its vehicle in Settings → Integrations: open the device's tab on the LiveLink card and its settings (for example **WiCAN settings**).
 
 ---
 
@@ -379,8 +377,8 @@ docker stats mygarage
 # Check database size
 ls -lh data/mygarage.db
 
-# Optimize SQLite
-docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
+# Optimize SQLite (the image has no sqlite3 command, so this uses Python)
+docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('VACUUM')"
 ```
 
 ### Can I run multiple MyGarage instances?
@@ -424,7 +422,7 @@ See [Reverse Proxy Configuration](Reverse-Proxy.md#troubleshooting).
 **Cause**: MPG requires 2+ full tank fill-ups
 
 **Fix**:
-- Ensure "Full Tank?" is checked on fill-ups
+- Ensure **Full Tank Fill-up** is checked on fill-ups
 - Verify accurate odometer readings
 - Check you have at least 2 fill-ups (first fill is baseline)
 
@@ -439,7 +437,7 @@ See [Fuel Tracking](Fuel-Tracking.md#understanding-mpg-calculations).
 - Ensure document is well-lit, flat, and in focus
 - OCR works best on typed documents (not handwritten)
 
-See [Documents - OCR Text Extraction](Documents.md#ocr-text-extraction).
+See [Documents - OCR](Documents.md#ocr).
 
 ### File upload fails
 
@@ -459,7 +457,11 @@ See [Documents - OCR Text Extraction](Documents.md#ocr-text-extraction).
 
 ### Does MyGarage send my data anywhere?
 
-No. All data stays on your server. The only external API call is VIN decoding (NHTSA), which sends only the VIN (no personal info).
+Your records stay on your server. MyGarage calls outside services only for features that need them:
+- NHTSA: VIN decoding (the VIN), and recalls and service bulletins (make, model and year)
+- POI Finder: your search location goes to the search provider, and a typed address to OpenStreetMap
+- WiCAN firmware checks: GitHub
+- Notification services, the Telegram bot, and any LLM endpoint you set up
 
 ### Does MyGarage record my location?
 
@@ -490,15 +492,16 @@ VIN decoding is optional. You can always use manual entry instead of VIN decodin
 ### Does MyGarage require internet access?
 
 **Optional**. MyGarage works offline except for:
-- VIN decoding (requires NHTSA API access)
-- Email notifications (requires SMTP server access)
+- VIN decoding and recall checks (requires NHTSA API access)
+- POI Finder searches
+- Notifications and Telegram fuel commands (require access to those services)
 - OIDC authentication (requires identity provider access)
 
 All core features (service tracking, fuel logging, document storage) work offline.
 
 ### Can I use MyGarage on a private network (no internet)?
 
-Yes. Install MyGarage on your local network, and access it via local IP address. VIN decoding won't work, but all other features will.
+Yes. Install MyGarage on your local network, and access it via local IP address. The features listed above won't work without internet, but all other features will. Telegram fuel commands need only outbound access to Telegram, not a public address.
 
 ### Is MyGarage GDPR compliant?
 
@@ -517,8 +520,9 @@ MyGarage is a self-hosted tool, so **you** are the data controller (not us). As 
 
 MyGarage includes a light/dark theme toggle in the top bar, and an accent colour
 picker offering six colours (blue, amber, teal, red, violet, green) under the
-gear icon → **Quick Settings**. Both save to your account, so the choice follows
-you between devices. Customization beyond that requires modifying the source code.
+gear icon → **Quick settings**. Both save to your account, so the choice follows
+you between devices. **Quick settings** also holds your units, time format,
+language, currency and dashboard order. Customization beyond that requires modifying the source code.
 
 ### Can I contribute to MyGarage?
 
@@ -594,7 +598,7 @@ Use [GitHub Security Advisories](https://github.com/homelabforge/mygarage/securi
 
 ### Is there a Discord/Slack community?
 
-No. Use [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) for community interaction.
+Yes, the [HomelabForge Discord](https://discord.gg/6XttnVgG). [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) works too.
 
 ---
 

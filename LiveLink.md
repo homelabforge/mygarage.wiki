@@ -2,9 +2,11 @@
 
 Real-time vehicle telemetry monitoring. LiveLink connects your vehicle's onboard diagnostics to MyGarage, providing live data, drive session tracking, diagnostic trouble codes, and automatic odometer updates.
 
-Telemetry can reach MyGarage two ways: a **WiCAN** OBD2 device (covered first
-below), or the **Torque Pro** Android app with any ELM327 adapter — see
-[Torque Pro](#torque-pro-no-wican-required) if you'd rather not buy hardware.
+Telemetry can reach MyGarage from a **WiCAN** OBD2 device (covered first
+below), from the **Torque Pro** Android app with any ELM327 adapter (see
+[Torque Pro](#torque-pro-no-wican-required) if you'd rather not buy hardware),
+or from any MQTT sensor, such as a Mopeka propane tank sensor (see
+[MQTT Sensors and Devices](#mqtt-sensors-and-devices)).
 
 ---
 
@@ -15,7 +17,7 @@ LiveLink is MyGarage's integration with [WiCAN](https://www.meatpi.com/products/
 **Key capabilities:**
 - **Real-time telemetry** — Speed, RPM, coolant temperature, and dozens of other parameters
 - **Drive sessions** — Automatic detection of engine start/stop with trip statistics
-- **Diagnostic codes** — Monitor and track DTCs with severity levels and descriptions
+- **Diagnostic codes** — Monitor and track DTCs
 - **Odometer sync** — Automatic odometer updates when your vehicle supports the PID
 - **Historical charts** — Visualize telemetry trends over time
 - **Alerts** — Notifications for threshold breaches, device offline, and firmware updates
@@ -59,7 +61,27 @@ The standard WiCAN (non-PRO) has limited flash memory and does **not** support H
 
 ## Getting Started
 
-**Admin only:** The LiveLink setup panel and global settings (ingestion token, MQTT, parameters, firmware, device list) are visible to admins only. Per-device actions such as linking a device or issuing a device token also require ownership of the device's linked vehicle.
+**Admin only:** The LiveLink setup panel and global settings (ingestion token, MQTT, firmware, device list) are visible to admins only. Per-device actions such as linking a device or issuing a device token also require ownership of the device's linked vehicle.
+
+### The LiveLink Card
+
+**Settings → Integrations → LiveLink** has one tab per source: **WiCAN**,
+**Torque**, **Mosquitto** (your MQTT broker), one per sensor type you have added
+(such as **Mopeka**), and one per MQTT device you created. A dot shows each
+tab's status, and the tab's **{source} settings** button (for example **WiCAN
+settings**) opens that source's settings and devices.
+
+The gear at the top of the card opens **LiveLink settings**: the master switch,
+data retention, drive detection and alerts. **Add source** adds a sensor or an
+MQTT device.
+
+### Turn LiveLink On
+
+LiveLink is off on a new install. Open **LiveLink settings** (the gear) and
+switch on **Enable LiveLink**. While it is off, nothing from any source (WiCAN,
+Torque, MQTT or an SD-card backfill) is stored, and no new device is discovered.
+An install that was already receiving MQTT or Torque data is switched on when it
+upgrades.
 
 ### Prerequisites
 
@@ -69,18 +91,18 @@ The standard WiCAN (non-PRO) has limited flash memory and does **not** support H
 
 ### Quick Setup (HTTPS POST)
 
-1. Navigate to **Settings → Integrations → LiveLink**
-2. Click **"Configure"** on the LiveLink card
+1. Navigate to **Settings → Integrations → LiveLink** and make sure LiveLink is on (see above)
+2. On the **WiCAN** tab, click **WiCAN settings**
 3. Copy the **Ingestion URL** (e.g., `https://mygarage.local/api/v1/livelink/ingest`)
-4. Copy the **API Token** (click reveal, then copy)
+4. Under **Global API Token**, click **Generate** and copy the token. It is shown only once; **Regenerate** replaces it, and devices using the old token stop sending until you update them
 5. Open your WiCAN's web UI (browse to its IP address)
 6. In WiCAN settings, configure:
    - **HTTPS POST URL**: Paste the ingestion URL
    - **Authorization Header**: `Bearer YOUR_TOKEN`
    - **Push Interval**: 5 seconds recommended
 7. Save and reboot WiCAN
-8. Return to MyGarage — your device should appear in the **Devices** section
-9. Click the device and **link it to a vehicle**
+8. Return to MyGarage: your device should appear under **Devices** in **WiCAN settings**
+9. Pick its vehicle in the device's **Vehicle** dropdown
 
 ### Quick Setup (MQTT)
 
@@ -89,15 +111,16 @@ The standard WiCAN (non-PRO) has limited flash memory and does **not** support H
    - **MQTT Broker**: Your broker's IP/hostname
    - **Topic Prefix**: `wican` (default)
    - **Enable AutoPID MQTT output**
-3. In MyGarage, go to **Settings → Integrations → LiveLink → Configure**
-4. Scroll to **MQTT Subscription** section
-5. Enable MQTT and configure:
+3. In MyGarage, go to **Settings → Integrations → LiveLink** and make sure LiveLink is on (see above)
+4. On the **Mosquitto** tab, click **Mosquitto settings**
+5. Switch on **Enable MQTT Subscription** and fill in:
    - **Broker Host**: Your MQTT broker IP
-   - **Broker Port**: 1883 (default)
-   - **Topic Prefix**: `wican` (must match WiCAN config)
-6. Click **Test Connection** to verify
+   - **Port**: 1883 (default)
+   - **Username** and **Password** if your broker needs them, and **Use TLS/SSL** if it uses TLS
+6. Click **Save**, then **Test** to verify
 7. Click **Start** to begin subscribing
-8. Link discovered devices to vehicles
+8. On the **WiCAN** tab, open **WiCAN settings** and check **WiCAN MQTT topic prefix** is `wican` (it must match the WiCAN config)
+9. Link discovered devices to vehicles in the same drawer
 
 ---
 
@@ -195,7 +218,7 @@ wican/{device_id}/can/rx      → Telemetry parameters
 - ❌ Requires MQTT broker setup (e.g., Mosquitto)
 - ❌ Additional infrastructure to maintain
 
-**Device commands:** Over MQTT, MyGarage can send `get_vbatt`, `get_autopid_data`, and `reboot` to a WiCAN device.
+**Device commands:** While the broker is connected, an online WiCAN's row in **WiCAN settings** has a **Check battery voltage** button.
 
 ### Running Both Simultaneously
 
@@ -254,8 +277,11 @@ The Torque Source panel lists each source with its device ID and when it was las
 seen. Click **Revoke** to cut a source off — Torque will no longer be able to
 upload until you configure it with a new source.
 
-Revoking keeps everything the source already sent. Its telemetry, drive sessions
-and DTCs stay on the vehicle; only the ability to upload more is withdrawn.
+Revoking keeps everything the source already sent. Its telemetry and drive
+sessions stay on the vehicle; only the ability to upload more is withdrawn.
+
+Admins can also add a Torque source for any vehicle from the **Torque** tab's
+**Torque settings** in Settings → Integrations → LiveLink.
 
 ---
 
@@ -300,9 +326,73 @@ window is the way to clear it out sooner.
 
 ---
 
+## MQTT Sensors and Devices
+
+Any device that publishes numbers to your MQTT broker can feed LiveLink. Set up
+the broker first (see [Quick Setup (MQTT)](#quick-setup-mqtt), steps 3 to 7).
+A sensor or device stores nothing until it is linked to a vehicle.
+
+These sources send readings only. They never record a drive, so a sensor on a
+parked trailer does not create trips.
+
+### Propane Tanks (Mopeka)
+
+Mopeka Pro Check sensors talk Bluetooth, so you need a gateway nearby (an
+ESPHome board or a Home Assistant bridge, for example) that republishes their
+readings to MQTT. Each tank is added as its own sensor:
+
+1. In **Settings → Integrations → LiveLink**, click **Add source**
+2. Under **Mopeka**, click **Add sensor**
+3. Enter a **Name** (e.g. "Front tank"), pick the **Vehicle**, and paste the
+   **Level topic**: the exact MQTT topic the tank's level arrives on
+4. MyGarage listens to the broker and fills in the **Other readings**
+   (temperature, battery and so on) from what it hears next to the level.
+   Check them, clear any you don't want, and click **Add sensor**
+
+Your tanks then share a **Mopeka** tab. **Mopeka settings** lists each tank with
+its readings, and lets you rename it, change its vehicle, add another tank or
+delete one. Deleting a tank also deletes all of its readings.
+
+**Alerts:** each tank has its own **Alerts** lines in **Mopeka settings**. The
+level warns below **Low** (25% on a new sensor) and again below **Critical**
+(10%), and the sensor battery warns below **Low** (20%). Leave a line blank to
+switch it off, then click **Save alerts**. Each line sends one notification when
+the reading drops below it, and does not send again until the reading has
+climbed 5 points back above the Low line, as it does after a refill. These
+notifications follow the **Parameter threshold breaches** switch (see
+[Alerts & Notifications](#alerts--notifications)).
+
+On the vehicle's **Live** tab each tank gets its own card, drawn at its level in
+your accent colour with its other readings beside it. Below a line the tank
+changes colour and is labelled **Low** or **Critical**.
+
+### Other MQTT Devices
+
+1. In **Settings → Integrations → LiveLink**, click **Add source**
+2. Under **Blank device**, enter a **Device ID**, pick the **Vehicle**, add an
+   optional **Label**, and click **Create device**
+3. The device gets its own tab. Open its settings, and under **Advanced: topic
+   mappings** add a **Topic**, a **Parameter key** and a **Unit** for each
+   reading, then click **Add mapping**
+
+Topics must be exact: `+` and `#` are refused. To see what a device publishes,
+use **Discover topics** in **Mosquitto settings**: enter a **Topic prefix** and
+click **Discover** to list the topics heard, each with a sample value. Only
+numbers can be mapped (on/off style values such as `ON`, `TRUE` or `OPEN` count
+as 1 and 0); a sample that is not a number is flagged.
+
+Each reading in a device's settings has a switch for whether it is shown on the
+**Live** tab. Hiding a reading does not stop it being stored.
+
+---
+
 ## Using LiveLink
 
 Once a device is linked to a vehicle, a **LiveLink** tab appears on that vehicle's detail page.
+
+Its sub-tabs depend on what the linked sources send: **Live** and **Charts**
+always, **DTCs** with a WiCAN, **Sessions** with a WiCAN or Torque, and
+**Trips** with Torque.
 
 ### Live Tab
 
@@ -311,13 +401,16 @@ Real-time telemetry display with gauge cards for each parameter.
 **Status indicators:**
 - 🟢 **Vehicle Running** — ECU online, data flowing
 - 🔵 **Vehicle Parked** — ECU offline, WiCAN still connected
-- 🔴 **WiCAN Offline** — No communication from device
+- 🔴 **Device Offline**: no communication from the device
+- 🟢 **Connected**: shown instead of Running or Parked when only sensors are linked, such as a propane tank sensor
 
 **Gauge cards show:**
 - Parameter name and current value
 - Unit of measurement
 - Warning indicator if threshold exceeded
-- Session min/max values
+- Time of the reading
+
+Propane tanks get their own cards (see [Propane Tanks](#propane-tanks-mopeka)).
 
 **Refresh rate:** Dashboard polls every 5 seconds when the tab is active.
 
@@ -331,14 +424,6 @@ Monitor diagnostic trouble codes reported by the vehicle's ECU.
 - First seen / Last seen timestamps
 - User-editable notes per DTC
 - **Search Online** button — opens external search for the code
-- For manufacturer-specific codes (P1xxx), you can add custom descriptions
-
-**Bundled DTC database:** MyGarage includes ~3,000 SAE J2012 standard DTC definitions covering generic OBD2 codes (P0xxx, P2xxx, B0xxx, C0xxx, U0xxx).
-
-**Guidance on common codes:** for the codes that turn up most often, the DTC
-detail also lists likely **causes**, the **symptoms** you would expect to notice,
-and suggested **next steps**. It is a starting point for deciding whether
-something needs a shop, not a diagnosis.
 
 ### Sessions Tab
 
@@ -366,7 +451,7 @@ checking in became a drive. On the instance this was developed against that was
 Sessions tab hides the ones in which nothing moved and says how many it is
 holding back, and one click shows them again.
 
-Two settings in the LiveLink settings modal control this:
+Two settings in **LiveLink settings** (the gear on the LiveLink card) control this:
 
 - **Stop before a new drive** (default 15 minutes). How long the vehicle can sit
   still, while still connected, before the next movement counts as a separate
@@ -393,7 +478,7 @@ Historical telemetry visualization.
 - Multi-parameter overlay (select multiple metrics)
 - Color-coded legend
 - Min/max/avg statistics per series
-- **Export to CSV** button
+- **Export CSV** button
 
 ---
 
@@ -401,18 +486,13 @@ Historical telemetry visualization.
 
 ### Viewing Devices
 
-Navigate to **Settings → Integrations → LiveLink → Configure** to see all discovered devices.
+Each source's settings list its devices: open the source's tab in **Settings → Integrations → LiveLink** and click its settings button (for WiCAN, **WiCAN settings**). MQTT sensors are covered in [MQTT Sensors and Devices](#mqtt-sensors-and-devices).
 
 **Device information displayed:**
-- Device ID (12-character hex from MAC address)
-- Hardware version (e.g., WiCAN-OBD-PRO)
-- Firmware version (with update badge if newer available)
+- Label (click it to rename) and Device ID
+- Device status (online/offline), and for a WiCAN its ECU status
 - Linked vehicle (or "Unlinked")
-- Device status (Online/Offline)
-- ECU status (Online/Offline)
-- WiFi signal strength (RSSI)
-- Battery voltage
-- Last seen timestamp
+- Firmware version for a WiCAN, with an **Update** badge if a newer one is available
 
 ### Linking a Device to a Vehicle
 
@@ -425,19 +505,18 @@ Navigate to **Settings → Integrations → LiveLink → Configure** to see all 
 
 For enhanced security, you can generate tokens scoped to specific devices:
 
-1. Click a device row to expand details
-2. Click **"Generate Device Token"**
-3. Copy the token (shown once)
-4. Update the WiCAN device to use this token instead of the global token
+1. In the WiCAN's row, click the key icon (**Generate device token**)
+2. Copy the token (shown once)
+3. Update the WiCAN device to use this token instead of the global token
 
-Per-device tokens can be revoked without affecting other devices.
+Per-device tokens can be revoked without affecting other devices. Clicking the key icon again (**Revoke device token**) sends the device back to the global token.
 
 ### Firmware Updates
 
 LiveLink checks GitHub daily for new WiCAN firmware releases, matched to your device's track (OBD vs PRO). When an update is available:
 
 - An update badge appears on the device row
-- Click **"Open Device UI"** to access WiCAN's web interface
+- Click **Open device UI** (the link icon in the row) to access WiCAN's web interface
 - Update firmware through WiCAN's built-in updater
 
 ⚠️ MyGarage cannot update WiCAN firmware directly — you must use the device's web UI.
@@ -457,12 +536,11 @@ will not notify a second time. Skipping is per device and admin only.
 
 To move a device to a different vehicle:
 
-1. Click the device to expand
-2. Click **"Unlink"** or change the vehicle dropdown to "None"
-3. Historical data remains with the original vehicle
-4. Link the device to the new vehicle
+1. In the device's vehicle dropdown, choose **Unlinked**
+2. Historical data remains with the original vehicle
+3. Link the device to the new vehicle
 
-**Note:** Deleting a device removes only the device record. Telemetry, sessions, and DTCs are retained with the vehicle.
+**Note:** Deleting a device removes only the device record. Telemetry, sessions, and DTCs are retained with the vehicle. A propane tank sensor is the exception: deleting it deletes its readings too.
 
 ---
 
@@ -484,8 +562,8 @@ When your WiCAN configuration includes an odometer PID, LiveLink automatically u
 **Odometer units.** A standard `A6-ODOMETER` PID reports kilometres, per SAE
 J1979. A custom autopid reports whatever the dash shows, which on a US-market
 car is usually miles. LiveLink infers the unit from the key shape and you can
-override it per device in **LiveLink settings -> Odometer units**. Set it if
-recorded mileage looks wrong. Changing it after a device has recorded readings
+override it per device: click **Device settings** (the sliders icon) in the
+device's row and set **Odometer units**. Set it if recorded mileage looks wrong. Changing it after a device has recorded readings
 is refused, with the conversion named, because it would only affect later
 readings and leave the stored ones in the other unit.
 
@@ -496,6 +574,10 @@ that. LiveLink now reads distance from the finest distance signal the device
 publishes, such as the standard `31-DISTANCESINCECODECLEAR` PID, which resolves
 to 1 km. A device whose odometer is already at least that fine is unchanged, and
 a distance counter is never used as a session's odometer reading.
+
+**Torque records no odometer until you choose one.** In **Torque settings**,
+open the source's **Device settings** and pick its **Odometer parameter**. Torque
+keeps its own running total, which drifts when the phone misses a trip.
 
 **If odometer isn't syncing:**
 - Verify your vehicle supports the odometer PID (not all do)
@@ -513,7 +595,7 @@ LiveLink can generate significant amounts of data. Configure retention to balanc
 
 ### Settings
 
-Navigate to **Settings → Integrations → LiveLink → Configure → Data Retention**
+Open **LiveLink settings** (the gear on the LiveLink card) and find **Data Retention**.
 
 | Setting | Options | Default |
 |---------|---------|---------|
@@ -528,43 +610,26 @@ When enabled, LiveLink creates daily summary records containing:
 
 Daily aggregates survive retention cleanup, enabling long-term trend analysis even after raw data is purged.
 
-### Storage Monitoring
-
-The settings page shows:
-- Row count in telemetry table
-- Estimated database size
-
-⚠️ If row count exceeds 50 million, consider reducing retention period or migrating to PostgreSQL.
-
-### Manual Purge
-
-Click **"Purge Old Data"** to immediately delete telemetry older than your retention period. A confirmation dialog shows how many records will be deleted.
-
 ---
 
 ## Alerts & Notifications
 
-LiveLink integrates with MyGarage's notification system (7 backends, e.g. Discord, ntfy, email).
+LiveLink sends its alerts through MyGarage's notification services (Discord, ntfy, email and the others under **Settings → Notifications**).
 
 ### Alert Types
+
+Each alert has a switch under **Alerts & Notifications** in **LiveLink settings**. Switched off, that alert is not sent.
 
 | Alert | Description | Default |
 |-------|-------------|---------|
 | **New device discovered** | WiCAN with valid token first connects | On |
-| **Device offline** | No data received for configured timeout | On (15 min) |
+| **Device goes offline** | No data received for the **Device Offline Timeout** | On (15 min) |
 | **Firmware update available** | Newer WiCAN firmware detected | On |
-| **Threshold breach** | Parameter exceeds warning_min/warning_max | Per-parameter |
-
-### Configuring Thresholds
-
-1. Go to **Settings → Integrations → LiveLink → Configure**
-2. Find the parameter in the **Parameters** section
-3. Set **Warning Min** and/or **Warning Max** values
-4. Example: Coolant temp warning at 105°C, battery voltage warning below 12.0V
+| **Parameter threshold breaches** | A reading crosses one of its alert lines, such as a propane tank's (see [Propane Tanks](#propane-tanks-mopeka)) | On |
 
 ### Alert Cooldown
 
-To prevent notification spam, alerts honor a configurable cooldown (an admin setting) — the same alert won't fire again until it expires.
+To prevent notification spam, alerts honor a configurable cooldown (an admin setting): the same alert won't fire again until it expires. A propane tank's alert lines work differently: one notification per crossing (see [Propane Tanks](#propane-tanks-mopeka)).
 
 ---
 
@@ -580,6 +645,7 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 3. **Network** — WiCAN must be able to reach MyGarage (same network or routed)
 4. **Firewall** — Ensure no firewall blocking the connection
 5. **WiCAN logs** — Check WiCAN's web UI for HTTP error codes
+6. **LiveLink enabled?** With **Enable LiveLink** off, no new device is discovered
 
 ### No Telemetry Data
 
@@ -589,7 +655,7 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 1. **Device linked?** — Telemetry is only stored for devices linked to vehicles
 2. **AutoPID configured?** — WiCAN needs PIDs to poll
 3. **Decoded output?** — Ensure AutoPID outputs decoded JSON, not raw CAN frames
-4. **Device enabled?** — Check the device isn't disabled in MyGarage
+4. **LiveLink enabled?** With **Enable LiveLink** off, nothing is stored
 5. **Values rejected?** — LiveLink drops readings that fail range or rate-of-change checks (garbage from partial ECU wakes); rejected values are logged
 
 ### MQTT Connection Failed
@@ -621,7 +687,7 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 
 **Cause:** WiCAN only transmits live data when connected to WiFi. When your vehicle is away from home, no live data reaches MyGarage.
 
-**Backfill:** If your WiCAN logs to an SD card while offline, MyGarage pulls that data to fill the gaps automatically when the device reconnects. An admin can also trigger a backfill manually.
+**Backfill:** If your WiCAN logs to an SD card while offline, MyGarage pulls that data to fill the gaps automatically when the device reconnects. To set it up, open the device's **Device settings** in **WiCAN settings**, enter its **Device address (IP or hostname)**, switch on **Auto SD backfill** and click **Save**. **Pull SD logs now** runs a backfill on demand.
 
 ---
 
@@ -637,7 +703,6 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 ### Performance
 
 - ✅ **Set reasonable polling intervals** — 5 seconds is usually sufficient
-- ✅ **Configure storage_interval** for stable parameters (e.g., odometer every 60s)
 - ✅ **Monitor database size** and adjust retention as needed
 - ✅ **Use daily aggregation** for long-term trends
 

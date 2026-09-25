@@ -11,9 +11,11 @@ This is the *inbound* direction. For sending data out to a dashboard, see
 
 ## Setup
 
-1. Go to **Settings → Integrations**
-2. Generate the **webhook ingest token**
-3. Copy it somewhere safe - it is the only credential these endpoints accept
+1. Go to **Settings → Integrations** (admins only)
+2. Under **Inbound Webhooks**, enter a long random token in **Webhook Ingest
+   Token** (for example the output of `openssl rand -hex 32`). It saves on its
+   own. Leave it blank to switch ingest off.
+3. Keep a copy somewhere safe - it is the only credential these endpoints accept
 
 Every request carries the token in the **`X-Webhook-Token`** header. It is
 deliberately not accepted as a query parameter, because query strings end up in
@@ -60,25 +62,43 @@ and `battery_soh_pct`.
 ```
 
 > Values are sent in **metric** - kilometres, litres, kWh. MyGarage stores
-> everything metric and converts for display, so the unit preference in your
-> profile does not change what these endpoints expect.
+> everything metric and converts for display, so neither the unit preference
+> in your profile nor a vehicle's **Odometer unit** changes what these
+> endpoints expect.
 
 ---
 
 ## Telegram Fuel Commands
 
-If you already use the Telegram notification channel, you can log fuel by
-replying to the bot. Enable it under **Settings → Integrations**.
+If you use the Telegram notification channel, you can log a fill-up by
+messaging the bot. Turn on **Accept fuel commands** under **Settings →
+Notifications → Telegram** (admins only). They are off while **Enable Telegram
+notifications** is off.
+
+MyGarage fetches the bot's messages from Telegram itself, so it needs no public
+address and no webhook, only outbound access to `api.telegram.org`. It answers
+only the **Chat ID** set there. Any other chat is told which chat ID to set if
+you want to allow it.
 
 ```
-fuel <vin|nickname> <odometer>[km|mi] <volume>[L|gal|kWh] [price] [cost]
+/fuel <vin|nickname> <odometer>[km|mi] <volume>[L|gal|kWh] [price] [cost]
 ```
 
 For example:
 
 ```
-fuel truck 143250mi 16.4gal 3.29
+/fuel truck 143250mi 16.4gal 3.29
 ```
+
+- In a group, start with `/fuel`: the bot answers only commands there. In a
+  private chat, `fuel` without the slash works too.
+- An odometer with no `km` or `mi` is in the vehicle's unit: its **Odometer
+  unit**, or its owner's units when that is **Account default**. A volume with
+  no unit is litres.
+- The fill-up is dated the day the message was sent, and counts as a full tank.
+- The reply repeats the numbers and units as MyGarage read them, so a misread
+  is easy to spot. Send `/help` for the usage line.
+- A nickname with a space can't be used here. Use the VIN.
 
 Units are part of the command, so imperial is fine here even though the REST
 endpoints are metric. There is no OCR and no free-text parsing - a command that
@@ -91,17 +111,26 @@ outbound and unaffected.
 
 ## Troubleshooting
 
-**401 or 403 on every request**
-Check the token is in the `X-Webhook-Token` header, not the URL. Regenerate it
-in **Settings → Integrations** if you are unsure it is current.
+**401 on every request**
+Check the token is in the `X-Webhook-Token` header, not the URL, and matches
+**Webhook Ingest Token** in **Settings → Integrations**. A **503** means no
+token is set there.
 
 **"Vehicle not found"**
-`vin` matches a full VIN or a nickname exactly. A nickname with a space needs
-quoting in a shell.
+`vin` matches a full VIN or a nickname, ignoring case. Use the VIN if the
+nickname is longer than 17 characters or two vehicles share it. A nickname
+with a space needs quoting in a shell.
 
 **The reading logged but the dashboard looks stale**
-Fuel and odometer webhooks sync the odometer log and clear cached dashboards.
-If it still looks wrong, reload the page.
+A fuel webhook syncs the odometer log and clears cached analytics. An odometer
+webhook adds a reading to the odometer log. Reload the page; cached analytics
+refresh within 10 minutes.
+
+**Telegram fuel commands get no reply**
+Check the status under **Accept fuel commands**: it should say **Listening for
+commands**. **Another program is reading this bot's messages** means something
+else is polling this bot or has set a webhook on it. Stop it, or give MyGarage
+its own bot.
 
 ---
 

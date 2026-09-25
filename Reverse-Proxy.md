@@ -477,13 +477,11 @@ add_header X-Frame-Options "SAMEORIGIN" always;
 
 ### Content Security Policy (CSP)
 
-Controls which resources can be loaded:
+Controls which resources can be loaded.
 
-```nginx
-add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;" always;
-```
-
-**Note**: MyGarage uses inline scripts/styles, so `'unsafe-inline'` is required.
+MyGarage sends its own Content-Security-Policy on every response, so you do not
+need to add one. A second policy set at the proxy is enforced on top of
+MyGarage's and can only block more, for example the map tiles.
 
 ### Referrer-Policy
 
@@ -592,7 +590,7 @@ curl http://localhost:8686/health
 
 **Cause**: OIDC redirect URI doesn't match public URL
 
-**Fix**: In **Settings → System → OIDC**, set the callback to your public URL, e.g. `https://mygarage.example.com/api/auth/oidc/callback` (not localhost).
+**Fix**: MyGarage builds the callback from the request, so make sure the proxy passes `Host` (or `X-Forwarded-Host`) and `X-Forwarded-Proto`. Then open **Settings → System → Configure OIDC** through your public URL and register the **Callback URL** it shows with your provider, e.g. `https://mygarage.example.com/api/auth/oidc/callback` (not localhost).
 
 ### SSL Certificate Errors
 

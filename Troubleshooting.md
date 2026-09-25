@@ -147,7 +147,7 @@ Report the failing migration and error on GitHub, then restore from backup if ne
 
 ## Bun Development Issues
 
-> **Note**: MyGarage frontend uses Bun (currently 1.3.14; it replaced Node.js in v2.14.3). These troubleshooting steps apply to local development only.
+> **Note**: MyGarage frontend uses Bun (currently 1.4.2; it replaced Node.js in v2.14.3). These troubleshooting steps apply to local development only.
 
 ### "Command not found: bun"
 
@@ -163,7 +163,7 @@ curl -fsSL https://bun.sh/install | bash
 source ~/.bashrc  # or ~/.zshrc
 
 # Verify installation
-bun --version  # Should show 1.3.14 or higher
+bun --version  # Should show 1.4.2 or higher
 ```
 
 ### "lockfile out of sync"
@@ -260,17 +260,19 @@ bun run lint
 
 **Error**: Vitest tests fail unexpectedly
 
+Use `bun run test:run`. Plain `bun test` starts Bun's own test runner, not Vitest.
+
 **Fix**:
 ```bash
 # Run tests with verbose output
-bun test --run --reporter=verbose
+bun run test:run --reporter=verbose
 
 # Run specific test file
-bun test src/components/VehicleCard.test.tsx
+bun run test:run src/pages/__tests__/Dashboard.defaultSort.test.tsx
 
-# Clear test cache
-rm -rf node_modules/.vitest
-bun test
+# Clear the Vite and Vitest cache
+rm -rf node_modules/.vite
+bun run test:run
 ```
 
 ### Slow Performance
@@ -282,7 +284,7 @@ bun test
 
 **Diagnosis**:
 ```bash
-# Check Bun version (should be 1.3.14+)
+# Check Bun version (should be 1.4.2+)
 bun --version
 
 # Check disk space
@@ -296,18 +298,6 @@ df -h
 2. Exclude `node_modules` from antivirus scans
 3. Use SSD instead of HDD for development
 4. Close resource-intensive applications
-
-### Wrong Node.js Version Error
-
-**Error**: `error: This project uses Bun, not Node.js`
-
-**Cause**: Trying to use `npm` or `node` commands
-
-**Fix**:
-- Use `bun install` instead of `npm install`
-- Use `bun dev` instead of `npm run dev`
-- Use `bun test` instead of `npm test`
-- See [DEVELOPMENT.md](../../DEVELOPMENT.md) for full command reference
 
 ---
 
@@ -358,9 +348,9 @@ docker-compose start mygarage
 
 **Error**: `429 Too Many Requests`
 
-**Cause**: 5+ failed login attempts in 1 minute
+**Cause**: More than 5 sign-in requests in 1 minute from one address
 
-**Fix**: Wait 15 minutes, then try again
+**Fix**: Wait a minute, then try again
 
 **Admin Override**:
 ```bash
@@ -411,29 +401,18 @@ Since v2.30, MyGarage runs SQLite in WAL mode with a 30-second `busy_timeout`, s
 - Missing data
 - Container crashes on startup
 
-**Diagnosis**:
+**Diagnosis** (the image has no `sqlite3` command, so this uses Python):
 ```bash
-# Check SQLite integrity
-docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
+# Check SQLite integrity; "ok" means no corruption found
+docker exec mygarage python3 -c "import sqlite3; print(sqlite3.connect('/data/mygarage.db').execute('PRAGMA integrity_check').fetchone()[0])"
 ```
 
-**If corrupted**:
+**If corrupted**, restore from backup:
 
-#### Option 1: Restore from Backup
 ```bash
 docker-compose stop mygarage
 cp data/mygarage-backup.db data/mygarage.db
 docker-compose start mygarage
-```
-
-#### Option 2: Attempt Repair
-```bash
-# Dump to SQL
-docker exec mygarage sqlite3 /data/mygarage.db .dump > mygarage-dump.sql
-
-# Create new database from dump
-docker exec mygarage rm /data/mygarage.db
-docker exec mygarage sqlite3 /data/mygarage.db < mygarage-dump.sql
 ```
 
 ### PostgreSQL Connection Timeout
@@ -575,13 +554,11 @@ docker system prune -a --volumes
 **Cause**: Unsupported file extension
 
 **Supported Types**:
-- Photos: JPG, JPEG, PNG, WEBP
-- Documents: PDF, JPG, PNG
-- Receipts: PDF, JPG, PNG
+- Photos: JPG, JPEG, PNG, WEBP, HEIC, HEIF
+- Documents: PDF, DOC, DOCX, XLS, XLSX, TXT, CSV, JPG, JPEG, PNG
+- Receipts and attachments: PDF, JPG, JPEG, PNG, GIF
 
 **Solution**: Convert file to supported format
-- .heic → .jpg (iOS photos)
-- .docx → .pdf (Word documents)
 - .tiff → .jpg or .pdf
 
 ---
@@ -774,7 +751,7 @@ ls -lh data/mygarage.db
 **If > 500MB or > 10,000 records**:
 1. Vacuum database:
    ```bash
-   docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
+   docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('VACUUM')"
    ```
 2. Migrate to PostgreSQL (see [Database Configuration](Database-Configuration))
 
@@ -821,8 +798,8 @@ docker exec mygarage top
 **Cause**: Requires 2+ full tank fill-ups
 
 **Solution**:
-1. Verify first fill-up has "Full Tank?" checked
-2. Add second fill-up with "Full Tank?" checked
+1. Verify first fill-up has **Full Tank Fill-up** checked
+2. Add second fill-up with **Full Tank Fill-up** checked
 3. MPG will calculate on second+ fill-up
 
 ### MPG Seems Wrong
@@ -833,21 +810,10 @@ docker exec mygarage top
 - Gallons entry error (half the actual amount)
 
 **Too Low** (e.g., 10 MPG on a sedan):
-- Partial fill mistakenly marked as "Full Tank?"
+- Partial fill mistakenly marked as **Full Tank Fill-up**
 - Odometer recorded incorrectly
 
 **Fix**: Edit recent fill-ups to correct data
-
-### Can't Add Fuel Entry
-
-**Error**: "Odometer reading must be greater than previous reading"
-
-**Cause**: New odometer is less than last recorded odometer
-
-**Solution**:
-- Verify current odometer reading is correct
-- Check last service record or fuel entry for previous odometer
-- If previous entry was wrong, edit it first
 
 ---
 
@@ -878,8 +844,8 @@ curl -X POST https://mygarage.local/api/v1/livelink/ingest \
 **Cause**: WiCAN token doesn't match MyGarage token
 
 **Fix**:
-1. Go to Settings → Integrations → LiveLink → Configure
-2. Copy the exact API token (click reveal, then copy)
+1. Go to Settings → Integrations, open the **WiCAN** tab on the LiveLink card and click **WiCAN settings**
+2. The token is shown only once, when generated. If you don't have it, click **Generate** for a new one (the old one stops working)
 3. In WiCAN web UI, set Authorization header to `Bearer YOUR_TOKEN` (include "Bearer " prefix)
 
 #### Incorrect Endpoint URL
@@ -904,11 +870,13 @@ curl -X POST https://mygarage.local/api/v1/livelink/ingest \
 
 #### LiveLink Disabled
 
-**Cause**: LiveLink integration turned off
+**Cause**: LiveLink integration turned off. While it is off, nothing is stored
+from any source (WiCAN, Torque or MQTT), no new device is discovered, and
+SD-card backfill does not run.
 
 **Fix**:
-- Go to Settings → Integrations
-- Ensure LiveLink is enabled (toggle on)
+- Go to Settings → Integrations and click the **LiveLink settings** gear on the LiveLink card
+- Turn on **Enable LiveLink**
 
 ### No Telemetry Data
 
@@ -922,7 +890,7 @@ curl -X POST https://mygarage.local/api/v1/livelink/ingest \
 docker logs mygarage 2>&1 | grep -i "telemetry\|stored"
 
 # Check database for telemetry entries
-docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicle_telemetry;"
+docker exec mygarage python3 -c "import sqlite3; print(sqlite3.connect('/data/mygarage.db').execute('SELECT COUNT(*) FROM vehicle_telemetry').fetchone()[0])"
 ```
 
 **Solutions**:
@@ -932,8 +900,8 @@ docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicle_tel
 **Cause**: Telemetry only stored for linked devices
 
 **Fix**:
-1. Go to Settings → Integrations → LiveLink → Configure
-2. Find the device in the Devices section
+1. Go to Settings → Integrations and open the device's tab on the LiveLink card
+2. Click its settings button (for example **WiCAN settings**) and find the device
 3. Use the vehicle dropdown to link it to a vehicle
 
 #### AutoPID Not Configured
@@ -964,19 +932,11 @@ docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicle_tel
 - In WiCAN AutoPID settings, ensure MQTT/HTTP output uses decoded format
 - Check WiCAN documentation for your firmware version
 
-#### Device Disabled
-
-**Cause**: Device is disabled in MyGarage
-
-**Fix**:
-- Go to Settings → Integrations → LiveLink → Configure
-- Find the device and ensure "Enabled" toggle is on
-
 ### MQTT Connection Failed
 
 **Symptoms**:
-- MQTT status shows "error" or "disconnected"
-- Test Connection fails
+- The **Mosquitto** tab on the LiveLink card says **Broker not connected**
+- **Test** fails
 
 **Diagnosis**:
 ```bash
@@ -1013,9 +973,9 @@ docker start mosquitto
 **Cause**: Broker requires username/password
 
 **Fix**:
-1. In LiveLink MQTT settings, enter username and password
+1. Open the **Mosquitto** tab on the LiveLink card, click **Mosquitto settings**, and enter **Username** and **Password**
 2. Verify credentials match broker configuration
-3. Click Test Connection to verify
+3. Click **Save**, then **Test** (it uses the saved settings)
 
 #### Firewall Blocking Port
 
@@ -1031,8 +991,8 @@ sudo ufw allow 1883/tcp
 
 **Fix**:
 - Match TLS setting to broker configuration
-- If broker requires TLS, enable "Use TLS" in MyGarage
-- If broker doesn't support TLS, disable "Use TLS"
+- If broker requires TLS, enable **Use TLS/SSL** in **Mosquitto settings**
+- If broker doesn't support TLS, disable **Use TLS/SSL**
 
 ### Phantom Devices
 
@@ -1055,8 +1015,8 @@ docker run --rm -v /path/to/mosquitto/data:/data alpine rm /data/mosquitto.db
 docker start mosquitto
 
 # Delete phantom devices from MyGarage
-# Go to Settings → Integrations → LiveLink → Configure → Devices
-# Delete the phantom device entries
+# Go to Settings → Integrations, open the source's tab on the LiveLink card,
+# click its settings button and delete the phantom devices
 ```
 
 **Prevention**: If switching WiCAN devices or testing different configurations, clear retained messages before connecting new devices.
@@ -1073,8 +1033,7 @@ docker start mosquitto
 docker logs mygarage 2>&1 | grep -i "session"
 
 # Check ECU status in database
-docker exec mygarage sqlite3 /data/mygarage.db \
-  "SELECT device_id, ecu_status, last_seen FROM livelink_devices;"
+docker exec mygarage python3 -c "import sqlite3; [print(*r) for r in sqlite3.connect('/data/mygarage.db').execute('SELECT device_id, ecu_status, last_seen FROM livelink_devices')]"
 ```
 
 **Solutions**:
@@ -1125,7 +1084,7 @@ docker exec mygarage sqlite3 /data/mygarage.db \
 
 **Cause**: Odometer sync requires device linked to vehicle
 
-**Fix**: Link device to vehicle in LiveLink settings
+**Fix**: Link device to vehicle (see [Device Not Linked to Vehicle](#device-not-linked-to-vehicle))
 
 ### Alerts Not Sending
 
@@ -1144,7 +1103,7 @@ docker logs mygarage 2>&1 | grep -i "alert\|notif"
 #### Notification Backend Not Configured
 
 **Fix**:
-- MyGarage supports ntfy, Gotify, Pushover, Slack, Discord, Telegram, and email. Configure at least one under Settings → Notifications and send a test.
+- MyGarage supports ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, and email. Configure at least one under Settings → Notifications and send a test.
 
 #### Alert Cooldown Active
 
@@ -1155,13 +1114,13 @@ docker logs mygarage 2>&1 | grep -i "alert\|notif"
 #### Threshold Not Set
 
 **Fix**:
-- Go to Settings → Integrations → LiveLink → Configure → Parameters
-- Set Warning Min/Max values for parameters you want alerts on
+- Alert lines can be set in Settings only for sensors that offer them, such as a propane tank
+- Open its tab on the LiveLink card, click its settings button, and fill **Low** or **Critical** under **Alerts**
 
 #### Alert Type Disabled
 
 **Fix**:
-- Check alert toggles in LiveLink settings
+- Check the alert toggles under **LiveLink settings** (the gear on the LiveLink card)
 - Ensure specific alert type (offline, threshold, firmware) is enabled
 
 ---
@@ -1224,7 +1183,7 @@ LiveLink data in place. Before v3.3.0 the directory was built and then discarded
 so every one of these commands failed with `can't open file`.
 
 **Maintenance mode.** Setting `MYGARAGE_MAINTENANCE_MODE=1` starts the instance
-for migrations only: the scheduler and MQTT subscriber do not start, the ingest
+for migrations only: the scheduler, MQTT subscriber and Telegram fuel commands do not start, the ingest
 endpoints and the admin SD-card backfill answer 503, and the telemetry writers
 refuse. The rest of the admin API stays open, so you can watch a repair and turn
 the mode back off. It exists because these tools have to see the data exactly as
@@ -1284,6 +1243,9 @@ environment:
 
 Restart and check logs: `docker logs mygarage`
 
+This variable is the only way to turn on debug logging. The old **Debug Mode**
+switch in Settings changed nothing and has been removed.
+
 **WARNING**: Debug mode:
 - Exposes detailed error messages (may leak internal paths)
 - Disables secure cookie flag (allows HTTP)
@@ -1311,6 +1273,10 @@ uname -a
 docker --version
 ```
 
+MyGarage keeps the Telegram bot token, Discord and Slack webhook URLs, and
+TomTom and Google Places API keys out of its logs. Older versions could write
+them there, so check older logs before posting them.
+
 ### Report Issues
 
 1. Search existing issues: [GitHub Issues](https://github.com/homelabforge/mygarage/issues)
@@ -1332,9 +1298,6 @@ env | grep MYGARAGE
 
 # Check file permissions
 ls -la /data
-
-# Test database connection
-python3 -c "from app.db import engine; print(engine.execute('SELECT 1').scalar())"
 ```
 
 ### Reset MyGarage to Defaults

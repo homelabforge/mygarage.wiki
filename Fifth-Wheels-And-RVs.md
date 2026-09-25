@@ -8,17 +8,19 @@ Complete guide to tracking fifth wheels, RVs, and trailers in MyGarage with spec
 
 MyGarage provides specialized tracking for different types of recreational vehicles:
 
-| Vehicle Type | Fuel Tab | Odometer Tab | Propane Tab | Spot Rentals |
-|--------------|----------|--------------|-------------|--------------|
+| Vehicle Type | Fuel Log | Odometer | Propane | Spot Rentals |
+|--------------|----------|----------|---------|--------------|
 | **RV (Motorized)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Fifth Wheel** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
 | **Travel Trailer** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
 | **Trailer** | ❌ No | ❌ No | ❌ No | ❌ No |
 
+Propane fills live under the vehicle's **Fuel** tab. For a fifth wheel or travel trailer that tab holds only propane.
+
 **Why Different Tracking?**
 - **RVs are motorized** - Have engines and odometers, track like regular vehicles. Also have propane systems for heating/cooking
 - **Fifth wheels and travel trailers are towed** - No odometer; propane and spot rentals instead
-- **Trailers are towed** - No fuel, no odometer, no propane; service records and documents only
+- **Trailers are towed** - No fuel, no odometer, no propane and no spot rentals
 
 ---
 
@@ -26,26 +28,25 @@ MyGarage provides specialized tracking for different types of recreational vehic
 
 ### Step 1: Add Vehicle
 
-1. Click **"Add Vehicle"** from dashboard
-2. Select vehicle type: **"FifthWheel"**
-3. Fill in details:
+1. Click **Add Vehicle** from dashboard
+2. Enter the **VIN** (required, 17 characters; it may not decode properly) and click **Next**
+3. Select **Vehicle Type**: **Fifth Wheel**, and fill in details:
    - **Year** (e.g., 2022)
    - **Make** (e.g., Grand Design, Keystone, Forest River)
    - **Model** (e.g., Reflection, Montana, Cougar)
-   - **VIN** (if available, may not decode properly)
    - **Nickname** (e.g., "Home on Wheels", "Weekend Warrior")
 4. Add purchase info and photos
-5. Click **"Save Vehicle"**
+5. Click **Create Vehicle**
 
 ### Step 2: Set Up Tracking
 
 After adding, you'll see specialized tabs:
-- ❌ **No Fuel tab** (uses propane instead)
-- ❌ **No Odometer tab** (non-motorized)
-- ✅ **Propane tab** (track propane bottles)
-- ✅ **Spot Rentals tab** (track campground costs)
-- ✅ **Service tab** (maintenance and repairs)
-- ✅ **Documents tab** (registration, insurance, manuals)
+- ❌ **No fuel log** (uses propane instead)
+- ❌ **No Odometer or Tires tab** (non-motorized)
+- ✅ **Fuel** tab, propane fills only (track propane bottles)
+- ✅ **Financial → Spot Rentals** (track campground costs)
+- ✅ **Maintenance → Service** (maintenance and repairs)
+- ✅ **Media → Documents** (registration, insurance, manuals)
 
 ---
 
@@ -54,34 +55,36 @@ After adding, you'll see specialized tabs:
 ### Why Propane-Only Tracking?
 
 Both RVs and fifth wheels use propane for appliances, heating, and cooking. Tracking propane separately:
-- ✅ Prevents confusion with vehicle fuel (for RVs with diesel/gas engines)
 - ✅ Accurately tracks propane costs
 - ✅ No mileage required for propane fills
-- ✅ Shows propane spending trends in analytics
+- ✅ Shows propane spending trends in analytics (fifth wheels)
 
 ### Adding Propane Fills
 
 1. Go to RV or fifth wheel detail page
-2. Click **"Propane"** tab
-3. Click **"Add Propane Fill"**
-4. Fill in required fields:
+2. Open the **Fuel** tab (on an RV, **Fuel → Propane**)
+3. Click **Add Propane**
+4. Fill in:
    - **Date** - When you filled
-   - **Propane Volume** - Gallons or liters, matching your unit preference (e.g., 7.5, 10, 20, 30 gallons)
-   - **Cost** - Total amount paid
+   - **Propane** - Gallons or liters, matching your unit preference (e.g., 7.5, 10, 20, 30 gallons). Or pick a **Tank Size** and **Number of Tanks** under **Tank Information (Optional)** and the volume is filled in
+   - **Price per** gallon or liter
+   - **Total Cost** - Calculated from volume × price, or type what you paid
 5. Add optional fields:
-   - **Price per Unit** - Auto-calculated from cost ÷ volume
-   - **Vendor** - Where you filled (e.g., "U-Haul", "Tractor Supply", "RV Park")
+   - **Vendor/Location** - Where you filled (e.g., "U-Haul", "Tractor Supply", "RV Park")
    - **Notes** - Any additional details
-6. Click **"Save"**
+6. Click **Create**
+
+On a phone, **Quick Entry** offers **Propane** and **Service Visit** for a fifth wheel or travel trailer, with no **Fuel Up** or **Mileage**.
+
+To watch tank levels live with Mopeka sensors, see [LiveLink: Propane Tanks](LiveLink#propane-tanks-mopeka).
 
 ### Propane Analytics
 
-View propane spending trends in **Analytics** page (volume and price shown in your unit preference — gallons or liters):
+A fifth wheel's **Analytics** page has a **Propane Analysis** section (volume and price shown in your unit preference, gallons or liters):
 - **Total Spent** - Lifetime propane costs
-- **Total Volume** - Cumulative propane purchased
-- **Avg Price per Unit** - Average cost over time
-- **Monthly Cost Chart** - Visualize spending trends
-- **Price per Unit Chart** - Track price changes
+- **Total (gal)** - Cumulative propane purchased
+- **Avg Price/gal** - Average cost over time
+- **Monthly Propane Costs** - Chart of spending by month
 
 **Use Cases**:
 - Budget monthly propane costs
@@ -97,26 +100,27 @@ Track RV park, campground, and storage lot costs with detailed billing entries.
 ### Adding a Spot Rental
 
 1. Go to vehicle detail page
-2. Click **"Spot Rentals"** tab
-3. Click **"Add Rental"**
+2. Open **Financial → Spot Rentals**
+3. Click **Add Rental**
 4. Fill in rental details:
-   - **Location Name** - RV park name (autocomplete from address book)
+   - **Location/Facility Name** - RV park name (autocomplete from address book)
    - **Address** - Auto-fills from address book or enter manually
    - **Check-In Date** - When you arrived
    - **Check-Out Date** - When you left (leave blank if ongoing)
+   - **Rate Type** - **Nightly**, **Weekly** or **Monthly**, with its rate, plus **Electric**, **Water** and **Waste**
    - **Amenities** - WiFi, Full Hookups, 50amp, Pool, etc.
    - **Notes** - Any additional details
-5. Click **"Save"**
+5. Click **Create**
 
 **Address Book Integration**:
-- Start typing location name to search saved RV parks
+- Start typing location name to search your address book
 - Selecting from address book auto-fills the address
 - After creating new rental, you'll be prompted to save location to address book
 - Future rentals at same location auto-fill from address book
 
 ### Adding Billing Entries
 
-For ongoing rentals, add multiple billing entries:
+For a monthly rental (**Rate Type** **Monthly**), add a billing entry for each bill:
 
 1. Find rental in **"Spot Rentals"** tab
 2. Click **"Add Billing"** button on rental card
@@ -128,34 +132,33 @@ For ongoing rentals, add multiple billing entries:
    - **Waste** - Sewer/waste charges (if not included)
    - **Total** - Auto-calculated (monthly + utilities)
    - **Notes** - Any additional charges or details
-4. Click **"Save Billing Entry"**
+4. Click **Create**
 
 **Billing Summary**:
 - **Total Billed** - Sum of all billing entries
 - **Billing Periods** - Count of entries
-- **Monthly Average** - Total ÷ billing periods
+- **Monthly Avg** - Total ÷ billing periods
 - **Last Billing** - Most recent entry shown by default
 
 **Expand/Collapse**:
-- Click **"View All Billings"** to see full history
+- Click **View All N Billings** (shown with two or more entries) to see full history
 - Edit or delete individual billing entries
 - Track utilities separately from base rent
 
 ### Spot Rental Analytics
 
-View rental spending trends in **Analytics** page:
+A fifth wheel's **Analytics** page has a **Spot Rental Analysis** section, built from billing entries:
 - **Total Cost** - Lifetime spot rental expenses
-- **Billing Count** - Number of billing periods
+- **Billing Periods** - Number of billing periods
 - **Monthly Average** - Average cost per period
-- **Monthly Trend Chart** - Stacked bar chart showing:
+- **Monthly Spot Rental Costs** - Stacked bar chart showing:
   - Monthly rate (blue)
   - Electric (yellow)
-  - Water (cyan)
-  - Waste (green)
+  - Water (green)
+  - Waste (purple)
 
 **Use Cases**:
 - Budget monthly RV park costs
-- Compare costs between different parks
 - Track utility expenses over time
 - Identify seasonal rate changes
 
@@ -241,16 +244,13 @@ Track maintenance and repairs specific to fifth wheels:
 ### Adding Service Records
 
 1. Go to fifth wheel detail page
-2. Click **"Service"** tab
-3. Click **"Add Service Record"**
+2. Open **Maintenance → Service**
+3. Click **Log Service Visit**
 4. Fill in details:
-   - **Service Type** - Select from dropdown or custom
    - **Date** - When service was performed
-   - **Cost** - Total amount paid
-   - **Service Provider** - RV shop, mobile tech, DIY
-   - **Description** - What was done
-   - **Attachments** - Upload receipts, photos
-5. Click **"Save"**
+   - **Vendor/Shop** - RV shop, mobile tech, DIY
+   - A line item for each job: **Description** (what was done), **Category** and **Cost**
+5. Click **Create**. To attach receipts or photos, edit the saved visit
 
 **Service Reminders**:
 - Set reminders based on **date only** (no mileage)
@@ -279,12 +279,10 @@ Store important fifth wheel documents:
 
 **Document Management**:
 1. Go to fifth wheel detail page
-2. Click **"Documents"** tab
-3. Click **"Upload Document"**
-4. Select document type
+2. Open **Media → Documents**
+3. Click **Upload Document**
+4. Select a **Document Type**
 5. Upload PDF or image
-6. MyGarage automatically extracts text via OCR
-7. Documents are searchable
 
 ---
 
@@ -294,16 +292,16 @@ Save frequently visited RV parks for quick access:
 
 ### Adding RV Parks to Address Book
 
-1. Go to **Settings → Address Book**
-2. Click **"Add Entry"**
+1. Go to **Address Book** in the top navigation (**Contacts** on a phone)
+2. Click **Add Contact**
 3. Fill in details:
    - **Business Name** - RV park name
    - **Category** - Select "RV Park"
-   - **Address** - Full address
+   - **Street Address**, **City**, **State**, **ZIP Code**
    - **Phone** - Contact number
    - **Website** - RV park website
    - **Notes** - Amenities, costs, recommendations
-4. Click **"Save"**
+4. Click **Create**
 
 **Or**: Save automatically when creating spot rentals:
 - Create new spot rental with new location
@@ -314,7 +312,7 @@ Save frequently visited RV parks for quick access:
 
 When adding spot rentals:
 1. Start typing RV park name
-2. Autocomplete shows matching entries (filtered to "RV Park" category)
+2. Autocomplete shows matching entries from your address book
 3. Select entry from dropdown
 4. Address auto-fills
 5. Continue with check-in/check-out dates
@@ -344,10 +342,10 @@ Analytics page shows specialized metrics for fifth wheels:
 - Monthly average cost
 - Stacked bar chart (base rent + utilities)
 
-✅ **Service Analysis**
-- Service costs over time
-- Most common service types
-- Vendor spending breakdown
+✅ **Service costs**
+- **Monthly Cost Trend** - Service costs over time
+- **Cost by Service Type**
+- **Vendor Analysis** - Spending by vendor
 
 ### What's Excluded
 ❌ **Fuel Economy (MPG)** - Not applicable to fifth wheels
@@ -378,34 +376,17 @@ Analytics page shows specialized metrics for fifth wheels:
 
 ---
 
-## Migrating from Other Apps
-
-Import data from other RV tracking apps:
-
-### Supported Formats
-- **CSV** - Service records, propane fills, spot rentals
-- **JSON** - Complete data export
-- **Manual Entry** - For apps without export
-
-### Import Process
-1. Export data from previous app
-2. Go to **Settings → Import**
-3. Select data type (Service, Propane, Spot Rentals)
-4. Upload CSV or JSON file
-5. Map columns to MyGarage fields
-6. Review and confirm import
-
----
-
 ## Frequently Asked Questions
 
 ### Why can't I track fuel for my fifth wheel?
-Fifth wheels are non-motorized and don't have fuel tanks. They're towed by a separate vehicle (truck). Track the tow vehicle's fuel separately, and track fifth wheel propane in the Propane tab.
+Fifth wheels are non-motorized and don't have fuel tanks. They're towed by a separate vehicle (truck). Track the tow vehicle's fuel separately, and track fifth wheel propane in its Fuel tab.
 
 ### Can I track my tow vehicle and fifth wheel together?
-No - add them as separate vehicles:
+Add them as separate vehicles:
 - **Tow Vehicle** (e.g., Ford F-350) - Track fuel, odometer, service
 - **Fifth Wheel** (e.g., Grand Design) - Track propane, spot rentals, service
+
+Then link them: on the fifth wheel's **Overview**, click the **Trailer & Tow Vehicle** card (**Edit Tow Pairing**) and pick its **Tow Vehicle**. The tow vehicle then lists it under **Linked Trailers**.
 
 ### Do I need to enter mileage for fifth wheels?
 No - fifth wheels don't have odometers. MyGarage doesn't require mileage for propane or spot rental entries.
@@ -414,19 +395,13 @@ No - fifth wheels don't have odometers. MyGarage doesn't require mileage for pro
 Yes - add each fifth wheel as a separate vehicle. MyGarage supports unlimited vehicles.
 
 ### What if my RV park charges weekly instead of monthly?
-Use the billing entries system and enter bills when they're due:
-- Weekly billing: Add 4 billing entries per month
-- Monthly billing: Add 1 billing entry per month
-- Annual billing: Add 1 billing entry per year
-
-Analytics automatically calculate monthly averages.
+Set the rental's **Rate Type** to **Weekly** (or **Nightly**) and enter that rate. Billing entries, which the spot rental analytics are built from, are only available for **Monthly** rentals.
 
 ---
 
 ## Need Help?
 
 - **General Questions** - See [FAQ](FAQ)
-- **Import Issues** - See [Troubleshooting Guide](Troubleshooting)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---

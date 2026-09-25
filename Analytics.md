@@ -10,7 +10,7 @@ page covers what the views are for rather than repeating every definition.
 
 ## Vehicle Analytics
 
-From a vehicle's detail page, open **Analytics & Reports**.
+From a vehicle's detail page, click **Analytics** to open **Analytics & Reports**.
 
 ### Cost Summary
 
@@ -20,10 +20,11 @@ actually cost me?"
 
 ### Spending Trends and Rolling Averages
 
-Spending by month, overlaid with **3-, 6- and 12-month rolling averages**. A
-single expensive month is noise; a rolling average that keeps climbing is a
-trend. The three windows let you separate the two — the 3-month line reacts to
-recent changes, the 12-month line shows the long-run picture.
+Spending by month, with **3-, 6- and 12-month rolling averages** (the chart
+draws the 3- and 6-month lines). A single expensive month is noise; a rolling
+average that keeps climbing is a trend. The three windows let you separate the
+two: the 3-month figure reacts to recent changes, the 12-month figure shows the
+long-run picture.
 
 ### Cost Projection
 
@@ -32,10 +33,16 @@ for budgeting, and for the "is it worth keeping?" conversation.
 
 ### Fuel Economy Trend
 
-Economy over time, in MPG or L/100km according to your units. On hour-metered
+Economy over time, one point per full tank, in MPG, L/100km or km/L according
+to your units. On hour-metered
 vehicles this is replaced by an **Engine Hours Efficiency Trend** (fuel per
 hour) and an **Engine Hours Accumulated** chart — see
 [Engine Hours Tracking](Engine-Hours-Tracking).
+
+The **Average** is total fuel over total distance. Towing tanks are included
+here, unlike the vehicle card and the Fuel tab. Tanks outside roughly 5-100 MPG
+(a mistyped odometer or volume) are left out of the chart and the average; the
+fuel list still shows them. See [Fuel Tracking](Fuel-Tracking#towing-and-hauling).
 
 ### Fuel Efficiency Alerts
 
@@ -84,7 +91,8 @@ resale, warranty claims, or handing a vehicle's history to a buyer.
 
 ### Garage Cost Summary
 
-Total cost of ownership across the fleet, and what each vehicle contributes.
+Totals across the garage: **Garage Value** (purchase prices), **Maintenance**,
+**Fuel**, **DEF**, **Insurance** and **Taxes**.
 
 ### Cost Breakdown by Category
 
@@ -104,13 +112,13 @@ tires, holiday driving, registration renewals) become visible.
 
 ### Vehicle Cost Comparison Table
 
-Side-by-side figures for every vehicle, sortable, for when the charts have told
-you *that* something differs and you want to know by how much.
+Side-by-side figures for every vehicle, highest running cost first, for when the
+charts have told you *that* something differs and you want to know by how much.
 
 ### Export
 
-Garage analytics can be exported for spreadsheet work. Values follow your
-configured currency and units.
+Garage analytics can be exported as CSV for spreadsheet work, or as a PDF
+report in your currency.
 
 ## Getting Good Numbers
 
@@ -122,8 +130,8 @@ Analytics is only as good as the records behind it:
   as [supplies](Supplies) so their cost lands on the visit.
 - **A few months of history** is the minimum before trends and projections mean
   anything. Rolling averages need enough months to average.
-- **Currency and units follow your settings** — change them in Settings → System
-  and every figure re-renders. Values are stored independently of display units,
+- **Currency and units follow your settings**: change them in **Quick settings**
+  (the gear icon) and every figure re-renders. Values are stored independently of display units,
   so switching never alters your data.
 
 ## See Also

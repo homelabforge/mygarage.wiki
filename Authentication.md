@@ -27,9 +27,10 @@ MyGarage supports three authentication modes:
 
 ### Security Warnings
 
-When running in `none` mode, MyGarage displays:
-- Red banner: "⚠️ Authentication disabled - anyone can access this instance"
-- Startup logs: "WARNING: Running without authentication"
+When running in `none` mode, MyGarage:
+- Logs "⚠️  SECURITY WARNING: Authentication is disabled (auth_mode='none')" at startup
+- Shows **No Authentication Enabled** in the **Authentication Mode** card
+  (Settings → System), unless it detects an authenticating reverse proxy
 
 ### When to Use
 
@@ -49,8 +50,8 @@ When running in `none` mode, MyGarage displays:
 After MyGarage is running, set the authentication mode in the web UI:
 
 1. Visit **Settings → System**
-2. Change **Authentication Mode** to **None**
-3. Save settings (takes effect immediately)
+2. In the **Authentication Mode** card, click **None**
+3. It saves automatically and takes effect immediately
 
 ---
 
@@ -77,9 +78,10 @@ After MyGarage is running, set the authentication mode in the web UI:
 
 **Via Web UI**:
 1. Visit **Settings → System**
-2. Change **Authentication Mode** to **Local**
-3. Save settings (takes effect immediately)
-4. Visit the web interface — you'll see the registration page
+2. In the **Authentication Mode** card, click **Local**
+3. It saves automatically and takes effect immediately
+4. Reload the page: you'll see the sign-in page. Click **Register here** to
+   create the first account
 
 **JWT Secret**: Auto-generated and saved to `/data/secret.key` on first startup. **Back up this file** — losing it invalidates all existing login sessions.
 
@@ -92,44 +94,42 @@ JWT_COOKIE_SECURE=auto  # auto (default), true (HTTPS only), false (HTTP allowed
 
 After enabling local auth:
 
-1. Restart MyGarage
-2. Visit web interface
-3. You'll see registration page: **"Create First User"**
-4. Fill in:
-   - **Email** - Your email address (used for login)
-   - **Password** - Strong password (min 8 chars)
+1. Visit the web interface
+2. On the sign-in page, click **Register here**
+3. Fill in:
+   - **Username** - Used to sign in
+   - **Email**
+   - **Password**
    - **Confirm Password**
-5. Click **"Create Account"**
-6. First user automatically becomes **admin**
+4. Click **"Create Account"**
+5. First user automatically becomes **admin**
+
+Registration is only open while there are no users. After that, an admin adds
+users (below).
 
 ### Password Requirements
 
-- **Minimum length**: 8 characters
-- **Recommended**: 12+ characters with mix of:
-  - Uppercase letters
-  - Lowercase letters
-  - Numbers
-  - Special characters
-
-**Weak passwords rejected**:
-- ❌ "password", "12345678", "qwerty"
-- ❌ Common dictionary words
-- ❌ Repeated characters ("aaaaaaaa")
+8 to 100 characters, with at least one each of:
+- Uppercase letter
+- Lowercase letter
+- Number
+- Special character (`!@#$%^&*(),.?":{}|<>`)
 
 ### User Management
 
 #### Adding Users (Admin Only)
 
 1. Login as admin
-2. Go to **Settings → Users**
-3. Click **"Add User"**
-4. Fill in:
-   - **Email** - User's email address
-   - **Password** - Temporary password (user should change)
-   - **Role** - Admin or Standard User
-   - **Assigned Vehicles** - Which vehicles user can access (optional)
-5. Click **"Create User"**
-6. Share credentials with new user (securely!)
+2. Go to **Settings → System** and click **Manage Family** in the **Family
+   Management** card
+3. Turn on **Multi-user mode** (needed once, before adding users)
+4. Click **"Add User"**
+5. Fill in:
+   - **Username**, **Email**, **Password**, **Confirm Password**
+   - **Role** - User or Admin
+   - **Active User** - Inactive users cannot log in
+6. Click **"Create"**
+7. Share credentials with new user (securely!)
 
 #### User Roles
 
@@ -141,51 +141,42 @@ After enabling local auth:
 - ✅ Export all data
 
 **Standard User**:
-- ✅ Access assigned vehicles only
-- ✅ Add/edit service records for assigned vehicles
-- ✅ Upload documents for assigned vehicles
+- ✅ Access their own vehicles and vehicles shared with them
+- ✅ Add/edit records on vehicles they own or have write access to
 - ❌ Cannot manage users
-- ❌ Cannot change system settings
-- ❌ Cannot access other users' vehicles
+- ❌ Cannot change instance settings: Settings shows only their own cards, and
+  the File Management, Notifications and Backup & Restore tabs are hidden
+- ❌ Cannot access other users' vehicles unless shared
 
 #### Shared Vehicles
 
-Vehicles can be assigned to multiple users:
+A vehicle can be shared with other users:
 
 1. Go to vehicle detail page
-2. Click **"Settings"** → **"Sharing"**
-3. Select users to share with
-4. Click **"Save"**
+2. Click **"Share"**
+3. Click **"Share with another user"**, pick the user and **Read** or
+   **Write** permission
+4. Click **"Share"**
 
-All assigned users can view/edit:
-- Vehicle info
-- Service records
-- Fuel logs
-- Documents
+See [Family Multi-User](Family-Multi-User) for what each permission allows.
 
 #### Password Reset (Admin)
 
 If user forgets password:
 
 1. Login as admin
-2. Go to **Settings → Users**
-3. Click user → **"Reset Password"**
-4. Enter new temporary password
-5. Click **"Save"**
-6. User must change password on next login
+2. Go to **Settings → System → Manage Family**
+3. Click the key icon (**Reset password**) on the user's card
+4. Enter a new password and confirm it
+5. Click **"Update"**
 
-#### Password Change (User)
+This works for local accounts only, not OIDC users.
 
-Users can change their own password:
+#### Password Change (Admin)
 
-1. Login
-2. Click profile icon (top-right)
-3. **"Change Password"**
-4. Enter:
-   - Current password
-   - New password
-   - Confirm new password
-5. Click **"Update Password"**
+An admin changes their own password under **Settings → System → Manage Family
+→ Configure Auth**, in the **Change Password** section: enter the current
+password and the new one twice.
 
 ---
 
@@ -217,7 +208,6 @@ Your OIDC provider must support:
 - OpenID Connect (OIDC) protocol
 - Authorization Code Flow
 - ID tokens with `email` claim
-- HTTPS (HTTP not supported for OIDC)
 
 ### Self-Hosted Provider on a Private IP
 
@@ -233,17 +223,17 @@ This relaxes the private-IP check for the listed hosts only; all other SSRF prot
 
 **Via Web UI**:
 1. Visit **Settings → System**
-2. Change **Authentication Mode** to **OIDC**
+2. In the **Authentication Mode** card, click **OIDC**, then **Configure OIDC**
 3. Configure OIDC settings:
    - **Provider Name** - Display name (e.g., "Authentik")
    - **Issuer URL** - Your OIDC provider's issuer endpoint
    - **Client ID** - From your identity provider
    - **Client Secret** - From your identity provider
-   - **Redirect URI** - Auto-generated (copy this to your provider)
+   - **Callback URL** - Read-only; **Copy** it into your provider's redirect URIs
    - **Scopes** - Required scopes (default: `openid profile email`)
-4. Click **"Test Connection"** to verify configuration
-5. Save settings (takes effect immediately)
-6. Visit the web interface → click "Login with SSO"
+4. Click **"Test Connection"** to check MyGarage can reach the provider
+5. Changes save automatically and take effect immediately
+6. Visit the web interface → click **"Sign in with <Provider Name>"**
 
 ### Configuration Examples
 
@@ -252,9 +242,9 @@ This relaxes the private-IP check for the listed hosts only; all other SSRF prot
 1. **Create an application + provider in Authentik**:
    - Applications → Applications → Create; Name: `MyGarage`, Slug: `mygarage`
    - Add a new OAuth2/OIDC provider, Client Type: **Confidential**
-   - Redirect URI: copy the **Redirect URI** shown in MyGarage's OIDC settings
+   - Redirect URI: copy the **Callback URL** shown in MyGarage's OIDC settings
 
-2. **MyGarage UI Configuration** (Settings → System → OIDC):
+2. **MyGarage UI Configuration** (Settings → System → Configure OIDC):
    - **Provider Name**: `Authentik`
    - **Issuer URL**: `https://auth.example.com/application/o/mygarage/`
    - **Client ID** / **Client Secret**: from the Authentik provider
@@ -273,13 +263,13 @@ This relaxes the private-IP check for the listed hosts only; all other SSRF prot
    - Web Origins: `https://mygarage.example.com`
    - Get client secret from **Credentials** tab (copy this!)
 
-3. **MyGarage UI Configuration** (Settings → System → OIDC):
+3. **MyGarage UI Configuration** (Settings → System → Configure OIDC):
    - **Provider Name**: `Keycloak`
    - **Issuer URL**: `https://keycloak.example.com/realms/myrealm`
    - **Client ID**: `mygarage`
    - **Client Secret**: Paste from Keycloak
    - **Scopes**: `openid profile email`
-   - Copy **Redirect URI** and add to Keycloak client
+   - Copy **Callback URL** and add to Keycloak client
 
 #### Google Workspace
 
@@ -291,13 +281,13 @@ This relaxes the private-IP check for the listed hosts only; all other SSRF prot
 
 2. **Copy Client ID and Secret** (shown after creation)
 
-3. **MyGarage UI Configuration** (Settings → System → OIDC):
+3. **MyGarage UI Configuration** (Settings → System → Configure OIDC):
    - **Provider Name**: `Google`
    - **Issuer URL**: `https://accounts.google.com`
    - **Client ID**: Paste from Google (e.g., `123456.apps.googleusercontent.com`)
    - **Client Secret**: Paste from Google
    - **Scopes**: `openid profile email`
-   - Copy **Redirect URI** and add to Google Cloud Console
+   - Copy **Callback URL** and add to Google Cloud Console
 
 #### Azure AD (Entra ID)
 
@@ -313,19 +303,20 @@ This relaxes the private-IP check for the listed hosts only; all other SSRF prot
    - Go to **Certificates & secrets** → Create new client secret
    - Copy secret value (shown only once!)
 
-3. **MyGarage UI Configuration** (Settings → System → OIDC):
+3. **MyGarage UI Configuration** (Settings → System → Configure OIDC):
    - **Provider Name**: `Azure AD`
    - **Issuer URL**: `https://login.microsoftonline.com/<tenant-id>/v2.0` (replace `<tenant-id>`)
    - **Client ID**: Paste Application (client) ID
    - **Client Secret**: Paste client secret value
    - **Scopes**: `openid profile email`
-   - Copy **Redirect URI** and add to Azure app registration
+   - Copy **Callback URL** and add to Azure app registration
 
 ### OIDC User Management
 
 #### Automatic User Creation
 
-When a user logs in via OIDC for the first time:
+When a user logs in via OIDC for the first time (with **Auto-create users on
+first login** on, the default):
 - MyGarage creates user account automatically
 - Email from OIDC `email` claim is used
 - First user becomes **admin**
@@ -335,11 +326,11 @@ When a user logs in via OIDC for the first time:
 
 **Option 1: Manual (in MyGarage)**:
 - Admin logs in
-- Goes to **Settings → Users**
-- Edits user role (Admin or Standard)
+- Goes to **Settings → System → Manage Family**
+- Edits the user (**Edit user**) and sets **Role** (User or Admin)
 
 **Option 2: OIDC Admin Group**:
-In **Settings → System → OIDC**, set **Admin Group** to a group name from your provider's `groups` claim. Users in that group get admin; everyone else is a standard user.
+In **Settings → System → Configure OIDC**, set **Admin Group (Optional)** to a group name from your provider's `groups` claim. Users in that group get admin when their account is created; everyone else is a standard user.
 
 ### OIDC Troubleshooting
 
@@ -347,13 +338,13 @@ In **Settings → System → OIDC**, set **Admin Group** to a group name from yo
 
 **Cause**: Redirect URI mismatch between OIDC provider and MyGarage
 
-**Fix**: In **Settings → System → OIDC**, copy the exact **Redirect URI** MyGarage shows into your provider. Match protocol (`https://`), domain, and the `/api/auth/oidc/callback` path; watch trailing slashes.
+**Fix**: In **Settings → System → Configure OIDC**, copy the exact **Callback URL** MyGarage shows into your provider. Match protocol (`https://`), domain, and the `/api/auth/oidc/callback` path; watch trailing slashes.
 
 #### "Invalid client secret" Error
 
 **Cause**: Client secret incorrect or expired
 
-**Fix**: Regenerate the secret in your provider, paste it into **Settings → System → OIDC**, and save.
+**Fix**: Regenerate the secret in your provider and paste it into **Settings → System → Configure OIDC** (it saves automatically).
 
 #### "Email claim not found" Error
 
@@ -371,31 +362,26 @@ In **Settings → System → OIDC**, set **Admin Group** to a group name from yo
 ### From None → Local
 
 1. Visit **Settings → System**
-2. Change **Authentication Mode** to **Local**
-3. Save settings (takes effect immediately)
-4. Visit web interface → Register first user
+2. In the **Authentication Mode** card, click **Local** (saves automatically)
+3. Reload, then click **Register here** on the sign-in page to create the first user
 
 ### From None → OIDC
 
 1. Configure OIDC provider (create client - see examples above)
 2. Visit **Settings → System**
-3. Change **Authentication Mode** to **OIDC**
-4. Configure OIDC settings (provider, client ID, secret, etc.)
-5. Save settings (takes effect immediately)
-6. Visit web interface → Click "Login with SSO"
+3. In the **Authentication Mode** card, click **OIDC**, then **Configure OIDC**
+4. Configure OIDC settings (provider, client ID, secret, etc.); they save automatically
+5. Visit web interface → Click **"Sign in with <Provider Name>"**
 
 ### From Local → OIDC
 
-**⚠️ WARNING**: Existing local users will be orphaned!
+Existing local accounts are kept and linked on each user's first OIDC sign-in:
+- If the OIDC email matches a local account, that account is linked
+  automatically.
+- If only the username matches, MyGarage asks for that account's local password
+  once to link it (**Link Account**).
 
-**Migration Steps**:
-1. Export data (backup)
-2. Switch to OIDC mode
-3. Have users login via OIDC (new accounts created)
-4. Admin reassigns vehicles to new OIDC users
-5. Delete orphaned local users
-
-**Recommendation**: Plan migration carefully to avoid data loss.
+Accounts with a password can still sign in with it alongside SSO.
 
 ---
 
@@ -409,7 +395,8 @@ In **Settings → System → OIDC**, set **Admin Group** to a group name from yo
 ### Logout
 
 Users can manually logout:
-1. Click profile icon (top-right)
+1. Click the gear icon in the top bar (**Quick settings**), or the logout
+   button beside it on desktop
 2. **"Logout"**
 3. JWT cookie deleted
 4. Redirected to login page
@@ -466,15 +453,15 @@ Exceeding the limit returns HTTP 429 until the window passes.
 
 - **Mode**: Local or OIDC authentication
 - **Users**: 5-20 employees
-- **Vehicles**: Assigned (drivers see only their vehicles)
-- **Setup**: Admin assigns vehicles to each driver
+- **Vehicles**: Each driver sees the vehicles they own or that are shared with them
+- **Setup**: Admin transfers or shares each vehicle to its driver
 
 ### Enterprise SSO
 
 - **Mode**: OIDC with Okta/Azure AD
 - **Users**: 50+ employees
-- **Vehicles**: Role-based access (garage admins see all, users see assigned)
-- **Setup**: OIDC groups mapped to admin/user roles
+- **Vehicles**: Admins see all, users see their own and shared vehicles
+- **Setup**: An OIDC admin group grants the admin role
 
 ---
 

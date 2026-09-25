@@ -9,11 +9,11 @@ Store per-vehicle documents such as registration, insurance cards, owner's manua
 Each document is attached to a vehicle and has:
 
 - **Title** (required)
-- **Type** (optional) - e.g. Registration, Insurance, Owner's Manual, Warranty, Receipt
+- **Document Type** (optional) - Insurance, Registration, Manual, Receipt, Inspection, or Other
 - **Description** (optional)
 - The uploaded **file**
 
-Supported files: PDF, images (JPG, PNG), and common office/text formats (DOC, DOCX, XLS, XLSX, TXT, CSV). MyGarage also records the file name, size, and upload date.
+Supported files: PDF, images (JPG, PNG), and common office/text formats (DOC, DOCX, XLS, XLSX, TXT, CSV), up to 25MB. MyGarage also records the file name, size, and upload date.
 
 There are no tags, folders, expiration dates, reminders, or version history on documents.
 
@@ -22,10 +22,10 @@ There are no tags, folders, expiration dates, reminders, or version history on d
 ## Uploading a Document
 
 1. Go to the vehicle detail page
-2. Click the **Documents** tab
+2. Open **Media**, then **Documents**
 3. Click **Upload Document**
 4. Choose a file and enter a title (type and description are optional)
-5. Click **Upload**
+5. Click **Upload Document**
 
 Uploading, editing, and deleting documents require **write** access to the vehicle; viewing and downloading require read access.
 
@@ -43,7 +43,7 @@ Documents are listed newest first. There is no document search.
 
 ## OCR
 
-MyGarage does not extract or index text from documents. OCR is used only by the [Insurance](Insurance) feature to read a policy's details from an uploaded declarations page.
+MyGarage does not extract or index text from documents. OCR is used only to fill in a form from an upload, for example reading a policy's details from an insurance declarations page (see [Insurance](Insurance)).
 
 ---
 

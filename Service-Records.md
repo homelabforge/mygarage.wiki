@@ -32,9 +32,9 @@ Vendor: Jiffy Lube #1234
 Mileage: 45,000
 
 Line Items:
-  1. Oil Change (Routine) - $45.99
-  2. Air Filter Replacement (Routine) - $24.99
-  3. Cabin Air Filter (Routine) - $34.99
+  1. Oil Change (Maintenance) - $45.99
+  2. Air Filter Replacement (Maintenance) - $24.99
+  3. Cabin Air Filter (Maintenance) - $34.99
 
 Subtotal: $105.97
 Tax: $8.48
@@ -48,24 +48,23 @@ Total: $117.95
 
 ### Quick Add
 
-1. From dashboard, click vehicle card → **"Add Service"**
+1. Open the vehicle and click **Log Service**, then **Log Service Visit**
 2. Fill in basic info:
    - **Date** - When service was performed
-   - **Odometer** - Current mileage
-   - **Vendor** - Where service was done (or "DIY")
-3. Add line items:
-   - Click **"Add Line Item"**
+   - **Mileage** - Current odometer, in the vehicle's odometer unit (a vehicle tracked by engine hours shows **Engine Hours** instead)
+   - **Vendor/Shop** - Where service was done
+3. Under **Services Performed**, fill in the first line item:
    - Enter description, category, cost
-   - Repeat for each service performed
-4. Add tax and fees (optional):
-   - Tax Amount
+   - Click **Add Item** for each further service performed
+4. Add tax and fees (optional), under **Tax & Fees**:
+   - Tax
    - Shop Supplies
-   - Miscellaneous Fees
-5. Click **"Save"**
+   - Misc Fees
+5. Click **Create**
 
 ### Creating a Follow-up Reminder
 
-While adding a visit you can create a **Reminder** for the next service (by date, mileage, or both) so it appears on the calendar and dashboard. See [Reminders](#reminders) below.
+While adding a visit, tick **Set a reminder for next service** on a line item to create a reminder for it: **Repeat after this service** (an interval) or **One-time, on a date**. It appears on the calendar and dashboard. See [Reminders](#reminders) below.
 
 ---
 
@@ -76,56 +75,31 @@ Each service visit contains one or more line items representing individual servi
 ### Line Item Fields
 
 - **Description** - What was done (e.g., "Replace brake pads")
-- **Category** - Service category (Routine, Repair, Inspection, etc.)
-- **Service Type** - Specific service type (Oil Change, Brake Repair, etc.)
+- **Category** - Service category (Maintenance, Inspection, Collision, Upgrades, Detailing)
+- **Maintenance type** - What the item counts as for reminders (see [Maintenance types](#maintenance-types))
 - **Cost** - Amount for this line item
 - **Notes** - Additional details (part numbers, specifications)
 
 ### Service Categories
 
-**Routine Maintenance**
-- Oil Change, Tire Rotation, Air Filter, Fluid Top-Off, Wiper Blades
+The **Description** field suggests common services for the chosen category, and you can type anything:
 
-**Scheduled Services**
-- Inspection, Emissions Test, Tune-Up, Transmission Service, Coolant Flush
-
-**Repairs**
-- Brake Repair, Engine Repair, Transmission Repair, Electrical, HVAC, Suspension
-
-**Tires & Wheels**
-- Tire Replacement, Alignment, Balancing, Flat Repair
-
-**Detailing**
-- Car Wash, Wax, Ceramic Coating, Paint Correction, Interior/Exterior Detailing
-
-**Upgrades**
-- Performance, Audio/Electronics, Lighting, Window Tinting
+- **Maintenance** - Oil Change, Tire Rotation, Brake Pad Replacement, Coolant Flush, Wiper Blades
+- **Inspection** - Safety Inspection, Emissions Test, State/Annual Inspection, Pre-Trip Inspection
+- **Collision** - Paint Repair, Bumper Replacement, Windshield Replacement
+- **Upgrades** - Cold Air Intake, Window Tint, Audio Upgrade, Trailer Hitch, LED Lighting
+- **Detailing** - Full Detail, Paint Correction, Ceramic Coating
 
 ---
 
 ## Vendors
 
-Track where you get service done:
-
-### Vendor Types
-
-- **Shop** - Commercial repair shops, dealerships, chain stores
-- **Dealer** - Factory-authorized dealerships
-- **Self** - DIY maintenance at home
-- **Other** - Mobile mechanics, friends, specialty shops
-
-### Vendor Information
-
-- Name (e.g., "Jiffy Lube #1234")
-- Address
-- Phone
-- Website
-- Notes
+Track where you get service done. In the **Vendor/Shop** field, search your vendors, or choose **Create "…" as new vendor** to add one by name. An **Address Book** entry with a business name also becomes a vendor, with its address and phone.
 
 ### Vendor History
 
-MyGarage tracks per vendor:
-- Number of service visits
+The vehicle's **Analytics** page has a **Vendor Analysis** section with, per vendor:
+- Number of services
 - Total amount spent
 - Last visit date
 
@@ -137,23 +111,23 @@ This helps identify your most-used shops and spending patterns.
 
 Real-world invoices include more than just parts and labor. MyGarage tracks:
 
-### Tax Amount
+### Tax
 Sales tax on parts and labor.
 
 ### Shop Supplies
 Environmental fees, shop materials, disposal charges.
 
-### Miscellaneous Fees
+### Misc Fees
 Other fees (hazmat disposal, diagnostic fees, etc.)
 
 ### Cost Calculation
 
 - **Subtotal** = Sum of all line item costs
-- **Total** = Subtotal + Tax + Shop Supplies + Misc Fees
+- **Total** = Subtotal + Tax + Shop Supplies + Misc Fees + Parts/Supplies (the cost of [supplies](Supplies) used)
 
 Both values display in the service visit list:
 - Collapsed view shows **Total** (matches your receipt)
-- Expanded view shows full **Cost Breakdown**
+- Expanded view shows the **Cost Breakdown** when the visit has tax or fees
 
 ---
 
@@ -163,20 +137,21 @@ Attach receipts, invoices, and photos to service visits.
 
 ### Supported Formats
 - **Documents**: PDF
-- **Images**: JPG, PNG
+- **Images**: JPG, PNG, GIF
+- Up to 10MB per file
 
 ### Uploading Attachments
 
-1. Create or edit a service visit
-2. Scroll to **Attachments** section
-3. Click **"Upload"** or drag files
+1. Save the visit, then edit it (attachments can only be added to a saved visit)
+2. Scroll to the **Attachments** section
+3. Click **Upload Attachment**, choose the file, and click **Upload**
 4. Files are associated with the visit
 
 ### Viewing Attachments
 
-- Thumbnail previews appear under "Services Performed"
-- Click thumbnail to open in new browser tab
-- Download original files from attachment list
+- Thumbnails appear in the expanded visit, under **Attachments**
+- Click a thumbnail to open it in a new browser tab
+- Download original files from the attachment list when editing the visit
 
 ---
 
@@ -313,38 +288,30 @@ Services display as collapsible cards:
 - All line items with descriptions
 - Cost breakdown (subtotal, tax, fees, total)
 - Attached files (thumbnails)
-- Notes and mileage
+- Visit notes
 
 ---
 
 ## Filtering Service History
 
-### Quick Filters
-
-- **All Services** - Show everything
-- **This Year** - Current calendar year
-- **By Category** - Filter by service category
-
-### Search
-
-Search across:
+The **Search services...** box searches across:
 - Vendor names
+- Service categories
 - Line item descriptions
-- Notes
+- Visit notes
 
 ---
 
 ## Editing Service Visits
 
-1. Go to vehicle → **Service History**
-2. Click visit to expand
-3. Click **"Edit"** button
-4. Modify any fields:
+1. Go to the vehicle's **Maintenance → Service**
+2. Click **Edit** (the pencil) on the visit
+3. Modify any fields:
    - Add/remove line items
    - Update costs
    - Change vendor
    - Add attachments
-5. Click **"Save"**
+4. Click **Update**
 
 ---
 
@@ -352,10 +319,9 @@ Search across:
 
 **Warning: Deletion is permanent!**
 
-1. Click visit to expand
-2. Click **"Delete"**
-3. Confirm deletion
-4. Visit and all attachments are removed
+1. Click **Delete** (the bin) on the visit
+2. Confirm deletion
+3. The visit and all its line items are removed
 
 ---
 
@@ -394,23 +360,23 @@ Create vendor entries for:
 
 ## Exporting Service History
 
+Exports live on the vehicle's **Tracking → Reports** tab (**Reports & Export**).
+
 ### For Tax Purposes
 
-1. Go to **Service History**
-2. Filter by date range (e.g., "2025 Tax Year")
-3. Export as CSV or PDF
+1. Under **Date Range Selection**, set a **Start Date** and **End Date** (e.g., the 2025 tax year)
+2. Download the **Service History Report** (**Download PDF**) or **Service History (CSV)** (**Export CSV**)
+3. The **Tax Deduction Report** lists potentially deductible expenses for a chosen year
 4. Provide to accountant
 
 ### For Vehicle Sale
 
-1. Export complete service history
-2. Include as PDF with vehicle listing
-3. Documented maintenance increases resale value
+Download **Sale history (sanitized)**: a buyer-safe PDF of the service history without costs, vendors, or plate numbers.
 
 ### For Warranty Claims
 
-1. Export services within warranty period
-2. Include attached receipts
+1. Set the date range to the warranty period and download the **Service History Report**
+2. Exports do not include attachments, so add the receipts separately
 3. Submit to manufacturer/dealer
 
 ---

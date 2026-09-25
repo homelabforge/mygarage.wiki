@@ -32,7 +32,7 @@ the oil really cost you, not at nothing.
    - **Barcode** (optional) — scan the UPC, EAN or QR off the packaging with
      your device camera, or type it in
    - **Vehicle** — tie it to one vehicle, or leave it shared across all of them
-4. Save
+4. Click **Create**
 
 > **Unit type is permanent.** It can't be changed after the supply is created,
 > because every purchase and usage recorded against it is interpreted in that
@@ -42,8 +42,10 @@ Supplies are shared across the household — the catalog is not per-user.
 
 ## Recording Purchases
 
-Add a purchase whenever you buy stock: the **date**, the **quantity**, and the
-**total cost** you paid. Optionally record the supplier and a part number.
+Add a purchase whenever you buy stock: click **View history** on the supply,
+then **Log Purchase**, and enter the **date**, the **quantity**, and the
+**total cost** you paid. Optionally record the supplier, a part number and a
+receipt.
 
 Each purchase feeds the average unit cost. Buying the same oil cheaper next time
 pulls the average down, and future usage is costed at the new average.
@@ -51,7 +53,8 @@ pulls the average down, and future usage is costed at the new average.
 ## Using Supplies in a Service Visit
 
 The point of the feature. While recording a service visit, add the supplies you
-consumed — two quarts of oil, one filter. MyGarage:
+consumed under the line item's **Supplies Used** (**Add Supply**, then the
+**Quantity**): two quarts of oil, one filter. MyGarage:
 
 - Subtracts the quantity from **On Hand**
 - Prices it from the current average unit cost
@@ -60,7 +63,7 @@ consumed — two quarts of oil, one filter. MyGarage:
 So the visit reflects the true cost of the work, including parts that came off
 your own shelf.
 
-Each vehicle also gets a **Supplies Used** tab showing what that vehicle has
+Each vehicle's **Financial → Supplies** tab shows what that vehicle has
 consumed over time.
 
 ## On Hand and Negative Balances
@@ -75,17 +78,19 @@ balance corrects itself.
 ## Archiving
 
 Supplies you no longer stock can be archived rather than deleted, which keeps
-their history intact on the service visits that used them. Use **Show Archived**
-to see them again.
+their history intact on the service visits that used them. To archive one, edit
+it and untick **Active (uncheck to archive)**. Use **Show Archived** to see them
+again.
 
-Deleting a supply outright is available, but archiving is the better habit for
-anything with usage history behind it.
+**Delete** removes a supply only if nothing was ever bought or used from it. A
+supply with any purchases or usage is archived instead.
 
 ## Adjustments
 
 Stock doesn't only leave through service visits — bottles get spilled, topped
-off between changes, or lent to a neighbour. An **adjustment** records stock
-going out without tying it to a service visit, so On Hand stays honest.
+off between changes, or lent to a neighbour. An **adjustment** (**Log
+Adjustment** in the supply's history) records stock going out without tying it
+to a service visit, so On Hand stays honest.
 
 Adjustments only take stock *out*. To correct an On Hand figure that is too low,
 add the purchase you missed rather than adjusting upward.

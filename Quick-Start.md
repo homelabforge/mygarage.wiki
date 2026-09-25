@@ -76,22 +76,22 @@ After accessing MyGarage for the first time:
 
 1. **Configure Authentication** (if needed)
    - Go to Settings → System
-   - Change Auth Mode from `none` to `local` or `oidc`
-   - Create an admin account
+   - In the **Authentication Mode** card, switch from **None** to **Local** or **OIDC**
+   - Register the first user, which becomes the admin
 
 2. **Add Your First Vehicle**
    - Click "Add Vehicle"
-   - Enter VIN (auto-fills details) or add manually
+   - Enter the VIN and decode it (auto-fills details), or type the details yourself
    - Upload a photo (optional)
 
 3. **Add a Service Visit** (optional)
    - Navigate to your vehicle
-   - Click Service History → Add Service
+   - Click Maintenance → Log Service Visit
    - Record recent maintenance with line items
 
 4. **Add a Fuel Entry** (optional)
    - Navigate to your vehicle
-   - Click Fuel History → Add Fill-Up
+   - Click Fuel → Add Fill-up
    - Record your last fill-up
 
 ## Next Steps

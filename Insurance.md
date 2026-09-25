@@ -172,13 +172,13 @@ previous owner's policies.
 ## Notifications and the calendar
 
 You get **one** expiry notification per policy, naming the vehicles it covers,
-the configured number of days ahead (Settings → Notifications). Policies that
+the number of days ahead an admin sets in Settings → Notifications. Policies that
 cover only archived vehicles are skipped. The calendar shows one renewal event
 per policy; clicking it opens the Insurance page.
 
 ## Upgrading from 3.5 or earlier
 
-**Back up first** (Settings → Backup): this upgrade restructures insurance data
+**Back up first** (Settings → Backup & Restore): this upgrade restructures insurance data
 and cannot be reversed.
 
 Your existing policies are merged automatically. Entries with the same owner,

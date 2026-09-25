@@ -19,38 +19,38 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
 
 ### Quick Add
 
-1. From dashboard, click vehicle card → **"Add Fuel"**
+1. Open the vehicle and click **"Add Fuel"** (or open its **Fuel** tab), then **"Add Fill-up"**
 2. Fill in required fields:
-   - **Fill-Up Date** - When you filled up (defaults to today)
-   - **Odometer Reading** - Current mileage **(always required)**
-   - **Fuel Amount** - Gallons or liters, matching your unit preference **(required unless "Missed Fill-up" is checked)**
-   - **Full Tank?** - Check if filled to full (needed for a fuel-economy figure)
+   - **Date** - When you filled up (defaults to today)
+   - **Mileage** - The odometer reading **(always required)**, in the vehicle's own **Odometer unit** if it has one
+   - **Volume** - Gallons or liters, matching your unit preference **(required unless "Missed Fill-up" is checked)**
+   - **Full Tank Fill-up** - Check if filled to full (needed for a fuel-economy figure)
 3. Add optional details:
-   - **Price per Unit** - Cost per gallon/liter (auto-calculates total)
+   - **Price per gal** (or **Price per L**) - Auto-calculates the total
    - **Rebate** - Points, discounts, or cash back applied to this fill-up
    - **Total Cost** - Amount actually paid, net of any rebate (auto-calculated, or enter manually)
-   - **Gas Station** - Where you filled up
-4. Click **"Save"**
+4. Click **"Create"**
 
 MyGarage automatically calculates:
 - **Fuel economy** - MPG, L/100km or km/L, whichever you have set under [Units](Units)
 - **Cost per distance** - Fuel cost divided by distance driven
-- **Cost per unit** - If you enter total cost without price per unit
+
+Both follow your account units, even on a vehicle with its own odometer unit.
 
 ### Detailed Fuel Entry
 
-The full fuel form (vehicle detail page → **Fuel** tab → **Add Fill-Up**) adds optional fields beyond the quick add:
+The same form has more optional fields, most of them under **More details**:
 
-- **Fill-Up Time** - Enables "Auto-fill from last drive"
-- **Payment Method** - Cash, Credit, Debit, Fleet Card, App, Other
-- **Gas Station** - Autocomplete from your address book; new stations are saved unless you check **One-time visit**
-- **Driver** - A household member or a typed name
-- **Trip Type** - Private, Business, Commute, Other
-- **Outside Temperature**
+- **Fill-up time** - Enables "Auto-fill from last drive"
+- **Payment method** - Cash, Credit card, Debit card, Fleet card, Mobile pay / app, Other
+- **Fueling station** - Autocomplete from your address book; new stations are saved unless you check **One-time visit**
+- **Driver** - A typed name
+- **Trip type** - Private, Business, Commute, Other
+- **Outside temperature**
 - **Trip computer (OBC)** - Reported consumption, average speed, and trip duration. **Auto-fill from last drive** pulls these from your most recent LiveLink drive session (within 24h) when a fill-up time is set.
 - **Notes** - Free-form
 
-On multi-fuel vehicles (flex / PHEV / dual-fuel), a per-fill **Fuel Type** dropdown records which fuel was used.
+On a vehicle with a second fuel type (from the VIN decode), a **Fuel used (this fill-up)** dropdown records which fuel was used.
 
 ### Receipt Drafting (Optional)
 
@@ -92,7 +92,7 @@ MPG = 28.0 MPG
 
 ### Requirements for Accurate MPG
 
-✅ **Full tank fills** - MPG calculation requires filling to full each time
+✅ **Full tank fills** - MPG is calculated at each full tank
 ✅ **Accurate odometer** - Record mileage precisely
 ✅ **Consistent fill method** - Always fill until pump auto-stops
 ✅ **2+ fill-ups** - First fill-up has no MPG (needs previous baseline)
@@ -108,6 +108,12 @@ The **first fuel entry for a vehicle has no MPG** because there's no previous fi
 - **Fill-Up #2**: 45,350 miles, 12.5 gallons → **28.0 MPG** (first calculation)
 - **Fill-Up #3**: 45,700 miles, 13.0 gallons → **26.9 MPG**
 
+### Averages
+
+An average is total fuel over total distance across its tanks, not a mean of each tank's figure, so a long tank counts for more than a short one.
+
+Averages leave out impossible tanks, outside roughly 5-100 MPG (2.4-47 L/100km). These are almost always a mistyped odometer or volume. The fuel list still shows each tank's own figure, so you can find and fix it.
+
 ---
 
 ## Partial Fill-Ups
@@ -115,16 +121,28 @@ The **first fuel entry for a vehicle has no MPG** because there's no previous fi
 If you can't fill to full (e.g., budget constraints, topping off), you can still track fuel costs:
 
 1. Add fill-up as usual
-2. **Uncheck "Full Tank?"**
+2. **Uncheck "Full Tank Fill-up"**
 3. Enter gallons and cost
-4. Click **"Save"**
+4. Click **"Create"**
 
 **How they're handled**:
 - ℹ️ A partial fill shows no economy figure of its own
 - ✅ Its fuel is counted toward the **next full tank's** MPG/L100km, so the figure stays accurate
 - ✅ Fuel costs still tracked
 
-**Best Practice**: Just uncheck "Full Tank?" for top-offs. MyGarage rolls that fuel into the next full-tank calculation automatically — you don't need to fill to full every time for accurate trends.
+**Best Practice**: Just uncheck "Full Tank Fill-up" for top-offs. MyGarage rolls that fuel into the next full-tank calculation automatically, so you don't need to fill to full every time for accurate trends.
+
+---
+
+## Towing and Hauling
+
+Check **Towing/Hauling Load** on a fill-up made while towing. A tank counts as towing if its closing full fill-up, or any partial fill within it, is marked.
+
+Towing tanks are left out of the normal figures: the vehicle card's average, the Fuel tab's **Avg Fuel Economy**, the engine-hours rates and the homepage widget. The vehicle card shows them on a **Towing** line of their own (see [Dashboard](Dashboard#fuel-economy-on-the-card)).
+
+- To include them on the Fuel tab, tick **Incl. Towing** under **Avg Fuel Economy**. The toggle stays even for a vehicle whose every tank towed.
+- The fuel list marks each towing fill-up with a **Towing** badge and still shows its own figure.
+- The Analytics chart and its average include towing tanks.
 
 ---
 
@@ -136,8 +154,8 @@ A vehicle's fuel type is set on the vehicle (prefilled from the VIN decode). Sup
 - Diesel
 - Electric
 - Hybrid
-- Plug-in Hybrid
-- E85 / Flex Fuel
+- Plug-in hybrid
+- E85 / Flex fuel
 - Propane / LPG
 - CNG
 - Hydrogen
@@ -166,18 +184,19 @@ older backups without them import fine.
   - Analytics show propane spending trends and cost per unit
 
 **How to Track Propane**:
-1. Add vehicle as type "RV", "FifthWheel", or "TravelTrailer"
+1. Add vehicle as type "RV", "Fifth Wheel", or "Travel Trailer"
 2. Navigate to vehicle detail page
-3. Click **"Propane"** tab
-4. Click **"Add Propane Fill"**
+3. Open the **"Fuel"** tab, then **"Propane"**
+4. Click **"Add Propane"**
 5. Fill in:
-   - **Date** - When filled
-   - **Propane Volume** - Gallons or liters, matching your unit preference (required)
-   - **Cost** - Total cost (required)
-   - **Price per Unit** - Auto-calculated or manual entry
-   - **Vendor** - Where you filled (optional)
+   - **Date** - When filled (required)
+   - **Tank Size** and **Number of Tanks** - Optional; they fill in the volume for you
+   - **Propane** - Gallons or liters, matching your unit preference (required)
+   - **Price per gal** (or **Price per L**) - Optional
+   - **Total Cost** - Auto-calculated from volume and price, or enter it
+   - **Vendor/Location** - Where you filled (optional)
    - **Notes** - Any additional details
-6. Click **"Save"**
+6. Click **"Create"**
 
 **Note**: RVs can track both motor fuel (diesel/gasoline) AND propane separately. Fifth wheels and travel trailers track propane only (no motor fuel or odometer). See [Fifth Wheels & RVs](Fifth-Wheels-And-RVs).
 
@@ -185,44 +204,37 @@ older backups without them import fine.
 
 MyGarage now supports **Electric** and **Hybrid** vehicles with smart charging tracking:
 
-**Supported Vehicle Types**:
+**Supported Fuel Types**:
 - **Electric** - Pure electric vehicles (track kWh only)
-- **Hybrid** - Plug-in hybrids (track both gallons AND kWh)
+- **Hybrid** or **Plug-in hybrid** - Track both gallons AND kWh
 
 **How to Track EV Charging**:
-1. Add vehicle as type "Electric" or "Hybrid"
+1. Set the vehicle's **Fuel Type** to Electric, Hybrid or Plug-in hybrid
 2. Navigate to vehicle detail page
-3. Click **"Fuel"** tab (shows smart form based on vehicle type)
-4. Click **"Add Fuel/Charging Record"**
+3. Click **"Fuel"** tab (shows smart form based on fuel type)
+4. Click **"Add Fill-up"**
 5. Fill in required fields:
    - **Date** - When you charged
-   - **Odometer Reading** - Current mileage (required for efficiency calculations)
-   - **kWh Added** - Energy charged (required for electric vehicles)
-   - **Gallons** - For hybrid vehicles only (optional for pure electric)
+   - **Mileage** - The odometer reading (required)
+   - **Energy** - kWh charged (required for electric vehicles)
+   - **Volume** - For hybrid vehicles only
 6. Add optional pricing:
    - **Price per kWh** - Cost per kilowatt-hour (e.g., $0.12)
    - **Total Cost** - Total amount paid (auto-calculated from kWh × price)
-7. Click **"Save"**
+7. Click **"Create"**
 
 **Smart Form Behavior**:
-- **Electric vehicles**: Form shows kWh field only (hides gallons, full tank checkbox, hauling checkbox)
-- **Hybrid vehicles**: Form shows BOTH gallons and kWh fields (track gas and electric usage)
+- **Electric vehicles**: Form shows the kWh field only (hides volume, **Full Tank Fill-up** and **Towing/Hauling Load**)
+- **Hybrid vehicles**: Form shows BOTH volume and kWh fields (track gas and electric usage)
 - **Form auto-calculates**: Total cost from kWh × price per kWh
 
-**Charge Session Details** (optional, on any record with kWh):
-- **State of charge** - the battery percentage at the start and end of the session
-- **Charge level** - Level 1, Level 2, or DC fast charging
-- **Location** - home or public
-- **Battery health** - state of health as a percentage, to watch degradation over time
+**Charge Session Details** (optional, on electric and hybrid vehicles):
+- **SOC start** / **SOC end** - the battery percentage at the start and end of the session
+- **Charge level** - L1, L2 or DCFC
+- **Location** - Home or Public
+- **Battery SOH** - state of health as a percentage, to watch degradation over time
 
-All five are optional. Fill in what you have; a session with only kWh still
-counts toward efficiency.
-
-**EV Analytics**:
-- **kWh/100mi** - Energy efficiency (replaces MPG for electric vehicles)
-- **Charging costs** - Total spent on electricity vs gasoline (for hybrids)
-- **Cost per mile** - Operating cost for electric driving
-- **Monthly trends** - Visualize charging patterns and costs
+All five are optional. Fill in what you have.
 
 ---
 
@@ -232,33 +244,27 @@ MyGarage provides rich analytics for fuel tracking:
 
 ### Fuel Economy Trends
 
-**MPG Over Time** (line chart):
-- Visualize MPG trends month-by-month
+**Fuel Economy Trend Over Time** (line chart on the vehicle's Analytics page):
+- One point per full tank
 - Identify seasonal variations (winter MPG drops)
 - Detect sudden changes (may indicate issues)
 
-**Average MPG**:
-- **Last 3 fill-ups** - Recent short-term average
-- **Last 10 fill-ups** - Medium-term average
-- **Last 12 months** - Long-term average
-- **Lifetime** - All-time vehicle average
+**Average MPG** (see [Averages](#averages)):
+- **Vehicle card** - Every tank not towing, plus your **Last 3 tanks**
+- **Fuel tab** - **Avg Fuel Economy**, towing left out unless you tick **Incl. Towing**
+- **Analytics** - **Average**, **Best**, **Worst** and **Latest Fill-Up**, towing included
+- **Homepage widget** - Your last 10 full tanks, and the last 3 of those, towing left out
 
 ### Cost Analysis
 
-**Fuel Cost Over Time** (bar chart):
-- Monthly fuel spending
-- Compare year-over-year costs
+**Fuel tab** cards, for the fill-ups on the page you are viewing:
+- **Total Spent**, with the total volume
+- **Avg Cost/gal** (or **Avg Cost/L**)
+- **Cost/1,000 mi** (or **Cost/100 km**) - Fuel cost over the distance those fill-ups span
+
+**Monthly Cost Trend** (Analytics page):
+- Each month's spending, split into service, fuel and (where you have them) DEF and spot rental
 - Budget planning
-
-**Cost per Mile**:
-- Total fuel cost ÷ total miles driven
-- True cost of driving
-- Compare against service costs for total operating expense
-
-**Price per Gallon Trends**:
-- Track fuel price changes over time
-- Find cheapest gas stations
-- Identify price seasonality
 
 ---
 
@@ -272,7 +278,7 @@ A missed fill-up produces no economy figure of its own and is excluded from the 
 
 ## Exporting Fuel Data
 
-Open the vehicle's **Fuel** tab and click **Export** to download every fill-up
+Open the vehicle's **Fuel** tab and click **Export CSV** to download every fill-up
 as a CSV.
 
 For a formatted PDF report with charts, use the vehicle's **Analytics** page
@@ -283,7 +289,8 @@ instead — see [Analytics](Analytics).
 **The file is written in the units you read the app in.** If you read miles,
 gallons and price per gallon, that is what you get; a metric reader gets
 kilometres, litres and price per litre. You don't have to choose, MyGarage uses
-the units you already have set.
+the units you already have set. The odometer column follows the vehicle's own
+**Odometer unit** when it has one.
 
 **Each column names its own unit**, in the header: `Odometer (mi)`,
 `Volume (gal_uk)`, `Price Per Unit (gal_us)`. Import takes each column's unit
@@ -299,7 +306,7 @@ your display units never alters the underlying data.
 
 ### US or UK Gallons
 
-Pick the gallon you mean under **Settings → System → Units**: the **US** gallon
+Pick the gallon you mean in **Quick settings** (the gear icon): choose **Custom**, then open **Custom units**. Pick the **US** gallon
 (3.785 L) or the **UK / imperial** gallon (4.546 L). Volume and MPG have separate
 controls, because MPG names a gallon even if you fill up in litres.
 
@@ -355,22 +362,17 @@ round-trips safely regardless of your display preference.
 
 ## Importing From Another App
 
-The **Fuel** tab's **Import** action reads MyGarage's own CSV plus exports from
-other trackers:
+The **Fuel** tab's **Import CSV** action reads MyGarage's own CSV plus exports from
+other trackers (pick the format in the list beside it):
 
 - **Fuelio**
 - **Drivvo**
 - **Tesla / ABRP** charge exports
 - **Auto-detect**, if you are not sure which you have
 
-Pick the **odometer unit** and the **decimal separator** on the import form.
-MyGarage asks rather than guessing, because a file using `528,25` for a decimal
-comma is indistinguishable from one using a thousands comma, and guessing wrong
-silently corrupts every row.
-
-Re-importing a file you corrected in the source app is safe. Records are matched
-on the fill's own timestamp, so two charge sessions on the same day stay
-separate and a re-import updates rather than duplicates.
+Re-importing the same file is safe. Records are matched on the fill's own
+timestamp, so two charge sessions on the same day stay separate, and rows
+already imported are skipped rather than duplicated.
 
 The file must be comma-separated, with a header row. A row that cannot be read
 is skipped and listed in the result, and the rest of the file still imports. An
@@ -384,7 +386,7 @@ import that fails outright saves nothing from that file.
 
 - ✅ **Always log** - Even on road trips, gas station apps, etc.
 - ✅ **Record immediately** - Don't wait, you'll forget details
-- ✅ **Use mobile app** (if available) - Log at the pump
+- ✅ **Use Quick Entry** on your phone - Log at the pump
 
 ### Fill to Full Every Time
 
@@ -422,7 +424,7 @@ import that fails outright saves nothing from that file.
 
 **Possible Causes**:
 - Missed fill-up → Check "Missed Fill-up" so the gap is excluded, not bridged
-- Partial fill → Uncheck "Full Tank?" to exclude from economy
+- Partial fill → Uncheck "Full Tank Fill-up" so its fuel rolls into the next full tank
 - Odometer error → Verify odometer reading accuracy
 - Different pump shutoff → Some pumps shut off early/late
 
@@ -443,6 +445,8 @@ import that fails outright saves nothing from that file.
 2. Check for missed fill-up between them
 3. Verify odometer readings
 4. Correct errors
+
+A tank outside roughly 5-100 MPG is already left out of every average, but it still shows its own figure in the fuel list until you fix it.
 
 ---
 
@@ -471,8 +475,8 @@ Improve MPG with these tips:
 
 ## Need Help?
 
-- **MPG Not Calculating** - See [FAQ](FAQ.md#mpg-issues)
-- **Import Fuel Data** - See [Troubleshooting Guide](Troubleshooting.md#import-fuel-logs)
+- **MPG Not Calculating** - See [FAQ](FAQ#mpg-not-calculating)
+- **Import Fuel Data** - See [Importing From Another App](#importing-from-another-app)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---

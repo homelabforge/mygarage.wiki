@@ -85,7 +85,6 @@ volumes:
 ✅ **Reliability** - ACID compliance, data integrity
 ✅ **Scalability** - Handles millions of records
 ✅ **Advanced features** - Full-text search, indexes, query optimization
-✅ **Network access** - Access from multiple MyGarage instances (HA setup)
 
 ### PostgreSQL Setup
 
@@ -195,46 +194,16 @@ GRANT ALL PRIVILEGES ON DATABASE mygarage TO mygarage;
 
 ### Migration Steps
 
-#### Option 1: Export/Import (Recommended)
+MyGarage has no built-in way to move your data from SQLite to PostgreSQL:
 
-**1. Export Data from SQLite**:
-```bash
-# While running with SQLite
-# Go to MyGarage web interface
-# Settings → Export Data → JSON (full export)
-# Download mygarage-backup-2024-12-02.json
-```
+- The **Full Data Backup** in **Settings → Backup & Restore** restores only into the same kind of database. On PostgreSQL the restore is done with `pg_restore`, not from the app.
+- A vehicle's JSON **Export** and **Import** (on the vehicle page) carry only some of its records, and no photos, documents or settings.
 
-**2. Set Up PostgreSQL**:
-```bash
-# Add PostgreSQL to docker-compose.yml (see above)
-docker-compose up -d postgres
-```
+To start on PostgreSQL, point `MYGARAGE_DATABASE_URL` at an empty database and restart. MyGarage creates its tables on first startup.
 
-**3. Switch MyGarage to PostgreSQL**:
-```yaml
-environment:
-  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://mygarage:password@postgres:5432/mygarage
-```
+#### Database Migration Tool
 
-**4. Restart MyGarage**:
-```bash
-docker-compose up -d mygarage
-```
-
-MyGarage auto-creates tables on first startup with PostgreSQL.
-
-**5. Import Data**:
-```bash
-# Go to MyGarage web interface
-# Settings → Import Data
-# Upload mygarage-backup-2024-12-02.json
-# Click "Import"
-```
-
-#### Option 2: Database Migration Tool
-
-**Using pgloader** (advanced):
+**Using pgloader** (advanced, not tested with MyGarage):
 
 ```bash
 # Install pgloader
@@ -243,20 +212,13 @@ docker run --rm -it dimitri/pgloader:latest pgloader \
   postgresql://mygarage:password@postgres:5432/mygarage
 ```
 
-**Note**: May require schema adjustments. Export/import method recommended.
+**Note**: May require schema adjustments.
 
 ---
 
 ## Migrating from PostgreSQL to SQLite
 
-**Not Recommended** - Downgrading to SQLite loses scalability benefits.
-
-If required:
-
-1. Export data as JSON (Settings → Export)
-2. Change `MYGARAGE_DATABASE_URL` to SQLite (remove env var)
-3. Restart MyGarage
-4. Import JSON backup
+There is no built-in way to move data from PostgreSQL back to SQLite.
 
 ---
 
@@ -264,7 +226,7 @@ If required:
 
 ### SQLite Backup
 
-> SQLite runs in WAL mode, so copying `mygarage.db` while the container is running is a torn copy (it misses committed data in the `-wal` sidecar). Stop the container first, or use **Settings → Backup & Restore**, which snapshots via SQLite's Online Backup API.
+> SQLite runs in WAL mode, so copying `mygarage.db` while the container is running is a torn copy (it misses committed data in the `-wal` sidecar). Stop the container first, or use **Settings → Backup & Restore** (admins only), which snapshots via SQLite's Online Backup API.
 
 **Method 1: File Copy (Simple)**:
 
@@ -279,13 +241,6 @@ cp data/mygarage.db data/mygarage-backup-2024-12-02.db
 docker-compose start mygarage
 ```
 
-**Method 2: SQLite Dump**:
-
-```bash
-# Dump to SQL file (without stopping MyGarage)
-docker exec mygarage sqlite3 /data/mygarage.db .dump > mygarage-backup.sql
-```
-
 **Automated Backup Script**:
 
 ```bash
@@ -296,8 +251,9 @@ DATE=$(date +%Y-%m-%d)
 BACKUP_DIR="/backups/mygarage"
 mkdir -p "$BACKUP_DIR"
 
-# WAL-safe online backup (no container stop needed)
-docker exec mygarage sqlite3 /data/mygarage.db ".backup '/data/backup-$DATE.db'"
+# WAL-safe online backup (no container stop needed). The image has no sqlite3
+# command, so this uses Python's sqlite3 module.
+docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').backup(sqlite3.connect('/data/backup-$DATE.db'))"
 docker cp "mygarage:/data/backup-$DATE.db" "$BACKUP_DIR/mygarage-$DATE.db"
 docker exec mygarage rm "/data/backup-$DATE.db"
 
@@ -369,21 +325,6 @@ rm -f data/mygarage.db-wal data/mygarage.db-shm
 docker-compose start mygarage
 ```
 
-**From SQL Dump**:
-```bash
-# Stop MyGarage
-docker-compose stop mygarage
-
-# Delete existing database and stale WAL/SHM sidecars
-rm -f data/mygarage.db data/mygarage.db-wal data/mygarage.db-shm
-
-# Restore from dump
-sqlite3 data/mygarage.db < mygarage-backup.sql
-
-# Restart MyGarage
-docker-compose start mygarage
-```
-
 ### Restore PostgreSQL
 
 **From pg_dump**:
@@ -408,24 +349,26 @@ gunzip < mygarage-backup.sql.gz | docker exec -i mygarage-postgres psql -U mygar
 
 ### SQLite Maintenance
 
+The image has no `sqlite3` command, so these use Python's `sqlite3` module.
+
 **Vacuum (Optimize)**:
 
 Reclaim unused space and defragment:
 
 ```bash
-docker exec mygarage sqlite3 /data/mygarage.db "VACUUM;"
+docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('VACUUM')"
 ```
 
 **Analyze (Update Statistics)**:
 
 ```bash
-docker exec mygarage sqlite3 /data/mygarage.db "ANALYZE;"
+docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('ANALYZE')"
 ```
 
 **Check Integrity**:
 
 ```bash
-docker exec mygarage sqlite3 /data/mygarage.db "PRAGMA integrity_check;"
+docker exec mygarage python3 -c "import sqlite3; print(sqlite3.connect('/data/mygarage.db').execute('PRAGMA integrity_check').fetchone()[0])"
 ```
 
 ### PostgreSQL Maintenance
@@ -460,7 +403,7 @@ docker exec mygarage-postgres psql -U mygarage -c "SELECT pg_size_pretty(pg_data
 
 ### SQLite Optimization
 
-MyGarage enables WAL mode, a 30-second `busy_timeout`, and `foreign_keys=ON` automatically on every connection (since v2.30). No manual PRAGMA tuning is required.
+MyGarage enables WAL mode, a 30-second `busy_timeout`, and `foreign_keys=ON` automatically on every connection (since v2.31). No manual PRAGMA tuning is required.
 
 ### PostgreSQL Optimization
 
@@ -487,21 +430,7 @@ wal_buffers = 16MB
 random_page_cost = 1.1  # SSD
 ```
 
-**Create Indexes** (if not auto-created):
-
-```sql
--- Service records by vehicle
-CREATE INDEX idx_service_vehicle ON service_records(vehicle_id);
-
--- Service records by date
-CREATE INDEX idx_service_date ON service_records(service_date);
-
--- Fuel entries by vehicle
-CREATE INDEX idx_fuel_vehicle ON fuel_entries(vehicle_id);
-
--- Documents by vehicle
-CREATE INDEX idx_documents_vehicle ON documents(vehicle_id);
-```
+**Indexes**: MyGarage creates its own indexes when it creates its tables. No manual indexes are needed.
 
 ---
 
@@ -518,9 +447,7 @@ ls -lh data/mygarage.db
 **Row Counts**:
 
 ```bash
-docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM vehicles;"
-docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM service_records;"
-docker exec mygarage sqlite3 /data/mygarage.db "SELECT COUNT(*) FROM fuel_entries;"
+docker exec mygarage python3 -c "import sqlite3; c=sqlite3.connect('/data/mygarage.db'); [print(t, c.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]) for t in ('vehicles', 'service_visits', 'fuel_records')]"
 ```
 
 ### PostgreSQL Monitoring
@@ -549,10 +476,10 @@ ORDER BY pg_total_relation_size(relid) DESC;
 SELECT
   query,
   calls,
-  total_time,
-  mean_time
+  total_exec_time,
+  mean_exec_time
 FROM pg_stat_statements
-ORDER BY mean_time DESC
+ORDER BY mean_exec_time DESC
 LIMIT 10;
 ```
 
@@ -576,9 +503,12 @@ environment:
 
 **SSL/TLS Connections** (for remote PostgreSQL):
 
+Leave SSL options out of the URL and set `PGSSLMODE` instead. MyGarage runs its migrations through a second driver, which refuses `?ssl=require` in the URL, so the migrations would not run.
+
 ```yaml
 environment:
-  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/mygarage?ssl=require
+  - MYGARAGE_DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/mygarage
+  - PGSSLMODE=require
 ```
 
 **Network Isolation** (Docker):
@@ -653,7 +583,7 @@ docker exec mygarage-postgres psql -U mygarage -c "SELECT 1;"
 ## Need Help?
 
 - **Database Errors** - See [Troubleshooting Guide](Troubleshooting.md#database-issues)
-- **Migration Questions** - [FAQ](FAQ.md#database-migration)
+- **Migration Questions** - [FAQ](FAQ.md#database-questions)
 - **Community** - [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions)
 
 ---
