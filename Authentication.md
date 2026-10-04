@@ -127,7 +127,8 @@ users (below).
 5. Fill in:
    - **Username**, **Email**, **Password**, **Confirm Password**
    - **Role** - User or Admin
-   - **Active User** - Inactive users cannot log in
+   - **Active User** - Inactive users cannot log in, including SSO users;
+     disabling blocks their signed-in requests at once
 6. Click **"Create"**
 7. Share credentials with new user (securely!)
 
@@ -218,6 +219,8 @@ MYGARAGE_TRUSTED_HOSTS=auth.example.com  # comma-separated hostnames, IPs, or CI
 ```
 
 This relaxes the private-IP check for the listed hosts only; all other SSRF protections remain in effect.
+
+When this check blocks the issuer, **Test Connection** says so and names `MYGARAGE_TRUSTED_HOSTS`.
 
 ### Enabling OIDC Auth
 
@@ -332,7 +335,86 @@ first login** on, the default):
 **Option 2: OIDC Admin Group**:
 In **Settings → System → Configure OIDC**, set **Admin Group (Optional)** to a group name from your provider's `groups` claim. Users in that group get admin when their account is created; everyone else is a standard user.
 
+#### Managing SSO Users
+
+SSO users are managed in **Settings → System → Manage Family** like local users,
+and their cards carry an **OIDC** badge. The differences:
+
+- **Edit user** locks their full name, since the identity provider overwrites it
+  on every sign-in, and names the provider. Email, role, relationship and
+  **Active User** can be changed.
+- There is no password reset for them.
+- To disable one, untick **Active User** or click the power icon (**Disable
+  user**) on their card. That blocks their MyGarage requests at once. It doesn't
+  end their session, so re-enabling them before it expires lets it work again.
+- Disabling a user only at the identity provider leaves a MyGarage session they
+  already have valid until it expires (2 hours by default).
+- **Disable or delete?** Deleting removes the account and its vehicles. If
+  **Auto-create users on first login** is on, their next SSO login creates a
+  fresh account. To keep someone out, disable them instead.
+
+As with any account, MyGarage won't disable, demote or delete the last active
+admin.
+
+#### Relinking an SSO Account
+
+If a user's account at the identity provider is re-created (a provider reinstall
+or swap, or the user removed and added back), MyGarage no longer recognizes their
+sign-in. It won't relink the account on an email or username match, so it refuses
+the login and the sign-in page tells them to ask an administrator. An admin lets
+them back in:
+
+1. Go to **Settings → System → Manage Family**
+2. Find the user's own card and make sure the account is theirs. Click the link
+   icon (**Allow SSO relink for 30 minutes**) on it. The card shows a **Relink
+   open until** badge with the closing time.
+3. Have the user sign in with SSO within 30 minutes. The first SSO login whose
+   email or username matches the account links it without asking for a
+   password, and the relink closes.
+
+Pick the card by the person, never by searching for the email in their
+complaint. If a local account holds someone else's email, that account is the
+problem: fix it first, and don't relink it.
+
+Click the icon again (**Cancel SSO relink**) to close it early. A disabled
+account can't be relinked, so its card doesn't offer one until it is enabled
+again. One already open can still be cancelled. Allowing, cancelling and using a
+relink are recorded in the audit log, as are refused SSO logins. A used relink
+is an `oidc_relink_used` row with the IP address and user agent of the sign-in
+that used it. Behind a reverse proxy, the IP is the proxy's.
+
+While a relink is open, any identity-provider account presenting that email or
+username links without a password. If your provider lets users set their own
+unverified email, allow the relink only when the user is ready to sign in.
+
+Any SSO sign-in to the account closes the relink, so once the user is in, the
+badge is gone. The card doesn't update on its own, so reload Manage Family to
+check. If the badge is gone and the user still can't sign in, look in the audit
+log. An `oidc_relink_used` row you didn't expect means someone else used the
+relink: investigate, then allow it again with the user ready to sign in at once.
+No row means it expired, or another admin cancelled it (an `oidc_relink_revoked`
+row): allow it again. On SQLite, this lists the latest of both:
+
+```bash
+docker exec mygarage python3 -c "import sqlite3; [print(r) for r in sqlite3.connect('/data/mygarage.db').execute(\"SELECT timestamp, action, username, ip_address, user_agent, details FROM audit_logs WHERE action IN ('oidc_relink_used', 'oidc_relink_revoked') ORDER BY id DESC LIMIT 5\")]"
+```
+
+If the locked-out user is the only admin, run the tool inside the container
+instead, with their MyGarage username. It writes at once, with no dry run:
+
+```bash
+docker exec -w /app mygarage python tools/oidc_allow_relink.py --username X
+```
+
+`--minutes` sets how long the relink stays open, 0 to 30 (default 30), and
+`--minutes 0` cancels one. The tool prints the closing time in UTC.
+
 ### OIDC Troubleshooting
+
+A refused or failed SSO sign-in sends the user back to the sign-in page with a
+sentence saying why. A refusal names its reason, like a disabled account, or no
+matching account while **Auto-create users on first login** is off. Anything else
+says single sign-on didn't work, and `docker logs mygarage` has the cause.
 
 #### "Invalid redirect URI" Error
 
@@ -346,7 +428,7 @@ In **Settings → System → Configure OIDC**, set **Admin Group (Optional)** to
 
 **Fix**: Regenerate the secret in your provider and paste it into **Settings → System → Configure OIDC** (it saves automatically).
 
-#### "Email claim not found" Error
+#### "OIDC claims missing email" Error
 
 **Cause**: OIDC provider not returning email in ID token
 
@@ -376,12 +458,14 @@ In **Settings → System → Configure OIDC**, set **Admin Group (Optional)** to
 ### From Local → OIDC
 
 Existing local accounts are kept and linked on each user's first OIDC sign-in:
-- If the OIDC email matches a local account, that account is linked
-  automatically.
-- If only the username matches, MyGarage asks for that account's local password
-  once to link it (**Link Account**).
+- If the OIDC email or username matches a local account, MyGarage asks for that
+  account's local password once to link it (**Link Account**). An account
+  already linked to another sign-in, or one without a password, needs an
+  administrator.
 
-Accounts with a password can still sign in with it alongside SSO.
+Accounts with a password can still sign in with it alongside SSO. For an account
+that needs an administrator, see
+[Relinking an SSO Account](#relinking-an-sso-account).
 
 ---
 
@@ -435,8 +519,12 @@ If inactive for longer than JWT expiration:
 
 Built-in rate limits (per IP):
 - **Auth endpoints** (login, registration, password change/reset): 5 requests per minute
+- **SSO sign-in** (the start and the callback): 5 requests per minute
+- **SSO account linking** (`POST /api/auth/oidc/link-account`, the password check that links an SSO login to an existing account): 5 requests per minute
 
-Exceeding the limit returns HTTP 429 until the window passes.
+Exceeding the limit returns HTTP 429 until the window passes. A limited SSO attempt goes back to the login page instead, saying "Too many sign-in attempts. Wait a minute, then try again."
+
+Behind a reverse proxy, "per IP" only means per client with `MYGARAGE_TRUSTED_PROXIES` set. Without it, MyGarage sees the proxy as every client, so everyone shares one limit. If everyone signs in through SSO and MyGarage sits behind a proxy, set it: unset, one client can block SSO sign-in for everyone for a minute. See [Client IP and Rate Limits](Reverse-Proxy#client-ip-and-rate-limits).
 
 ---
 

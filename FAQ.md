@@ -156,9 +156,6 @@ Thousands separators are understood too — `1 234,56`, `1.234,56` and `1,234.56
 all work. If a value is genuinely ambiguous, your selected language decides how
 it's read.
 
-One exception: the **window sticker** MSRP fields don't yet handle a *typed*
-comma decimal. Pasted and scanned values are fine.
-
 ### Does MyGarage track DEF (Diesel Exhaust Fluid)?
 
 Yes, for diesel vehicles. Fill-ups, tank level, consumption rate, and cost appear on a dedicated DEF tab, with optional low-DEF alerts. DEF is diesel-only; other vehicles don't see it.
@@ -322,7 +319,7 @@ TL;DR: Export data as JSON, switch database, import JSON.
 
 ### How do I backup my data?
 
-Easiest: **Settings → Backup & Restore** (works for both databases; SQLite backups use the Online Backup API, so they're safe while the app is running).
+Easiest: **Settings → Backup & Restore** (works for both databases; SQLite backups use the Online Backup API, so they're safe while the app is running). A full restore from there finishes when MyGarage restarts: see [Restore SQLite](Database-Configuration.md#restore-sqlite).
 
 Manual:
 ```bash

@@ -278,15 +278,13 @@ MYGARAGE_DATABASE_URL=postgresql+asyncpg://mygarage:PASSWORD@localhost:5432/myga
 
 ### Migration from SQLite
 
-1. Export data from MyGarage (Settings → Backup)
-2. Set up PostgreSQL database
-3. Update `MYGARAGE_DATABASE_URL` environment variable
-4. Restart MyGarage (auto-runs migrations)
-5. Import data (Settings → Restore)
+MyGarage has no built-in way to move data from SQLite to PostgreSQL: a full backup restores only into the same kind of database. See [Migrating from SQLite to PostgreSQL](Database-Configuration.md#migrating-from-sqlite-to-postgresql).
 
 ---
 
 ## Reverse Proxy Configuration
+
+Behind a proxy, also set `MYGARAGE_TRUSTED_PROXIES` so rate limits and audit logs see real clients, not the proxy: see [Client IP and Rate Limits](Reverse-Proxy#client-ip-and-rate-limits).
 
 ### Traefik (Docker Labels)
 
@@ -317,6 +315,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
     }
 }
 ```

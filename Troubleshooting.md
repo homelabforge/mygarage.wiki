@@ -323,6 +323,7 @@ docker-compose start mygarage
 ```bash
 docker-compose stop mygarage
 cp data/mygarage-backup.db data/mygarage.db
+rm -f data/mygarage.db-wal data/mygarage.db-shm
 docker-compose start mygarage
 ```
 
@@ -346,11 +347,13 @@ docker-compose start mygarage
 
 ### Rate Limited (Too Many Login Attempts)
 
-**Error**: `429 Too Many Requests`
+**Error**: `429 Too Many Requests`. SSO sign-in shows "Too many sign-in attempts" on the login page instead.
 
 **Cause**: More than 5 sign-in requests in 1 minute from one address
 
 **Fix**: Wait a minute, then try again
+
+If everyone gets limited at once and MyGarage sits behind a reverse proxy, MyGarage is seeing the proxy as every client. See [Client IP and Rate Limits](Reverse-Proxy#client-ip-and-rate-limits).
 
 **Admin Override**:
 ```bash
@@ -359,6 +362,8 @@ docker restart mygarage
 ```
 
 ### OIDC Authentication Fails
+
+A refused or failed SSO sign-in returns to the sign-in page with a sentence saying why. When it says single sign-on didn't work, `docker logs mygarage` has the cause.
 
 **Error**: `Invalid redirect URI`
 
@@ -370,7 +375,7 @@ docker restart mygarage
 3. Ensure you don't mix http/https
 4. The path should end with `/auth/oidc/callback`
 
-**Error**: `Email claim not found`
+**Error**: `OIDC claims missing email` in the log
 
 **Cause**: OIDC provider not returning email
 
@@ -412,6 +417,7 @@ docker exec mygarage python3 -c "import sqlite3; print(sqlite3.connect('/data/my
 ```bash
 docker-compose stop mygarage
 cp data/mygarage-backup.db data/mygarage.db
+rm -f data/mygarage.db-wal data/mygarage.db-shm
 docker-compose start mygarage
 ```
 
@@ -1203,10 +1209,13 @@ MYGARAGE_MAINTENANCE_MODE=1
 | `normalize_telemetry_odometer_units.py` | Converts stored odometer telemetry to canonical kilometres |
 | `fix_session_odometer_units.py` | Converts drive-session odometers recorded in the wrong unit |
 | `recompute_session_aggregates.py` | Recomputes each session's distance, speed and RPM from the telemetry inside its own window |
+| `oidc_allow_relink.py` | Allows a one-time SSO relink for an account whose identity-provider account was re-created, for up to 30 minutes (`--minutes 0` cancels). Writes at once, with no dry run: `docker exec -w /app mygarage python tools/oidc_allow_relink.py --username X`. See [Relinking an SSO Account](Authentication#relinking-an-sso-account) |
 
-Run them in that order. The order matters: the backfill reads telemetry as the
-device reported it, so it has to run before the converters make the history
-metric.
+Run the four LiveLink tools in that order. The order matters: the backfill reads
+telemetry as the device reported it, so it has to run before the converters make
+the history metric.
+
+The dry-run default and exit 2 rules below cover those four tools only.
 
 Each is **dry run by default**, works against the instance's own configured
 database (`--db` only if you need another), supports SQLite and PostgreSQL, and
@@ -1325,6 +1334,7 @@ docker-compose up -d
 ```bash
 docker-compose stop mygarage
 cp data/mygarage-backup.db data/mygarage.db
+rm -f data/mygarage.db-wal data/mygarage.db-shm
 docker-compose start mygarage
 ```
 

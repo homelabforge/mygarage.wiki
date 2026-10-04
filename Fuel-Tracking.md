@@ -43,7 +43,7 @@ The same form has more optional fields, most of them under **More details**:
 
 - **Fill-up time** - Enables "Auto-fill from last drive"
 - **Payment method** - Cash, Credit card, Debit card, Fleet card, Mobile pay / app, Other
-- **Fueling station** - Autocomplete from your address book; new stations are saved unless you check **One-time visit**
+- **Fueling station** - Autocomplete from the gas stations in your address book (the Gas Station category, or a station saved from Find POI); a new station is saved under Gas Station unless you check **One-time visit**
 - **Driver** - A typed name
 - **Trip type** - Private, Business, Commute, Other
 - **Outside temperature**

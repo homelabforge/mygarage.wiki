@@ -9,12 +9,13 @@ The dashboard is the MyGarage home page. It shows a grid of vehicle cards, one p
 Each vehicle is a card; click it to open the full vehicle page.
 
 - **Photo** with year / make / model and the VIN below it
-- **Maintenance badge** — count of overdue or upcoming reminders (red when overdue)
+- **Maintenance badge** — overdue reminders (red), otherwise reminders due within 30 days by date or projected usage (yellow); no badge when nothing needs attention
 - **Shared badge** — on vehicles shared with you, with a line saying who shared it and whether you can edit or only view
 - **ARCHIVED watermark** — on archived vehicles
 - **Counts** — service records, fuel fill-ups, reminders, and documents
 - **Recent activity** — last service date, last fill-up date, and latest odometer (or latest hours on an hour-metered vehicle)
 - **Fuel economy** — see below. An hour-metered vehicle shows its average fuel rate, for example **Avg gal/hr**
+- **Towable RVs** — a fifth wheel or travel trailer has no odometer or fuel economy, so its card shows **Towed by** (the tow vehicle paired on its Trailer & Tow panel) and **Avg propane**, litres or gallons per month across its bottle refills, with the rate over the last 3 refills beneath it
 - **Live telemetry** — a compact LiveLink panel when the vehicle has a linked LiveLink device
 - **View Details** button
 

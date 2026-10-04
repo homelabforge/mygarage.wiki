@@ -312,6 +312,19 @@ find "$BACKUP_DIR" -name "mygarage-*.sql.gz" -mtime +30 -delete
 
 ### Restore SQLite
 
+**From Settings → Backup & Restore** (admins only):
+
+Pick a full backup and choose **Restore**. MyGarage checks the backup, stages it, and keeps running on the current data. **Restart MyGarage to finish the restore.** Anything changed before the restart is replaced by the backup, and an older backup is migrated on that start.
+
+- A backup whose database is damaged, or that has no database, is refused before anything is staged.
+- Until the restart, the Backup tab shows the staged restore with a **Cancel restore** button. Without the tab, deleting `data/.restore-pending/manifest.json` cancels it too, and the next start throws the rest of the staging away.
+- The restore request saves `mygarage-full-safety-<time>.tar.gz` in `data/backups/`, and the restart saves `mygarage-full-safety-prerestore-<time>.tar.gz`, a full backup of the data it replaces. Restore either one like any other backup to go back.
+- Until the restart, a second copy of the restored data sits in `/data`, so check the disk has room for it.
+- The `photos`, `documents` and `attachments` folders must be on the same filesystem as `/data` itself. If one is mounted separately, the restore is refused; restore that backup by file copy instead.
+- A photo, document or attachment that was a link to a folder or to a file outside the backup is left out, and the log names it.
+- The first start after restoring a large photo library can be slow: it backs up and swaps every file before it serves. The container reads unhealthy until it finishes. `restart: unless-stopped` acts on the exit code, not health, so just wait.
+- If a start can't get past a restore (for example, the disk filled up halfway), MyGarage refuses to start, and its log says how to finish the restore, cancel it, or go back to the pre-restore safety backup.
+
 **From File Copy**:
 ```bash
 # Stop MyGarage

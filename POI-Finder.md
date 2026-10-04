@@ -130,7 +130,7 @@ delete it. OpenStreetMap can't be removed.
 ### Saved POIs
 
 Saved POIs appear in:
-- **Address Book**
+- **Address Book**, under their category: Gas Station, RV Park, or Service for an auto shop (EV chargers and propane have none)
 - The **Fueling station** field on a fill-up (saved gas stations)
 - **Recently Used** on Find POI, once used as a fill-up's station
 
