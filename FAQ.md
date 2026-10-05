@@ -595,7 +595,7 @@ Use [GitHub Security Advisories](https://github.com/homelabforge/mygarage/securi
 
 ### Is there a Discord/Slack community?
 
-Yes, the [HomelabForge Discord](https://discord.gg/6XttnVgG). [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) works too.
+Yes, the [HomelabForge Discord](https://discord.gg/YG2vV32NBg). [GitHub Discussions](https://github.com/homelabforge/mygarage/discussions) works too.
 
 ---
 
