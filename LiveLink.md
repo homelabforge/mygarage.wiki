@@ -199,7 +199,7 @@ MyGarage subscribes to topics on an MQTT broker where WiCAN publishes.
 **How it works:**
 1. WiCAN publishes telemetry to MQTT topics (e.g., `wican/<device_id>/can/rx`)
 2. MyGarage's MQTT subscriber listens for messages
-3. Messages are processed and stored using the same pipeline as HTTPS POST
+3. Messages are processed and stored using the same pipeline as HTTPS POST (except diagnostic trouble codes, see [DTCs Tab](#dtcs-tab))
 
 **Topic structure:**
 ```
@@ -419,11 +419,22 @@ Propane tanks get their own cards (see [Propane Tanks](#propane-tanks-mopeka)).
 Monitor diagnostic trouble codes reported by the vehicle's ECU.
 
 **Features:**
-- Filter by: **Active**, **Cleared**, or **All**
+- Filter by: **Active**, **Cleared**, or **All** (active and cleared codes together)
 - Color-coded severity: 🔵 Info, 🟡 Warning, 🔴 Critical
 - First seen / Last seen timestamps
 - User-editable notes per DTC
 - **Search Online** button — opens external search for the code
+
+**Where codes come from:** codes are recorded when a WiCAN linked to the
+vehicle sends them over [HTTPS POST](#https-post). Codes from a WiCAN that sends
+over MQTT only aren't recorded yet, so the vehicle's DTCs tab stays empty.
+
+**Descriptions:** the built-in list covers the generic (SAE) codes, which mean
+the same on every make, such as P0xxx, P2xxx, B0xxx, C0xxx and U0xxx.
+Manufacturer-specific codes (P1xxx, P30xx to P33xx, and B, C or U codes whose
+second character is 1 or 2) mean different things on different makes, so the
+card says the code is manufacturer-specific instead of guessing. To look one
+up, use **Search Online** and add your make to the search.
 
 ### Sessions Tab
 

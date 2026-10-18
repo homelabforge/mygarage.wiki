@@ -49,8 +49,8 @@ On first launch, MyGarage defaults to **no authentication mode** for easy initia
 To enable local authentication:
 
 1. Visit **Settings → System**
-2. In the **Authentication Mode** card, click **Local** (it saves automatically and takes effect immediately)
-3. Reload the page and click **Register here** on the sign-in page
+2. In the **Authentication Mode** card, click the **Local** tab, then **Switch to local sign-in**, and confirm. It takes effect at once
+3. Click **Register here** on the sign-in page that opens
 4. Create your first user account (it becomes the admin)
 
 For detailed OIDC setup, see [Authentication Guide](Authentication).

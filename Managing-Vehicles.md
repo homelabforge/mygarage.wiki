@@ -42,7 +42,7 @@ The VIN (Vehicle Identification Number) decoder automatically populates vehicle 
    - **License Plate** - Current registration
    - **Color** - Exterior color (not always decoded)
    - **Purchase Date** - When you acquired the vehicle
-   - **Purchase Price** - Original cost (for depreciation tracking)
+   - **Purchase Price** - What you paid. Garage Analytics adds these up as **Garage Value**
 7. Optionally add photos (the first becomes the main photo), then click **"Create Vehicle"**
 
 **VIN Decoding Notes**:

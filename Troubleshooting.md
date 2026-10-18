@@ -327,20 +327,35 @@ rm -f data/mygarage.db-wal data/mygarage.db-shm
 docker-compose start mygarage
 ```
 
-#### Option 3: Disable Auth Temporarily
+#### Option 3: Set a New Password From the Command Line
 
-1. Visit **Settings → System**
-2. Change **Authentication Mode** to **None**
-3. Save settings (container will restart)
-4. Access interface and export data
-5. Re-enable authentication and import data
+Settings can't help once nobody can sign in, so set the password in the
+database. This keeps all your data. First make a hash of the new password
+inside the container:
+
+```bash
+docker exec -it mygarage python3 -c "import getpass; from app.services.auth import hash_password; print(hash_password(getpass.getpass('New password: ')))"
+```
+
+Then store it on your account, with your username and the hash it printed.
+SQLite:
+
+```bash
+docker exec -it mygarage python3 -c "import sqlite3, sys; db = sqlite3.connect('/data/mygarage.db'); n = db.execute('UPDATE users SET hashed_password = ? WHERE username = ?', (sys.argv[1], sys.argv[2])).rowcount; db.commit(); print(n, 'account updated')" 'PASTE_THE_HASH' 'your-username'
+```
+
+PostgreSQL: run `UPDATE users SET hashed_password = '...' WHERE username = '...';`
+with `psql`. Sign in with the new password straight away; no restart is needed.
+`0 account updated` means the username didn't match (it is case-sensitive). This works
+for an account that only signs in through SSO too: it gives the account a
+password, which then works alongside SSO.
 
 ### "Invalid Credentials" on Login
 
-**Cause**: Wrong email or password
+**Cause**: Wrong username or password. The page says "Incorrect username or password".
 
 **Solutions**:
-- Verify email address (case-sensitive)
+- Sign in with your **username**, not your email address (it is case-sensitive)
 - Check Caps Lock
 - Try password reset (if admin user exists)
 - Check container logs for rate limiting: `docker logs mygarage | grep "rate limit"`
@@ -571,6 +586,11 @@ docker system prune -a --volumes
 
 ## OCR Issues
 
+OCR only fills in a form from an upload: **Import from PDF** on an insurance
+policy, **Upload Window Sticker** on a vehicle, and, if you turn on the LLM
+receipt parser in **Settings → Integrations**, **Parse receipt** on a fuel entry. It reads typed English text.
+Stored documents are never read or indexed (see [Documents](Documents#ocr)).
+
 ### OCR Not Extracting Text
 
 **Possible Causes**:
@@ -585,15 +605,15 @@ docker system prune -a --volumes
 
 #### Handwritten Document
 
-**Expected Behavior**: OCR is optimized for typed text, not handwriting
+**Expected Behavior**: OCR reads typed text, not handwriting
 
-**Solution**: Manually enter critical info in document description field
+**Solution**: Fill in the form by hand
 
 #### Non-English Text
 
 **Current Limitation**: OCR is configured for English only
 
-**Workaround**: Manually enter text content
+**Workaround**: Fill in the form by hand
 
 ### Extracted Text is Garbled
 
@@ -605,7 +625,7 @@ docker system prune -a --volumes
 **Solutions**:
 - Increase scan contrast before uploading
 - Re-scan with higher resolution
-- Manually copy important info to notes
+- Fill in the form by hand
 
 ### OCR Takes Too Long
 
@@ -947,7 +967,7 @@ docker exec mygarage python3 -c "import sqlite3; print(sqlite3.connect('/data/my
 **Diagnosis**:
 ```bash
 # Check if broker is reachable
-nc -zv 10.10.1.11 1883
+nc -zv 192.168.1.50 1883   # your broker's address
 
 # Check MyGarage logs for MQTT errors
 docker logs mygarage 2>&1 | grep -i "mqtt"
@@ -1044,23 +1064,28 @@ docker exec mygarage python3 -c "import sqlite3; [print(*r) for r in sqlite3.con
 
 **Solutions**:
 
-#### ECU Status Not Changing
+#### No Speed or Odometer MyGarage Recognises
 
-**Cause**: WiCAN not reporting ECU online/offline transitions
-
-**Fix**:
-- Verify WiCAN AutoPID includes status reporting
-- Check WiCAN firmware is v4.40+
-- For MQTT: Ensure `{prefix}/{device_id}/can/status` topic is being published
-
-#### Session Timeout Too Short/Long
-
-**Cause**: Default 5-minute timeout may not match your use case
+**Cause**: Since v3.3.0 a drive is recorded only when the vehicle moves: a speed
+of 5 km/h (about 3 mph) or more, or an odometer reading that goes up. A device
+that never reports either records no drives, and LiveLink settings shows a
+warning naming it.
 
 **Fix**:
-- Sessions end when ECU goes offline OR after 5 minutes of no data
-- If vehicle idles without data, session may timeout incorrectly
-- Check LiveLink settings for timeout configuration
+- Add vehicle speed or odometer to the WiCAN's AutoPID list
+- Check the container log for the readings the device actually sends
+- As a last resort, set **How drives are detected** to **By device connection
+  (legacy)**, which opens a drive whenever the device connects
+
+#### Drives Split or Merged Wrongly
+
+A drive ends when the vehicle has sat still for **Stop before a new drive**
+(default 15 minutes, in LiveLink settings), or when the device has sent nothing
+for 5 minutes. Movement that comes back inside the stop window carries on the
+same drive. So a fuel stop stays one drive and a longer stop becomes two:
+raise **Stop before a new drive** if your stops get split, lower it if separate
+trips get merged. **Session Grace Period** (default 60 seconds) delays ending a
+drive after WiFi drops. See [LiveLink](LiveLink).
 
 ### Odometer Not Syncing
 

@@ -17,15 +17,17 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **EV Charge Sessions** - Charge level, start and end state of charge, and battery health
 - **Engine Hours Tracking** - Hour meters for ATVs, equipment, and generators, with hours-based reminders
 - **Tires** - Tread, DOT and pressure tracking with reading history, mount periods, rotation and sets, wear projection and low-tread reminders
+- **Brakes** - Pad, shoe, rotor and drum measurements per corner, disc or drum per axle, brake jobs, wear estimates and low-brake reminders
 - **Parts & Supplies** - Track fluids, filters and parts on hand; their cost folds into service visits
 - **Insurance** - Household policies that cover several vehicles, with a standard coverage sheet per vehicle, per-vehicle shares, renewals and history
 - **Analytics** - Cost trends, rolling averages, projections, and PDF reports
-- **Document Management** - Store registration, insurance, and manuals with OCR
+- **Document Management** - Store registration, insurance papers and manuals
+- **Tolls & Financing** - Toll tags and transactions, and lease, loan and fee payments
 - **Notifications** - ntfy, Gotify, Pushover, Slack, Discord, Telegram, Matrix, or email
 - **Inbound Webhooks** - Log fuel, odometer readings, and completed reminders from scripts or automations
 - **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, UTVs, snowmobiles, boats, bicycles and e-bikes, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
-- **Languages & Currencies** - English, German, French, Polish, Brazilian Portuguese, Russian, Ukrainian; 16 currencies
+- **Languages & Currencies** - English, German, French, Italian, Malay, Polish, Brazilian Portuguese, Russian, Ukrainian; 17 currencies
 - **Units** - Imperial, metric, or a custom set with a separate unit for each of eleven quantities; each vehicle can also read its odometer in km or mi
 - **Self-Hosted** - Your data stays on your infrastructure
 
@@ -44,10 +46,12 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Service Visits](Service-Records) - Tracking maintenance history
 - [Parts & Supplies](Supplies) - Fluids, filters and parts on hand, and their real cost
 - [Insurance](Insurance) - One policy covering many vehicles, standard coverages, renewals, switching insurers, and policy history
+- [Tolls & Financing](Tolls-And-Financing) - Toll tags and transactions, and financing payments
 - [POI Finder](POI-Finder) - Discover nearby shops, EV charging, gas stations, and propane
 - [Fuel Tracking](Fuel-Tracking) - Monitoring fuel economy
 - [Engine Hours Tracking](Engine-Hours-Tracking) - Hour-metered equipment, ATVs, and generators
 - [Tires](Tires) - Tread and pressure readings, mount history, rotation and sets, wear projection, and low-tread reminders
+- [Brakes](Brakes) - Pad and rotor (or shoe and drum) measurements per corner, brake jobs, wear estimates, and low-brake reminders
 - [Analytics](Analytics) - Cost trends, projections, and reports
 - [LiveLink](LiveLink) - Real-time OBD2 telemetry with WiCAN or Torque Pro, plus GPS trips, MQTT sensors and propane tanks
 - [Fifth Wheels & RVs](Fifth-Wheels-And-RVs) - Specialized tracking for recreational vehicles

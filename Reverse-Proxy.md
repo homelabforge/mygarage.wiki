@@ -127,7 +127,7 @@ MyGarage believes `MYGARAGE_CLIENT_IP_HEADER` whenever a trusted proxy passes it
 - **Cloudflare proxied DNS (orange cloud) with no tunnel.** Your origin answers anyone who finds its IP, and a client that goes straight there sends its own `CF-Connecting-IP`. Use the header only with the origin restricted to [Cloudflare's IP ranges](https://www.cloudflare.com/ips/). Leaving it unset isn't a recipe on its own either: see [Cloudflare Proxied DNS, No Tunnel](#cloudflare-proxied-dns-no-tunnel).
 - **nginx.** nginx passes a client's own headers through wherever it doesn't set them, and a `location` with any `proxy_set_header` of its own inherits none from the `server` block. The [basic example](#basic-nginx-configuration) sets `X-Real-IP` only inside `location /`, so a second `location` that proxies to MyGarage would pass a client's own `X-Real-IP` straight through. Set the header in every `location` that proxies to MyGarage. The same goes for `X-Forwarded-For`: a `location` that doesn't set it hands MyGarage the client's own.
 
-A split-horizon setup has the same hole on the LAN: a LAN client that hits your proxy directly, past Cloudflare, can send its own `CF-Connecting-IP`. Strip the header at the proxy on that path, or accept that LAN clients can pick their own address.
+Cloudflare itself refuses any request that already carries `CF-Connecting-IP` (error 1000), so only a path that skips Cloudflare can choose it. A split-horizon setup has that hole on the LAN: a LAN client that hits your proxy directly, past Cloudflare, can send its own `CF-Connecting-IP`. Strip the header at the proxy on that path, or accept that LAN clients can pick their own address.
 
 Your proxy also has to set `X-Forwarded-Proto` and `X-Forwarded-Host` itself: MyGarage only decides whose to believe, and a trusted proxy that passes a client's own value through is believed.
 
@@ -168,14 +168,14 @@ HAProxy sends no `X-Forwarded-For` unless you ask for it. Use plain `option forw
 
 #### Cloudflare Tunnel, Straight to MyGarage
 
-Put `cloudflared` and MyGarage on one Docker network with no `ports:` on MyGarage, so the tunnel is the only way in. Cloudflare sets `CF-Connecting-IP` and `X-Forwarded-Proto` on every request:
+Put `cloudflared` and MyGarage on one Docker network with no `ports:` on MyGarage, so the tunnel is the only way in. Cloudflare sets `CF-Connecting-IP` (unless you turn on its **Remove visitor IP headers** Managed Transform, which strips it) and `X-Forwarded-Proto` on every request:
 
 ```bash
 MYGARAGE_TRUSTED_PROXIES=172.18.0.0/16   # cloudflared's network, or its address
 MYGARAGE_CLIENT_IP_HEADER=CF-Connecting-IP
 ```
 
-`X-Forwarded-For` alone works here too, since Cloudflare appends the client's address to the end of it. `cloudflared` only sets `X-Forwarded-Host` when the route has an HTTP Host Header (`httpHostHeader`); set that to your public hostname so a client's own `X-Forwarded-Host` doesn't get through.
+`X-Forwarded-For` alone works here too, since Cloudflare appends the client's address to the end of it. Cloudflare passes a client's own `X-Forwarded-Host` through. `cloudflared` only replaces it (with the hostname the visitor asked for) when the route has an HTTP Host Header (`httpHostHeader`); set that to your public hostname so a client's own `X-Forwarded-Host` doesn't get through.
 
 #### Cloudflare Tunnel to a Proxy
 
@@ -213,7 +213,7 @@ entryPoints:
         # ...plus every other range from https://www.cloudflare.com/ips-v4 and /ips-v6
 ```
 
-Either way, Cloudflare's ranges are shared by every Cloudflare account, and Cloudflare documents that a Worker can set the client address its own requests carry (`CF-Connecting-IP` follows the Worker's `x-real-ip`). So someone who points their own Cloudflare zone at your origin's IP can still choose the address MyGarage sees. Cloudflare's [origin protection guide](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/) rates an IP allow-list below a tunnel or Authenticated Origin Pulls with your own certificate. If that matters to you, use a tunnel.
+Either way, Cloudflare's ranges are shared by every Cloudflare account, and Cloudflare documents that a Worker can set the client address its own requests carry (`CF-Connecting-IP` follows the Worker's `x-real-ip`). So someone who points their own Cloudflare zone at your origin's IP can still choose the address MyGarage sees. Cloudflare's [origin protection guide](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/) rates an IP allow-list "moderately secure" and "vulnerable to IP spoofing", and a tunnel or Authenticated Origin Pulls "very secure". Its [headers reference](https://developers.cloudflare.com/fundamentals/reference/http-headers/) says that proving traffic came from your own zone takes a tunnel or Authenticated Origin Pulls with your own certificate. If that matters to you, use a tunnel.
 
 #### No Proxy
 

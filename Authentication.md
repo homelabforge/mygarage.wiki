@@ -12,7 +12,7 @@ MyGarage supports three authentication modes:
 |------|----------|----------------|------------------|
 | **None** | Local, testing, single-user behind firewall | ⚠️ Low | Easy |
 | **Local** | Single-user or family deployments, traditional login | ✅ High | Easy |
-| **OIDC** | Multi-user, enterprise SSO, centralized authentication | ✅ Very High | Medium |
+| **OIDC** | A household that already runs an identity provider (single sign-on) | ✅ Very High | Medium |
 
 ---
 
@@ -50,8 +50,8 @@ When running in `none` mode, MyGarage:
 After MyGarage is running, set the authentication mode in the web UI:
 
 1. Visit **Settings → System**
-2. In the **Authentication Mode** card, click **None**
-3. It saves automatically and takes effect immediately
+2. In the **Authentication Mode** card, click the **None** tab, then **Turn off sign-in**, and confirm
+3. It takes effect at once
 
 ---
 
@@ -78,10 +78,9 @@ After MyGarage is running, set the authentication mode in the web UI:
 
 **Via Web UI**:
 1. Visit **Settings → System**
-2. In the **Authentication Mode** card, click **Local**
-3. It saves automatically and takes effect immediately
-4. Reload the page: you'll see the sign-in page. Click **Register here** to
-   create the first account
+2. In the **Authentication Mode** card, click the **Local** tab, then **Switch to local sign-in**, and confirm
+3. It takes effect at once
+4. The sign-in page opens. Click **Register here** to create the first account
 
 **JWT Secret**: Auto-generated and saved to `/data/secret.key` on first startup. **Back up this file** — losing it invalidates all existing login sessions.
 
@@ -188,20 +187,20 @@ password and the new one twice.
 - Integrate with external identity providers
 - Centralized user management
 - Single Sign-On (SSO) across services
-- Enterprise-grade security
-- Supports: Authentik, Keycloak, Google, Azure AD, Okta, and any standards-compliant OIDC provider
+- Supports: Authentik, Keycloak, Rauthy, Auth0, Okta, Azure AD, Google Workspace, and any standards-compliant OIDC provider
 
 ### Supported OIDC Providers
 
-| Provider | Tested | Configuration Complexity |
-|----------|--------|--------------------------|
-| **Authentik** | ✅ Yes | Medium |
-| **Keycloak** | ✅ Yes | Medium |
-| **Google Workspace** | ✅ Yes | Easy |
-| **Azure AD (Entra ID)** | ✅ Yes | Medium |
-| **Okta** | ⚠️ Should work | Medium |
-| **Auth0** | ⚠️ Should work | Easy |
-| **Generic OIDC** | ✅ Yes | Varies |
+MyGarage is a standard OIDC client, so any provider that meets the requirements
+below works. These are the ones the in-app setup lists:
+
+- **Authentik**
+- **Keycloak**
+- **Rauthy**
+- **Auth0**
+- **Okta**
+- **Azure AD (Entra ID)**
+- **Google Workspace**
 
 ### OIDC Requirements
 
@@ -226,17 +225,18 @@ When this check blocks the issuer, **Test Connection** says so and names `MYGARA
 
 **Via Web UI**:
 1. Visit **Settings → System**
-2. In the **Authentication Mode** card, click **OIDC**, then **Configure OIDC**
-3. Configure OIDC settings:
+2. In the **Authentication Mode** card, click the **OIDC** tab, then **Configure OIDC**
+3. Fill in the fields:
    - **Provider Name** - Display name (e.g., "Authentik")
    - **Issuer URL** - Your OIDC provider's issuer endpoint
    - **Client ID** - From your identity provider
    - **Client Secret** - From your identity provider
-   - **Callback URL** - Read-only; **Copy** it into your provider's redirect URIs
+   - **Callback URL** - Leave blank to build it from each request, or enter your public URL behind a reverse proxy. **Copy** it into your provider's redirect URIs.
    - **Scopes** - Required scopes (default: `openid profile email`)
 4. Click **"Test Connection"** to check MyGarage can reach the provider
-5. Changes save automatically and take effect immediately
-6. Visit the web interface → click **"Sign in with <Provider Name>"**
+5. Click **Save**
+6. Back on the Authentication Mode card, click **Switch to SSO** and confirm. It takes effect at once
+7. Visit the web interface → click **"Sign in with <Provider Name>"**
 
 ### Configuration Examples
 
@@ -426,7 +426,7 @@ says single sign-on didn't work, and `docker logs mygarage` has the cause.
 
 **Cause**: Client secret incorrect or expired
 
-**Fix**: Regenerate the secret in your provider and paste it into **Settings → System → Configure OIDC** (it saves automatically).
+**Fix**: Regenerate the secret in your provider, paste it into **Settings → System → Configure OIDC**, and click **Save**.
 
 #### "OIDC claims missing email" Error
 
@@ -444,16 +444,20 @@ says single sign-on didn't work, and `docker logs mygarage` has the cause.
 ### From None → Local
 
 1. Visit **Settings → System**
-2. In the **Authentication Mode** card, click **Local** (saves automatically)
-3. Reload, then click **Register here** on the sign-in page to create the first user
+2. In the **Authentication Mode** card, click the **Local** tab, then **Switch to local sign-in**, and confirm. It takes effect at once
+3. On the sign-in page that opens, click **Register here** to create the first user
 
 ### From None → OIDC
 
 1. Configure OIDC provider (create client - see examples above)
 2. Visit **Settings → System**
-3. In the **Authentication Mode** card, click **OIDC**, then **Configure OIDC**
-4. Configure OIDC settings (provider, client ID, secret, etc.); they save automatically
-5. Visit web interface → Click **"Sign in with <Provider Name>"**
+3. In the **Authentication Mode** card, click the **OIDC** tab, then **Configure OIDC**
+4. Configure OIDC settings (provider, client ID, secret, etc.), click **Test Connection**, then **Save**
+5. Back on the Authentication Mode card, click **Switch to SSO** and confirm. It takes effect at once
+6. Visit web interface → Click **"Sign in with <Provider Name>"**
+
+If SSO sign-in fails and nobody has an account yet, click **Register here** on
+the sign-in page instead. The first account becomes the admin.
 
 ### From Local → OIDC
 
@@ -537,19 +541,12 @@ Behind a reverse proxy, "per IP" only means per client with `MYGARAGE_TRUSTED_PR
 - **Vehicles**: Shared (all family members see all vehicles)
 - **Setup**: Each family member has own account, all vehicles shared
 
-### Small Business Garage
+### Household With SSO
 
-- **Mode**: Local or OIDC authentication
-- **Users**: 5-20 employees
-- **Vehicles**: Each driver sees the vehicles they own or that are shared with them
-- **Setup**: Admin transfers or shares each vehicle to its driver
-
-### Enterprise SSO
-
-- **Mode**: OIDC with Okta/Azure AD
-- **Users**: 50+ employees
+- **Mode**: OIDC, with the identity provider you already run (Authentik, Rauthy and so on)
+- **Users**: everyone in the household signs in through it
 - **Vehicles**: Admins see all, users see their own and shared vehicles
-- **Setup**: An OIDC admin group grants the admin role
+- **Setup**: An OIDC admin group makes its members admins when their accounts are created
 
 ---
 

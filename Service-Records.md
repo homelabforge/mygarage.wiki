@@ -175,6 +175,27 @@ Since v3.5.0 a reminder can repeat. The model has three parts:
   rate is shown separately and moves as you drive; the calendar threshold does
   not.
 
+A reminder you make by hand, with no service behind it, counts from the
+odometer and hours on file when you create it, shown as **Counting from**.
+
+### Overdue and due soon
+
+Each pending reminder has a status, and the list shows its progress as a bar
+with what's left: "1,200 mi left", "14 hr over", "3 days overdue".
+
+- **Overdue** (red) - the due date has come, or the odometer or hour meter has
+  reached the target.
+- **Due soon** (amber) - it is expected within 30 days. The expected date is
+  the due date or, when sooner, the day your average use over the last 90 days
+  reaches the target ("At your current usage rate you reach the target
+  around ..."). A distance or hours reminder with too little history to project
+  is due soon once it is 90% of the way to its target.
+- Otherwise it is on track. A snoozed reminder shows as snoozed.
+
+Overdue reminders come first, then due soon, then on track, each soonest first.
+Vehicle cards and the dashboard use the same status for their badges. The
+notification bell lists reminders that are overdue or expected within 14 days.
+
 ### Completing a reminder
 
 **Mark done** asks for the completion date and reading and records the work as

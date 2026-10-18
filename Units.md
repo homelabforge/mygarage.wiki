@@ -131,16 +131,15 @@ round-trip through the edit form cannot drift.
 
 Units follow you into the web app, PDF reports, notifications, and CSV exports.
 
-Four places deliberately do not follow them:
+Three places deliberately do not follow them:
 
 - **Inbound webhooks** expect metric (kilometres, litres, kWh), because a script
   posting data has no user whose preference it could read.
-- **The homepage widget API** reports the odometer in miles for every key.
-- **LiveLink session distance** is shown as a plain number marked
-  `(unknown unit)`. The device reports the figure without saying whether it means
-  miles or kilometres, so naming one would be a guess.
-- **Low-tread reminder notes and LiveLink threshold alerts** still use
-  millimetres, kilometres, and whatever unit the device sent.
+- **The homepage widget API** has no user either: the `v2` endpoints return both
+  unit systems (`odometer_km` beside `odometer` in miles) and your tile picks
+  one; the original `v1` endpoints return miles only. See
+  [Homepage Integration](Homepage-Integration).
+- **LiveLink threshold alerts** use the unit the device sent for that reading.
 
 ---
 

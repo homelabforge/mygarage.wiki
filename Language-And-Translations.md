@@ -4,19 +4,21 @@ MyGarage supports multiple display languages. You can switch languages from **Qu
 
 ## Supported Languages
 
-| Language | Code | Status |
-|----------|------|--------|
-| English | en | Complete (default) |
-| German | de | 85% |
-| French | fr | 84% |
-| Polish | pl | 42% |
-| Brazilian Portuguese | pt-BR | 42% |
-| Russian | ru | 42% |
-| Ukrainian | uk | 42% |
+| Language | Code |
+|----------|------|
+| English | en (default) |
+| German | de |
+| French | fr |
+| Italian | it |
+| Malay | ms |
+| Polish | pl |
+| Brazilian Portuguese | pt-BR |
+| Russian | ru |
+| Ukrainian | uk |
 
-*Snapshot as of the custom-units release. The always-current figures live in
-[TRANSLATIONS.md](https://github.com/homelabforge/mygarage/blob/main/TRANSLATIONS.md),
-which is generated from the locale files.*
+How complete each translation is changes with every release. The current figures
+live in [TRANSLATIONS.md](https://github.com/homelabforge/mygarage/blob/main/TRANSLATIONS.md),
+which is generated from the locale files.
 
 Anything not yet translated falls back to English, so a partly translated
 language is always usable — you'll just see some English mixed in.
@@ -26,11 +28,12 @@ English source (`VIN`, `Diesel`, `{{size}} MB`) is counted as untranslated, so n
 language will ever read 100%. Judge a language by how much English you actually
 see rather than by the number.
 
-Every figure above drifts downward as features ship, because a new English string
-is untranslated in every language the moment it lands and nothing back-fills it.
-German and French are the closest to current. Polish, Portuguese, Russian and
-Ukrainian each came from a single contribution round and have not been topped up
-since, so more than half of their UI now renders in English.
+Every figure drifts downward as features ship, because a new English string is
+untranslated in every language the moment it lands and nothing back-fills it.
+Italian and Malay are the most complete, then German and French. Polish,
+Portuguese, Russian and Ukrainian each came from a single contribution round and
+have not been topped up since, so more than half of their UI now renders in
+English.
 [Contributions very welcome](#contributing-translations).
 
 ## Changing Your Language
@@ -48,7 +51,7 @@ Independent of language, you can set your preferred currency for displaying cost
 
 1. Open **Quick settings** (the gear icon)
 2. Find the **Currency** dropdown
-3. Select from 16 supported currencies (USD, EUR, GBP, PLN, UAH, and more)
+3. Select from 17 supported currencies (USD, EUR, GBP, PLN, UAH, MYR, and more)
 4. Click **Change Currency** to confirm
 
 Currency only changes how values are displayed -- it does not convert existing amounts.

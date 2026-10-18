@@ -18,9 +18,11 @@ Yes! MyGarage is 100% free and open-source under the MIT License. You can use it
 
 No. If you can run Docker containers, you can use MyGarage. The Quick Start guide gets you running in under 5 minutes.
 
-### Can I use MyGarage for a commercial fleet?
+### Can I use MyGarage for a business or fleet?
 
-Yes. The MIT License allows commercial use. MyGarage scales to support dozens of vehicles and users.
+The MIT License allows any use, but MyGarage is built for households: the
+vehicles you and your family own and maintain yourselves. It has no fleet, shop
+or customer features, such as invoicing, labor billing or purchase orders.
 
 ### Is my data safe and private?
 
@@ -95,7 +97,7 @@ By default, MyGarage starts with authentication disabled for easy initial setup.
 
 ### How do I enable authentication?
 
-See the [Authentication Guide](Authentication). TL;DR: open **Settings → System → Authentication** and switch to **Local** (username/password) or **OIDC**. The change takes effect immediately — no restart or environment variables. In Local mode, register the first account from the login screen.
+See the [Authentication Guide](Authentication). TL;DR: open **Settings → System**. In the **Authentication Mode** card, click the **Local** tab, then **Switch to local sign-in**, and confirm. For SSO, click the **OIDC** tab, then **Configure OIDC**, fill it in and **Save**, then **Switch to SSO** and confirm. The change takes effect at once, with no restart or environment variables. In Local mode, register the first account from the sign-in page.
 
 ### I forgot my password. How do I reset it?
 
@@ -313,13 +315,13 @@ See [Database Configuration](Database-Configuration) for details.
 
 ### Can I migrate from SQLite to PostgreSQL later?
 
-Yes! See [Database Configuration - Migration](Database-Configuration.md#migrating-from-sqlite-to-postgresql).
-
-TL;DR: Export data as JSON, switch database, import JSON.
+Not with a built-in tool. A full restore from the app only runs on SQLite,
+into SQLite, and a vehicle's JSON export carries only some of its records. See
+[Database Configuration - Migration](Database-Configuration.md#migrating-from-sqlite-to-postgresql).
 
 ### How do I backup my data?
 
-Easiest: **Settings → Backup & Restore** (works for both databases; SQLite backups use the Online Backup API, so they're safe while the app is running). A full restore from there finishes when MyGarage restarts: see [Restore SQLite](Database-Configuration.md#restore-sqlite).
+Easiest: **Settings → Backup & Restore**. Backups work on both databases (SQLite backups use the Online Backup API, so they're safe while the app is running); a full restore from there works on SQLite only. A full restore from there finishes when MyGarage restarts: see [Restore SQLite](Database-Configuration.md#restore-sqlite).
 
 Manual:
 ```bash
@@ -425,14 +427,18 @@ See [Reverse Proxy Configuration](Reverse-Proxy.md#troubleshooting).
 
 See [Fuel Tracking](Fuel-Tracking.md#understanding-mpg-calculations).
 
-### OCR not extracting text from documents
+### An import doesn't read my document
 
-**Cause**: Low-quality scan or unsupported language
+OCR only fills in a form from an upload: **Import from PDF** on an insurance
+policy, **Upload Window Sticker** on a vehicle, and, if you turn on the LLM
+receipt parser in **Settings → Integrations**, **Parse receipt** on a fuel entry. Stored documents are never read or indexed.
+
+**Cause**: Low-quality scan, handwriting, or a language other than English
 
 **Fix**:
 - Re-scan at 300 DPI or higher
 - Ensure document is well-lit, flat, and in focus
-- OCR works best on typed documents (not handwritten)
+- OCR reads typed English text, not handwriting
 
 See [Documents - OCR](Documents.md#ocr).
 
@@ -600,10 +606,6 @@ Yes, the [HomelabForge Discord](https://discord.gg/YG2vV32NBg). [GitHub Discussi
 ---
 
 ## Future Features
-
-### Will MyGarage support mobile apps (iOS/Android)?
-
-It's on the roadmap! For now, use the mobile-optimized web interface.
 
 ### Does MyGarage support OBD-II integration?
 

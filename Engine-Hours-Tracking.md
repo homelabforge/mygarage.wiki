@@ -39,6 +39,8 @@ sets of readings, showing you both tabs.
 
 A dual-tracking vehicle sees both tabs and both sets of figures.
 
+Tires on an hours vehicle track the hour meter too (see [Tires](Tires)).
+
 ## Recording Hour Readings
 
 1. Go to the vehicle detail page

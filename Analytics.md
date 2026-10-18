@@ -16,7 +16,8 @@ From a vehicle's detail page, click **Analytics** to open **Analytics & Reports*
 
 Total spend on the vehicle, how many months it covers, the monthly average, and
 the record count behind it. This is the honest answer to "what does this thing
-actually cost me?"
+actually cost me?" Financing payments are shown beside it, not in it (see
+[Tolls & Financing](Tolls-And-Financing#in-analytics)).
 
 ### Spending Trends and Rolling Averages
 
@@ -74,6 +75,11 @@ Added in v3.3.0.
   need two readings that each carry a tread depth and an odometer, so this says
   what is actually missing instead of leaving the panel blank.
 
+On an hours vehicle, one that tracks engine hours and not distance, **Projected
+life** shows the hours left, the figure is **Hours on tire**, and the readiness
+block's counts and prompts use the hour meter in place of the odometer (see
+[Tires](Tires#hour-metered-vehicles)).
+
 This section is on the Analytics page only. The PDF report and the garage export
 do not include it yet.
 
@@ -92,7 +98,8 @@ resale, warranty claims, or handing a vehicle's history to a buyer.
 ### Garage Cost Summary
 
 Totals across the garage: **Garage Value** (purchase prices), **Maintenance**,
-**Fuel**, **DEF**, **Insurance** and **Taxes**.
+**Fuel**, **DEF**, **Insurance** and **Taxes**, plus **Financing** once
+financing across the garage totals more than zero.
 
 ### Cost Breakdown by Category
 

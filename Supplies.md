@@ -26,12 +26,16 @@ the oil really cost you, not at nothing.
 1. Go to **Supplies** in the top navigation
 2. Click **Add Supply**
 3. Fill in:
-   - **Name** (required) — e.g. "5W-30 Full Synthetic"
-   - **Unit Type** — **Volume** (litres/quarts) or **Count** (filters, wipers, plugs)
-   - **Part Number** and **Category** (optional)
-   - **Barcode** (optional) — scan the UPC, EAN or QR off the packaging with
+   - **Name** (required) - e.g. "5W-30 Full Synthetic"
+   - **Unit Type** - **Volume** (oil, coolant) or **Count** (filters, wipers, plugs)
+   - **Unit** (volume only) - millilitres, litres, or fluid ounces, quarts or
+     gallons (US or UK, following your gallon setting). The supply is shown in
+     this unit everywhere. Changing it later doesn't change the amount on hand.
+   - **Part Number** and **Category** (optional). Category suggests the ones you
+     already use, and you can type a new one
+   - **Barcode** (optional) - scan the UPC, EAN or QR off the packaging with
      your device camera, or type it in
-   - **Vehicle** — tie it to one vehicle, or leave it shared across all of them
+   - **Vehicle** - tie it to one vehicle, or leave it shared across all of them
 4. Click **Create**
 
 > **Unit type is permanent.** It can't be changed after the supply is created,
@@ -40,10 +44,23 @@ the oil really cost you, not at nothing.
 
 Supplies are shared across the household — the catalog is not per-user.
 
+## Finding Supplies
+
+Above the list:
+
+- **Search supplies...** matches the name, part number, barcode, category and notes
+- Filter by category (**All categories**), by vehicle (**All vehicles**,
+  **Shared** or one vehicle) and **Out of stock**
+- **Sort** by name, **Lowest stock first** or category; **Group** by category or
+  vehicle; switch between **Grid view** and **List view**. Your browser remembers
+  these.
+
+A supply with nothing left carries an **Out of stock** chip.
+
 ## Recording Purchases
 
-Add a purchase whenever you buy stock: click **View history** on the supply,
-then **Log Purchase**, and enter the **date**, the **quantity**, and the
+Add a purchase whenever you buy stock: click **Log Purchase** on the supply's
+card (or **View history**, then **Log Purchase**), and enter the **date**, the **quantity**, and the
 **total cost** you paid. Optionally record the supplier, a part number and a
 receipt.
 
@@ -89,7 +106,7 @@ supply with any purchases or usage is archived instead.
 
 Stock doesn't only leave through service visits — bottles get spilled, topped
 off between changes, or lent to a neighbour. An **adjustment** (**Log
-Adjustment** in the supply's history) records stock going out without tying it
+Adjustment** on the card or in the supply's history) records stock going out without tying it
 to a service visit, so On Hand stays honest.
 
 Adjustments only take stock *out*. To correct an On Hand figure that is too low,
@@ -97,8 +114,9 @@ add the purchase you missed rather than adjusting upward.
 
 ## Tips
 
-- **Volume supplies are stored in litres internally** and displayed in your
-  preferred units, like everything else in MyGarage.
+- **Volume supplies are stored in litres internally** and shown in the supply's
+  own **Unit**. Small amounts keep their decimals: 3 mL of a litre supply reads
+  0.003 L, not 0.00.
 - **Share, don't duplicate.** A supply left unassigned to a vehicle can be
   consumed by any of them — you don't need one "5W-30" per car.
 - **Enter purchases as you buy**, not when you use them. The average unit cost is

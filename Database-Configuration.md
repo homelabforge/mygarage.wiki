@@ -11,7 +11,7 @@ MyGarage supports two database backends:
 | Database | Use Case | Performance | Setup Complexity | Multi-User Support |
 |----------|----------|-------------|------------------|-------------------|
 | **SQLite** | Single-user, homelab, <1000 records | Good | ✅ Zero config | ⚠️ Limited |
-| **PostgreSQL** | Multi-user, enterprise, >1000 records | Excellent | ⚠️ Requires setup | ✅ Full |
+| **PostgreSQL** | Several users writing at once, or you already run PostgreSQL | Excellent | ⚠️ Requires setup | ✅ Full |
 
 ---
 
@@ -65,7 +65,6 @@ volumes:
 - 10+ concurrent users
 - Large garage (50+ vehicles)
 - High traffic (thousands of requests/day)
-- Enterprise deployments
 
 ---
 
@@ -74,17 +73,13 @@ volumes:
 ### Overview
 
 - **Client-server database** - Separate database container/server
-- **Highly scalable** - Supports thousands of concurrent users
-- **Advanced features** - Full-text search, JSON indexing, connection pooling
-- **Best for**: Multi-user deployments, large garages, production environments
+- **Best for**: several people writing at once, large garages, or a PostgreSQL server you already run and back up
 
 ### PostgreSQL Advantages
 
-✅ **Concurrent access** - Hundreds of simultaneous users
-✅ **Performance** - Optimized for large datasets
+✅ **Concurrent access** - Many writers at once without lock waits
 ✅ **Reliability** - ACID compliance, data integrity
-✅ **Scalability** - Handles millions of records
-✅ **Advanced features** - Full-text search, indexes, query optimization
+✅ **Tooling** - Your existing `pg_dump`, replication and monitoring
 
 ### PostgreSQL Setup
 

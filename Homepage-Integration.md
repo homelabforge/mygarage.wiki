@@ -23,7 +23,7 @@ Keys start with `mgwk_`. If a key ever leaks, revoke it from the same panel — 
 
 All endpoints require the `X-API-Key: mgwk_...` header and are rate-limited to 60 requests/minute per key.
 
-> **Use the `v2` endpoints.** As of **v2.30.0**, `/api/v2/widget/*` returns **both metric and imperial** units per vehicle, so you can display either. The legacy `/api/widget/*` endpoints (imperial-only) still work for backward compatibility but may be retired in a future release — v2 is a strict superset, so moving a tile over is just a URL change.
+> **Use the `v2` endpoints.** As of **v2.30.0**, `/api/v2/widget/*` returns **both metric and imperial** units per vehicle, so you can display either. The original `/api/widget/*` endpoints (imperial-only) stay, so existing tiles keep working. v2 is a strict superset, so moving a tile over is just a URL change.
 
 | Endpoint | Returns |
 |---|---|

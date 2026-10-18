@@ -202,18 +202,7 @@ sudo systemctl start mygarage
 
 ## Unraid Installation
 
-### Using Community Applications
-
-1. Open Unraid web interface
-2. Go to **Apps** tab
-3. Search for "MyGarage"
-4. Click **Install**
-5. Configure:
-   - **Port**: 8686 (or your preferred port)
-   - **Data Path**: `/mnt/user/appdata/mygarage`
-6. Click **Apply**
-
-### Manual Docker Installation
+There is no Community Applications template for MyGarage. Add the container by hand:
 
 1. Go to **Docker** tab
 2. Click **Add Container**
