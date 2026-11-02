@@ -291,9 +291,11 @@ rule above. It needs the background scheduler enabled.
 
 ## Backups and Exports
 
-Brake data is part of the full backup in **Settings → Backup & Restore**. It
-isn't in the vehicle's JSON or CSV exports, the PDF reports, or the Analytics
-page.
+Brake data is part of the full backup in **Settings → Backup & Restore** and of
+the vehicle's JSON export: the axle setup, jobs and measurements. A JSON import
+brings brakes into a vehicle only when it has no brake data yet, and raises any
+brake reminder the restored measurements call for. Brakes aren't in the CSV
+exports, the PDF reports, or the Analytics page.
 
 ---
 

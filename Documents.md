@@ -13,7 +13,7 @@ Each document is attached to a vehicle and has:
 - **Description** (optional)
 - The uploaded **file**
 
-Supported files: PDF, images (JPG, PNG), and common office/text formats (DOC, DOCX, XLS, XLSX, TXT, CSV), up to 25MB. MyGarage also records the file name, size, and upload date.
+Supported files: PDF, images (JPG, PNG), and common office/text formats (DOC, DOCX, XLS, XLSX, TXT, CSV), up to 25 MB by default. MyGarage also records the file name, size, and upload date.
 
 There are no tags, folders, expiration dates, reminders, or version history on documents.
 
@@ -61,7 +61,7 @@ With local or OIDC authentication:
 
 ### Document won't upload
 
-- The file type is not allowed, or the file is too large
+- The file type is not allowed, or the file is too large. **Settings → File Management** lists the allowed types and the size cap (25 MB by default, set by `MYGARAGE_MAX_DOCUMENT_SIZE_MB`)
 - You need write access to the vehicle
 
 ### Can't find a document

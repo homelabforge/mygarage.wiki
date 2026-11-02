@@ -6,6 +6,8 @@ Comprehensive installation guide for MyGarage covering Docker Compose, Docker Ru
 
 - [Docker Compose (Recommended)](#docker-compose-recommended)
   - [Time Zone](#time-zone)
+  - [Running as a Different User](#running-as-a-different-user)
+  - [Upload Limits](#upload-limits)
 - [Docker Run](#docker-run)
 - [Bare Metal Installation](#bare-metal-installation)
 - [Unraid Installation](#unraid-installation)
@@ -43,7 +45,28 @@ sudo chown -R 1000:1000 ./data
 docker-compose up -d
 ```
 
-> **Note:** The container runs as a non-root user (UID 1000). The data directory must be owned by UID 1000 or the application will fail with permission errors. See [Troubleshooting - Permission Denied](Troubleshooting#permission-denied-errors) for details.
+> **Note:** The container runs as a non-root user, UID 1000 by default. The data directory must be owned by whichever UID the container runs as, or the application will fail with permission errors. See [Troubleshooting - Permission Denied](Troubleshooting#permission-denied-errors) for details.
+
+### Running as a Different User
+
+If UID 1000 is taken on your host, or you want MyGarage under its own account, set `user:` to that account's UID and GID:
+
+```yaml
+services:
+  mygarage:
+    image: ghcr.io/homelabforge/mygarage:latest
+    user: "1001:1001"
+    volumes:
+      - ./data:/data
+```
+
+Then give that account the data directory:
+
+```bash
+sudo chown -R 1001:1001 ./data
+```
+
+MyGarage only writes to `/data` and `/tmp`, so any UID works as long as it owns `./data`. The account doesn't need to exist inside the container. If you're moving an existing install from another host, the copied files keep their old owner, so run the `chown` after copying. With `docker run`, use `--user 1001:1001`.
 
 ### With PostgreSQL
 
@@ -97,12 +120,26 @@ every "today" for households west of Greenwich during the evening. Log
 timestamps always stay in UTC. Scheduled jobs compute their *dates* in the
 household zone, but their *trigger times* follow the container's zone.
 
+### Upload Limits
+
+Upload size caps are set in the environment, not in Settings:
+
+| Variable | Default | Applies to |
+|----------|---------|------------|
+| `MYGARAGE_MAX_UPLOAD_SIZE_MB` | `10` | Photos, attachments and receipt photos |
+| `MYGARAGE_MAX_DOCUMENT_SIZE_MB` | `25` | Documents |
+
+Change them and restart MyGarage. **Settings → File Management** shows the limits in force, read-only: the size cap and allowed file types for photos, attachments and documents, and the storage directories.
+
+A window sticker upload is capped at 10 MB whatever these say.
+
 ## Docker Run
 
 For quick testing or simple deployments:
 
 ```bash
-# Pre-create the data directory with correct ownership (container runs as UID 1000)
+# Pre-create the data directory with correct ownership (container runs as UID 1000;
+# to use another UID, add --user UID:GID and chown to that instead)
 mkdir -p ./data
 sudo chown -R 1000:1000 ./data
 
@@ -348,15 +385,16 @@ docker run -d \
 
 | Job | Schedule | Description |
 |-----|----------|-------------|
-| Reminder notifications | Daily 8 AM UTC | Checks vehicle reminders and sends due/overdue alerts |
+| Reminder notifications | Daily 8 AM UTC | Sends a heads-up when a reminder turns due soon, then a daily nag while it's overdue |
 | Document expiration | Daily 9 AM UTC | Checks insurance and warranty expiration dates |
 | Odometer milestones | Daily 10 AM UTC | Sends odometer milestone notifications |
 | DEF low level | Daily 11 AM UTC | Alerts when a diesel vehicle's DEF drops below the configured threshold |
-| NHTSA recall check | Sunday 2 AM UTC | Auto-checks for new vehicle recalls |
+| Recall check | Daily 2 AM UTC | Checks active vehicles for new recalls (NHTSA, and RappelConso for vehicles registered in France) once the **Recall Check Interval** (Settings → Integrations) has passed. NHTSA is skipped while NHTSA or automatic recall checking is off |
 | API limit resets | Daily/Monthly midnight UTC | Resets usage counters for rate-limited APIs |
 
 Times are for a container running in UTC. With `TZ` set, jobs trigger at these
-times in that zone (see [Time Zone](#time-zone)).
+times in that zone (see [Time Zone](#time-zone)), except the recall check,
+which always runs at 2 AM UTC.
 
 ### Important Notes
 

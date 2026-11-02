@@ -176,6 +176,15 @@ GRANT ALL PRIVILEGES ON DATABASE mygarage TO mygarage;
 \q
 ```
 
+#### Server Timezone
+
+From 3.10.0, MyGarage pins every PostgreSQL session to UTC, so the server's own timezone (a `TZ` on its container, or `timezone` in `postgresql.conf`) no longer matters. Times show in your household's timezone in the app.
+
+Before 3.10.0, a server that wasn't on UTC stored the times the database stamps itself, like most created and updated times, in its own zone. On the first start of 3.10.0, migration 134 converts those stored times to UTC once. Seven columns the app also writes itself (such as users' and vehicles' updated times) are left as they are, since old rows there can't be told apart. A server already on UTC has nothing to convert.
+
+- **Back up first.** Migrations 134 and 135 are FATAL: if either fails, MyGarage refuses to start. On PostgreSQL, any migration that fails before 134 has run also stops startup.
+- **`PGTZ` or `PGOPTIONS` in MyGarage's environment:** if the session zone came from MyGarage's side, 134 converts nothing, logs a warning naming the zone, and doesn't run again. Times from before the upgrade stay in that zone. To have them converted, restore the backup, take the zone setting out of MyGarage's environment, and start 3.10.0 again.
+
 ---
 
 ## Migrating from SQLite to PostgreSQL
@@ -300,6 +309,16 @@ find "$BACKUP_DIR" -name "mygarage-*.sql.gz" -mtime +30 -delete
 ```bash
 0 2 * * * /path/to/backup-postgres.sh
 ```
+
+### Backups and secret settings
+
+Secret settings (SSO client secret, notification tokens, API keys and the like) are stored encrypted, and every backup carries them encrypted: the settings backup (version 2.1), the full backup, and the `mygarage.db` copies and `pg_dump`s above. None of them holds the key, `settings.key`, or the login key, `secret.key`. Back those up separately; see [Authentication - Settings Encryption Key](Authentication.md#settings-encryption-key).
+
+- **Restoring on a new host:** copy `settings.key` over first. Without it, a full restore brings every secret back unreadable, and Settings names them so you can re-enter them. Expect one sign-in, since `secret.key` doesn't travel either.
+- **Settings restore:** a secret that no configured key opens is skipped. It keeps its current value, and the restore's warning names it. A secret under an older key still in the keyring is re-encrypted under the current one. An older settings backup (version 2.0) holds secrets in plaintext; the restore encrypts them.
+- **Refused backups:** while a secret is still stored unencrypted and no key can encrypt it, creating or restoring a backup answers 503 and writes nothing. The Backup tab shows the fix: set `MYGARAGE_SETTINGS_KEY`, or make the data directory writable.
+
+**Old plaintext inside the database files.** Copies of the old values can survive the upgrade: in SQLite's free space until a `VACUUM` (see [SQLite Maintenance](#sqlite-maintenance); run it once if the file may leave the host), and in PostgreSQL's files and WAL until they're reused (`pg_dump` doesn't carry them). Delete database copies taken before the upgrade, or keep them as safely as the live data.
 
 ---
 
@@ -545,7 +564,7 @@ host    mygarage    mygarage    172.20.0.0/16    md5
 
 ### "Database is locked" (SQLite)
 
-WAL mode and a 30-second `busy_timeout` are enabled automatically (v2.30), so this should not occur under normal use. If it does, the data volume is likely on a network filesystem (NFS/SMB) that doesn't support SQLite locking, or the disk is full — use local storage and check `df -h`.
+WAL mode and a 30-second `busy_timeout` are enabled automatically (v2.30), so this should not occur under normal use. If it does, the data volume is likely on a network filesystem (NFS/SMB) that doesn't support SQLite locking, or the disk is full. Use local storage and check `df -h`.
 
 ### "Connection refused" (PostgreSQL)
 

@@ -97,9 +97,9 @@ resale, warranty claims, or handing a vehicle's history to a buyer.
 
 ### Garage Cost Summary
 
-Totals across the garage: **Garage Value** (purchase prices), **Maintenance**,
-**Fuel**, **DEF**, **Insurance** and **Taxes**, plus **Financing** once
-financing across the garage totals more than zero.
+Totals across the garage: **Garage Value** (purchase prices), **Maintenance**
+and **Fuel** always show. **DEF**, **Insurance**, **Taxes** and **Financing**
+show once they total more than zero across the garage.
 
 ### Cost Breakdown by Category
 
@@ -116,6 +116,11 @@ more maintenance may still be cheaper overall than a newer one with payments.
 
 Household spend over time across all vehicles, so seasonal patterns (winter
 tires, holiday driving, registration renewals) become visible.
+
+It covers the last 12 calendar months, ending this month. A month with nothing
+in it shows as zero instead of dropping out. A record dated in a future month
+counts in the totals but stays off the chart until that month arrives; one dated
+later this month already shows in this month's bar.
 
 ### Vehicle Cost Comparison Table
 

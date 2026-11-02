@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
 ```
 
-> **Note:** The container runs as UID 1000. If `./data` is owned by root, fix it first: `sudo chown -R 1000:1000 ./data`.
+> **Note:** The container runs as UID 1000 by default. If `./data` is owned by root, fix it first: `sudo chown -R 1000:1000 ./data`. To run as a different UID, see [Running as a Different User](Installation#running-as-a-different-user).
 
 ### 2. Start MyGarage
 
@@ -82,6 +82,7 @@ After accessing MyGarage for the first time:
 2. **Add Your First Vehicle**
    - Click "Add Vehicle"
    - Enter the VIN and decode it (auto-fills details), or type the details yourself
+   - No VIN (a tractor, mower or generator)? Use the **No VIN** tab
    - Upload a photo (optional)
 
 3. **Add a Service Visit** (optional)

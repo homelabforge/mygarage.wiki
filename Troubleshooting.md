@@ -61,14 +61,16 @@ sudo lsof -i :8686
 
 **Error**: `Permission denied: '/data/mygarage.db'`
 
-**Fix**:
+**Fix**: give `./data` to the UID the container runs as. That's 1000 unless you set `user:` in your compose file.
 ```bash
-# Ensure data directory is writable
-chmod -R 755 ./data
-
-# Or change ownership to match container user (UID 1000)
+# Default
 sudo chown -R 1000:1000 ./data
+
+# Or match your user: setting, e.g. user: "1001:1001"
+sudo chown -R 1001:1001 ./data
 ```
+
+Data copied over from another host keeps its old owner, so this applies after a move too. See [Running as a Different User](Installation#running-as-a-different-user).
 
 #### Database Connection Error (PostgreSQL)
 
@@ -591,6 +593,8 @@ policy, **Upload Window Sticker** on a vehicle, and, if you turn on the LLM
 receipt parser in **Settings → Integrations**, **Parse receipt** on a fuel entry. It reads typed English text.
 Stored documents are never read or indexed (see [Documents](Documents#ocr)).
 
+A window sticker upload isn't scanned while **Enable OCR Processing** is off in **Settings → File Management**: the file is saved and the sticker's details are left as they are.
+
 ### OCR Not Extracting Text
 
 **Possible Causes**:
@@ -1026,26 +1030,9 @@ sudo ufw allow 1883/tcp
 - Unknown device IDs appear that you don't recognize
 - Devices with similar-but-wrong IDs to your actual device
 
-**Cause**: MQTT brokers retain messages. When MyGarage subscribes, it receives old retained messages from devices that previously published to the broker.
+**Cause**: MQTT brokers retain messages, and before v3.10.0 MyGarage created a device from an old retained message when it subscribed. Retained messages are ignored now (apart from a device's last-will `offline`), so they no longer create devices.
 
-**Solution**:
-
-```bash
-# Stop Mosquitto
-docker stop mosquitto
-
-# Remove persistence database
-docker run --rm -v /path/to/mosquitto/data:/data alpine rm /data/mosquitto.db
-
-# Start Mosquitto
-docker start mosquitto
-
-# Delete phantom devices from MyGarage
-# Go to Settings → Integrations, open the source's tab on the LiveLink card,
-# click its settings button and delete the phantom devices
-```
-
-**Prevention**: If switching WiCAN devices or testing different configurations, clear retained messages before connecting new devices.
+**Solution**: delete the phantom devices left by an earlier version. Go to Settings → Integrations, open the source's tab on the LiveLink card, click its settings button and delete them.
 
 ### Drive Sessions Not Recording
 
@@ -1082,7 +1069,7 @@ warning naming it.
 A drive ends when the vehicle has sat still for **Stop before a new drive**
 (default 15 minutes, in LiveLink settings), or when the device has sent nothing
 for 5 minutes. Movement that comes back inside the stop window carries on the
-same drive. So a fuel stop stays one drive and a longer stop becomes two:
+same drive, even after the engine was switched off. So a fuel stop stays one drive and a longer stop becomes two:
 raise **Stop before a new drive** if your stops get split, lower it if separate
 trips get merged. **Session Grace Period** (default 60 seconds) delays ending a
 drive after WiFi drops. See [LiveLink](LiveLink).
@@ -1162,16 +1149,15 @@ docker logs mygarage 2>&1 | grep -i "alert\|notif"
 
 **Error**: `permission denied: '/data/mygarage.db'`
 
-**Cause**: Data directory not writable by container user (UID 1000)
+**Cause**: Data directory not owned by the container user (UID 1000, or whatever `user:` is set to)
 
 **Solution**:
 ```bash
-# Change ownership
+# Change ownership to the container's UID:GID (1000:1000 by default)
 sudo chown -R 1000:1000 ./data
-
-# Or change permissions
-chmod -R 755 ./data
 ```
+
+Running as a different UID? See [Running as a Different User](Installation#running-as-a-different-user).
 
 ### Cannot Pull Docker Image
 
@@ -1209,7 +1195,7 @@ docker compose up -d
 
 Added in v3.3.0.
 
-`backend/tools/` ships in the runtime image and holds the scripts that repair
+The repo's `backend/tools/` ships in the runtime image as `/app/tools`, with the scripts that repair
 LiveLink data in place. Before v3.3.0 the directory was built and then discarded,
 so every one of these commands failed with `can't open file`.
 
@@ -1233,7 +1219,8 @@ MYGARAGE_MAINTENANCE_MODE=1
 | `backfill_livelink_odometer.py` | Rebuilds odometer records lost to the pre-v3.3.0 units bug, from telemetry already on disk |
 | `normalize_telemetry_odometer_units.py` | Converts stored odometer telemetry to canonical kilometres |
 | `fix_session_odometer_units.py` | Converts drive-session odometers recorded in the wrong unit |
-| `recompute_session_aggregates.py` | Recomputes each session's distance, speed and RPM from the telemetry inside its own window |
+| `recompute_session_aggregates.py` | Recomputes each session's distance, speed and RPM from the telemetry inside its own window. Since v3.10.0 a reading shared by two touching drives counts toward the earlier one only, so a rerun can change those drives' figures |
+| `repair_wican_odometer_unit.py` | Repairs one device's odometer read in the wrong unit (WiCAN `--to km` or `--to mi`; Torque `--key TORQUE_ODOMETER --to km`), on its own, not in the sequence below. Dry run until `--apply`; run after v3.10.0's first start. See [Odometer Integration](LiveLink#odometer-integration) |
 | `oidc_allow_relink.py` | Allows a one-time SSO relink for an account whose identity-provider account was re-created, for up to 30 minutes (`--minutes 0` cancels). Writes at once, with no dry run: `docker exec -w /app mygarage python tools/oidc_allow_relink.py --username X`. See [Relinking an SSO Account](Authentication#relinking-an-sso-account) |
 
 Run the four LiveLink tools in that order. The order matters: the backfill reads
@@ -1347,7 +1334,7 @@ rm -rf ./data
 
 # Recreate
 mkdir ./data
-sudo chown 1000:1000 ./data
+sudo chown 1000:1000 ./data  # or your user: UID:GID
 
 # Start fresh
 docker-compose up -d

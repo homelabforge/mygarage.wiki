@@ -131,7 +131,7 @@ round-trip through the edit form cannot drift.
 
 Units follow you into the web app, PDF reports, notifications, and CSV exports.
 
-Three places deliberately do not follow them:
+Two places deliberately do not follow them:
 
 - **Inbound webhooks** expect metric (kilometres, litres, kWh), because a script
   posting data has no user whose preference it could read.
@@ -139,7 +139,6 @@ Three places deliberately do not follow them:
   unit systems (`odometer_km` beside `odometer` in miles) and your tile picks
   one; the original `v1` endpoints return miles only. See
   [Homepage Integration](Homepage-Integration).
-- **LiveLink threshold alerts** use the unit the device sent for that reading.
 
 ---
 

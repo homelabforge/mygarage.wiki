@@ -292,7 +292,7 @@ Save frequently visited RV parks for quick access:
 
 ### Adding RV Parks to Address Book
 
-1. Go to **Address Book** in the top navigation (**Contacts** on a phone)
+1. Go to **Address Book** in the top navigation (**More** → **Contacts** on a phone)
 2. Click **Add Contact**
 3. Fill in details:
    - **Business Name** - RV park name

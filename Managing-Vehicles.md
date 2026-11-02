@@ -6,8 +6,9 @@ Complete guide to adding, editing, organizing, and managing vehicles in MyGarage
 
 ## Adding Vehicles
 
-Every vehicle needs its 17-character VIN. MyGarage can **decode** it to fill in
-the details, or you can type them yourself.
+A vehicle with a 17-character VIN can be **decoded** to fill in the details, or
+you can type them yourself. Equipment and older vehicles without a VIN go in
+under **No VIN** (Method 3).
 
 ### Method 1: VIN Decoding (Recommended)
 
@@ -72,6 +73,22 @@ For vehicles that don't decode or international vehicles:
    - Purchase Price
 5. Click **"Next"** through Photos and Review, then **"Create Vehicle"**
 
+### Method 3: No VIN
+
+*New in v3.10.0.*
+
+Tractors, mowers, generators, attachments, boats with a HIN and vehicles built before 1981 often have no 17-character VIN.
+
+1. Click **"Add Vehicle"**, then the **No VIN** tab
+2. Under **Identified by**, pick Serial number, HIN, Chassis number, Asset tag or No identifier, and enter it
+3. Carry on as in Method 2
+
+The Tractor, Mower, Generator, Small Engine, Attachment and Equipment types track hours by default. The **Small Engine & Tractor Service** and **Attachment Lubrication** reminder packs cover their usual maintenance.
+
+VIN decoding, NHTSA recalls and the window sticker need a VIN, so they're not available for these.
+
+**Added it with a made-up VIN?** Edit **Basic Information** and change **Identified by** to its real serial number. It doesn't work the other way: a vehicle added under No VIN can't be switched to a VIN.
+
 ---
 
 ## Adding Vehicle Photos
@@ -82,7 +99,7 @@ For vehicles that don't decode or international vehicles:
 2. Open **Media**, then **Photos**
 3. Click **"Upload Photo"** or drag-and-drop (one photo per upload)
 4. **Supported formats**: JPG, PNG, WEBP, HEIC
-5. **Max size**: 10MB
+5. **Max size**: 10 MB by default
 6. **Recommended size**: 1920×1080 or larger
 7. Optionally add a caption and tick **Set as main vehicle photo**
 8. Click **"Upload Photo"**
@@ -165,7 +182,7 @@ actions:
 - Usage tracking (distance, engine hours, or both)
 - **Odometer unit** - the unit this vehicle's odometer reads (see below)
 - Fuel type and DEF tracking
-- Window sticker upload
+- Window sticker upload (hidden while **Enable Window Sticker Upload** is off in **Settings → File Management**)
 - Torque Pro sources
 
 Click **Save Changes** when done.
@@ -173,7 +190,8 @@ Click **Save Changes** when done.
 **Note**: Editing core vehicle info (year, make, model) does not affect historical service records - they remain associated with the vehicle.
 
 **Note**: The VIN cannot be changed after a vehicle is created — it's the vehicle's
-permanent identifier. Add the vehicle again if you entered the wrong VIN.
+permanent identifier. Add the vehicle again if you entered the wrong VIN. A
+vehicle added without a VIN can't be switched to one later.
 
 ### Odometer Unit
 
@@ -308,11 +326,11 @@ Each note records when it was created and last edited.
 
 ## Vehicle Recall Lookup
 
-MyGarage automatically checks for open recalls (U.S. vehicles only):
+MyGarage checks for open recalls (NHTSA in the U.S., RappelConso in France):
 
 1. Go to vehicle detail page
 2. Open **Maintenance**, then **Recalls**
-3. Click **"Check NHTSA"** to look up recalls for the vehicle's year, make and model
+3. Click **"Check recalls"**
 4. Each recall shows:
    - **Affected component**
    - **Summary** - What's wrong
@@ -320,7 +338,17 @@ MyGarage automatically checks for open recalls (U.S. vehicles only):
    - **Remedy** - How to fix (usually free at dealer)
 5. Click **"Mark as resolved"** when repaired
 
-**Note**: Recall data only available for U.S. market vehicles in the NHTSA database.
+**Note**: A vehicle without a VIN is only checked by RappelConso, which matches on make and model. See [Country & Europe](Country-And-Europe#recalls-france).
+
+### Recall Settings
+
+**Settings → Integrations → NHTSA Recalls** controls the lookups:
+
+- **Enable NHTSA integration** - Off, NHTSA isn't asked: the Recalls tab says where to switch it on, and the scheduled check skips NHTSA
+- **Automatic recall checking** - Off, NHTSA is only asked when you click **Check recalls**
+- **Recall Check Interval** - Daily, Weekly (the default), Bi-Weekly, Monthly or Quarterly. The scheduled check runs daily at 2 AM UTC and checks your vehicles once the interval has passed since the last check (needs `SCHEDULER_ENABLED=true`, see [Background Scheduler](Installation.md#background-scheduler))
+
+If NHTSA fails to answer for any vehicle during a scheduled check (no connection, an error status, or a response that can't be read), the last check time stays put and the next day's run tries again.
 
 ---
 
@@ -328,12 +356,18 @@ MyGarage automatically checks for open recalls (U.S. vehicles only):
 
 Export individual vehicle data:
 
-- **JSON** - The **Export** button in the vehicle's actions downloads its
-  complete data (for backup or migration)
-- **PDF and CSV** - Open **Tracking**, then **Reports**. Pick a date range or
-  year, then **Download PDF** (Service History Report, Annual Cost Summary, Tax
-  Deduction Report, Sale history (sanitized)) or **Export CSV** (Service History
-  (CSV), All Records (CSV))
+- **JSON** - **Export** in the vehicle's actions downloads the vehicle and its
+  records. Photos, documents, attachments, the window sticker and LiveLink data
+  other than DTCs stay out; the full backup in **Settings → Backup & Restore**
+  has those. **Import** adds what's missing to an existing vehicle and never
+  changes its details
+- **PDF and CSV** - Open **Tracking**, then **Reports**. Pick a date range for
+  the Service History reports and a year in **Select year** for the Annual Cost
+  Summary, Tax Deduction Report and All Records, then **Download PDF** (Service
+  History Report, Annual Cost Summary, Tax Deduction Report, Sale history
+  (sanitized)) or **Export CSV** (Service History (CSV), All Records (CSV)).
+  **All Years** only works for the All Records CSV; the two yearly PDFs need a
+  year
 
 **Use Cases**:
 - Tax documentation (service expenses)

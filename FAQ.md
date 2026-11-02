@@ -199,7 +199,7 @@ Yes! Use `auth_mode=local` or `auth_mode=oidc` and create user accounts for fami
 ### Can I export my data?
 
 Yes, per vehicle, from the vehicle's page:
-- **JSON** - Complete vehicle data
+- **JSON** - The vehicle and most of its records (see [Exporting Vehicle Data](Managing-Vehicles.md#exporting-vehicle-data) for what it leaves out)
 - **CSV** - Service records, fuel logs and other records
 - **PDF** - Reports
 
@@ -239,7 +239,7 @@ Not directly. LiveLink takes OBD2 data from **WiCAN devices** (HTTPS POST or MQT
 | **Device Support** | WiCAN PRO only | All WiCAN devices |
 | **Remote Access** | Works over internet | LAN only (unless broker is exposed) |
 
-You can use both simultaneously — LiveLink deduplicates data automatically.
+You can run both, but pick one for telemetry: the two stamp readings differently, so a reading sent both ways is stored twice. See [Running Both Simultaneously](LiveLink#running-both-simultaneously).
 
 ### Does LiveLink work when I'm away from home?
 
@@ -278,9 +278,9 @@ Configure retention periods (30-365 days) under **LiveLink settings** (the gear 
 
 ### What are "phantom devices"?
 
-Phantom devices appear when using MQTT with retained messages. If other WiCAN devices previously published to your broker, their retained messages may be replayed when MyGarage subscribes.
+Before v3.10.0, MyGarage created a device from an old retained MQTT message when it subscribed. Retained messages are ignored now, so they no longer create devices.
 
-**Solution:** Clear retained messages from your MQTT broker. See [LiveLink Troubleshooting](LiveLink.md#phantom-devices).
+**Solution:** delete any phantom devices left by an earlier version. See [LiveLink Troubleshooting](LiveLink.md#phantom-devices).
 
 ### Why isn't my odometer syncing?
 
@@ -433,6 +433,8 @@ OCR only fills in a form from an upload: **Import from PDF** on an insurance
 policy, **Upload Window Sticker** on a vehicle, and, if you turn on the LLM
 receipt parser in **Settings → Integrations**, **Parse receipt** on a fuel entry. Stored documents are never read or indexed.
 
+A window sticker upload isn't scanned while **Enable OCR Processing** is off in **Settings → File Management**: the file is saved and the sticker's details are left as they are.
+
 **Cause**: Low-quality scan, handwriting, or a language other than English
 
 **Fix**:
@@ -445,7 +447,7 @@ See [Documents - OCR](Documents.md#ocr).
 ### File upload fails
 
 **Possible Causes**:
-- File too large (> 10MB for photos, > 25MB for PDFs)
+- File too large: by default over 10 MB for photos and attachments, over 25 MB for documents. **Settings → File Management** shows the limits in force; see [Upload Limits](Installation.md#upload-limits)
 - Browser timeout on slow connection
 - Disk full on server
 
@@ -462,6 +464,7 @@ See [Documents - OCR](Documents.md#ocr).
 
 Your records stay on your server. MyGarage calls outside services only for features that need them:
 - NHTSA: VIN decoding (the VIN), and recalls and service bulletins (make, model and year)
+- data.economie.gouv.fr (France only): RappelConso recalls (make, model and dates) and pump prices near a saved station
 - POI Finder: your search location goes to the search provider, and a typed address to OpenStreetMap
 - WiCAN firmware checks: GitHub
 - Notification services, the Telegram bot, and any LLM endpoint you set up
@@ -495,7 +498,7 @@ VIN decoding is optional. You can always use manual entry instead of VIN decodin
 ### Does MyGarage require internet access?
 
 **Optional**. MyGarage works offline except for:
-- VIN decoding and recall checks (requires NHTSA API access)
+- VIN decoding and recall checks (NHTSA, or RappelConso in France)
 - POI Finder searches
 - Notifications and Telegram fuel commands (require access to those services)
 - OIDC authentication (requires identity provider access)

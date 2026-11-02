@@ -80,6 +80,17 @@ Each service visit contains one or more line items representing individual servi
 - **Cost** - Amount for this line item
 - **Notes** - Additional details (part numbers, specifications)
 
+### Inspections and Repairs
+
+Tick **This is an inspection item** to record an inspection's result. When it
+fails or needs attention, **Add repair for this inspection** adds a repair item
+linked to it, or you can pick it under **Triggered by Failed Inspection** on a
+repair.
+
+A repair can only link to an inspection on the same visit. Untick **This is an
+inspection item**, or remove the inspection, and its repairs lose the link. A
+link to an item that isn't an inspection is dropped when the visit saves.
+
 ### Service Categories
 
 The **Description** field suggests common services for the chosen category, and you can type anything:
@@ -138,7 +149,7 @@ Attach receipts, invoices, and photos to service visits.
 ### Supported Formats
 - **Documents**: PDF
 - **Images**: JPG, PNG, GIF
-- Up to 10MB per file
+- Up to 10 MB per file by default
 
 ### Uploading Attachments
 
@@ -193,8 +204,22 @@ with what's left: "1,200 mi left", "14 hr over", "3 days overdue".
 - Otherwise it is on track. A snoozed reminder shows as snoozed.
 
 Overdue reminders come first, then due soon, then on track, each soonest first.
-Vehicle cards and the dashboard use the same status for their badges. The
-notification bell lists reminders that are overdue or expected within 14 days.
+Vehicle cards, the dashboard, the calendar and the notification bell all use
+the same status. The bell lists reminders that are overdue or due soon. A
+distance or hours reminder with no usage rate has no date, so the calendar puts
+it on today, marked estimated, once it is due soon.
+
+### Reminder notifications
+
+With the scheduler on (see [Scheduled Jobs](Installation#scheduled-jobs)), two
+switches in **Settings → Notifications** cover reminders:
+
+- **Service Due** sends one heads-up when a reminder turns due soon. It goes out
+  again only if the reminder's due date or target changes.
+- **Service Overdue** sends a nag once a day until the reminder is done,
+  dismissed or snoozed.
+
+Archived vehicles get no reminder notifications.
 
 ### Completing a reminder
 
@@ -385,9 +410,9 @@ Exports live on the vehicle's **Tracking → Reports** tab (**Reports & Export**
 
 ### For Tax Purposes
 
-1. Under **Date Range Selection**, set a **Start Date** and **End Date** (e.g., the 2025 tax year)
+1. Under **Date Range and Year**, set a **Start Date** and **End Date** (e.g., the 2025 tax year)
 2. Download the **Service History Report** (**Download PDF**) or **Service History (CSV)** (**Export CSV**)
-3. The **Tax Deduction Report** lists potentially deductible expenses for a chosen year
+3. The **Tax Deduction Report** lists potentially deductible expenses for the year in **Select year** (the date range doesn't apply to it)
 4. Provide to accountant
 
 ### For Vehicle Sale

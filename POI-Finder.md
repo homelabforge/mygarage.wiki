@@ -15,7 +15,7 @@ The POI (Points of Interest) Finder helps you locate:
 
 Access POI Finder from:
 - Desktop: **"Find POI"** in header navigation
-- Mobile: **"POI"** icon in bottom navigation
+- Mobile: **More** → **POI** in the bottom bar
 
 The old `/shop-finder` address opens Find POI.
 

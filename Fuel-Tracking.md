@@ -64,6 +64,12 @@ turn this on and configure a destination.
 The result is always a **draft**. It populates the form and waits for you to
 check the numbers before saving; it never writes a record on its own.
 
+The odometer, volume and price are read with the units printed on the receipt
+(miles or km, US gallons or litres, per gallon or per litre), and MyGarage
+converts them itself. A value whose unit the receipt doesn't make clear is left
+blank rather than guessed, and so is a price per kWh, a zero or negative
+odometer, volume or price, or a negative cost or kWh. Fill those in yourself.
+
 ---
 
 ## Understanding MPG Calculations
@@ -293,7 +299,11 @@ the units you already have set. The odometer column follows the vehicle's own
 **Odometer unit** when it has one.
 
 **Each column names its own unit**, in the header: `Odometer (mi)`,
-`Volume (gal_uk)`, `Price Per Unit (gal_us)`. Import takes each column's unit
+`Volume (gal_us)`, `Propane Volume (gal_us)`, `Tank Size (lb)`,
+`Price Per Unit (gal_us)`. kWh and Tank Quantity are plain numbers. **Price
+Basis** says what the price is per: volume (in the Volume column's unit), weight
+(in the Tank Size column's unit), kWh or tank, so an EV charge or a propane
+exchange keeps its price on the way back in. Import takes each column's unit
 from the file rather than from your account, so a file exported by someone using
 different units still imports correctly. Older files that carried the unit system
 in two leading columns (`units_version` and `unit_system`) still import

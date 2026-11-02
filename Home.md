@@ -59,6 +59,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - [Family Multi-User](Family-Multi-User) - Vehicle sharing, transfers, and family dashboard
 - [Language & Translations](Language-And-Translations) - Switching languages and contributing translations
 - [Units](Units) - Imperial, metric, or per-quantity custom units
+- [Country & Europe](Country-And-Europe) - Country profiles, inspection reminders, EU registration certificate import, European VINs and recalls
 
 ## Configuration
 

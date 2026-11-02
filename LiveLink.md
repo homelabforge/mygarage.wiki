@@ -117,10 +117,10 @@ upgrades.
    - **Broker Host**: Your MQTT broker IP
    - **Port**: 1883 (default)
    - **Username** and **Password** if your broker needs them, and **Use TLS/SSL** if it uses TLS
-6. Click **Save**, then **Test** to verify
-7. Click **Start** to begin subscribing
-8. On the **WiCAN** tab, open **WiCAN settings** and check **WiCAN MQTT topic prefix** is `wican` (it must match the WiCAN config)
-9. Link discovered devices to vehicles in the same drawer
+6. Click **Save**. The switch starts and stops the subscriber, and saving a
+   broker change restarts it. **Test** checks the connection
+7. On the **WiCAN** tab, open **WiCAN settings** and check **WiCAN MQTT topic prefix** is `wican` (it must match the WiCAN config)
+8. Link discovered devices to vehicles in the same drawer
 
 ---
 
@@ -143,6 +143,12 @@ AutoPID tells WiCAN which OBD2 parameters to poll. You can:
 - **Set polling interval** — How often to request each PID (typically 1-5 seconds)
 
 **Important:** For MQTT output, ensure AutoPID is configured to publish **decoded JSON**, not raw CAN frames.
+
+**Units.** Over HTTPS a WiCAN declares each reading's unit once per boot, and
+MyGarage keeps them per device, so they survive a MyGarage restart. A speed
+declared in mph is stored as km/h. Speed is otherwise expected in km/h, as the
+standard PID sends it, so a custom speed PID in mph that declares no unit is
+read as km/h.
 
 ✅ **Correct format (decoded):**
 ```json
@@ -199,7 +205,11 @@ MyGarage subscribes to topics on an MQTT broker where WiCAN publishes.
 **How it works:**
 1. WiCAN publishes telemetry to MQTT topics (e.g., `wican/<device_id>/can/rx`)
 2. MyGarage's MQTT subscriber listens for messages
-3. Messages are processed and stored using the same pipeline as HTTPS POST (except diagnostic trouble codes, see [DTCs Tab](#dtcs-tab))
+3. Messages are processed and stored using the same pipeline as HTTPS POST
+
+**Retained messages are ignored.** A broker replays its retained messages on
+every reconnect, which used to restamp a dead device's last values as new. Only
+a retained `offline` from a device's last will still counts.
 
 **Topic structure:**
 ```
@@ -212,7 +222,7 @@ wican/{device_id}/can/rx      → Telemetry parameters
 - ✅ Works with standard WiCAN (non-PRO)
 - ✅ Lower latency (persistent connection)
 - ✅ Works purely on LAN — no public endpoint needed
-- ✅ Can run alongside HTTPS POST (deduplication prevents duplicates)
+- ✅ Can run alongside HTTPS POST (see [Running Both Simultaneously](#running-both-simultaneously))
 
 **Cons:**
 - ❌ Requires MQTT broker setup (e.g., Mosquitto)
@@ -222,7 +232,11 @@ wican/{device_id}/can/rx      → Telemetry parameters
 
 ### Running Both Simultaneously
 
-You can enable both HTTPS POST and MQTT at the same time. LiveLink's payload deduplication ensures the same telemetry isn't stored twice if it arrives through both channels.
+You can enable both HTTPS POST and MQTT at the same time, but pick one for
+telemetry. MyGarage drops a reading only when the same device sends the same
+parameter with the same timestamp, and the two channels stamp readings
+differently (an HTTPS upload carries the device's time, an MQTT message gets
+the time it arrived), so a reading sent both ways is stored twice.
 
 ---
 
@@ -329,7 +343,7 @@ window is the way to clear it out sooner.
 ## MQTT Sensors and Devices
 
 Any device that publishes numbers to your MQTT broker can feed LiveLink. Set up
-the broker first (see [Quick Setup (MQTT)](#quick-setup-mqtt), steps 3 to 7).
+the broker first (see [Quick Setup (MQTT)](#quick-setup-mqtt), steps 3 to 6).
 A sensor or device stores nothing until it is linked to a vehicle.
 
 These sources send readings only. They never record a drive, so a sensor on a
@@ -351,7 +365,13 @@ readings to MQTT. Each tank is added as its own sensor:
 
 Your tanks then share a **Mopeka** tab. **Mopeka settings** lists each tank with
 its readings, and lets you rename it, change its vehicle, add another tank or
-delete one. Deleting a tank also deletes all of its readings.
+delete one. Deleting a tank also deletes all of its readings, so only an admin
+can do it.
+
+**Offline alerts:** a sensor has no status topic, so it counts as online while
+its readings arrive and alerts once when it has been quiet for the **Device
+Offline Timeout**. The alert says to check the sensor, not the vehicle battery.
+The next live reading re-arms it.
 
 **Alerts:** each tank has its own **Alerts** lines in **Mopeka settings**. The
 level warns below **Low** (25% on a new sensor) and again below **Critical**
@@ -377,7 +397,9 @@ changes colour and is labelled **Low** or **Critical**.
 
 Topics must be exact: `+` and `#` are refused. To see what a device publishes,
 use **Discover topics** in **Mosquitto settings**: enter a **Topic prefix** and
-click **Discover** to list the topics heard, each with a sample value. Only
+click **Discover** to list the topics heard, each with a sample value. It
+needs MQTT switched on with a broker set, and shows the broker's reason when the
+broker refuses. Only
 numbers can be mapped (on/off style values such as `ON`, `TRUE` or `OPEN` count
 as 1 and 0); a sample that is not a number is flagged.
 
@@ -426,8 +448,10 @@ Monitor diagnostic trouble codes reported by the vehicle's ECU.
 - **Search Online** button — opens external search for the code
 
 **Where codes come from:** codes are recorded when a WiCAN linked to the
-vehicle sends them over [HTTPS POST](#https-post). Codes from a WiCAN that sends
-over MQTT only aren't recorded yet, so the vehicle's DTCs tab stays empty.
+vehicle sends them, over [HTTPS POST](#https-post) or [MQTT](#mqtt-subscription),
+under the `DIAGNOSTIC_TROUBLE_CODES` key. Stock WiCAN firmware doesn't poll for
+codes, so the tab stays empty unless your device's firmware or profile sends
+them. Only values shaped like a code (such as `P0301`) are kept.
 
 **Descriptions:** the built-in list covers the generic (SAE) codes, which mean
 the same on every make, such as P0xxx, P2xxx, B0xxx, C0xxx and U0xxx.
@@ -451,10 +475,12 @@ Drive session history with statistics for each trip.
 - **Harsh acceleration and braking counts** - derived from the speed trace
 
 **Session detection:** a drive is recorded when the vehicle actually moves.
-Movement means a speed at or above 5 km/h (about 3 mph), or an odometer reading
-that has gone up. An engine running while the vehicle sits still does not open a
-drive on its own, so a remote start, a winter warm-up or an idle in the driveway
-is not recorded as a trip.
+Movement means a speed at or above 5 km/h (about 3 mph), or, on a reading that
+carries no speed, an odometer reading that has gone up. A reading under 5 km/h
+never opens a drive, even when the odometer moved with it, so a car creeping in a car
+park doesn't open a drive. An engine running while the vehicle sits still does
+not open a drive on its own, so a remote start, a winter warm-up or an idle in
+the driveway is not recorded as a trip.
 
 Before v3.3.0 a session opened whenever the device connected, so a parked vehicle
 checking in became a drive. On the instance this was developed against that was
@@ -465,9 +491,9 @@ holding back, and one click shows them again.
 Two settings in **LiveLink settings** (the gear on the LiveLink card) control this:
 
 - **Stop before a new drive** (default 15 minutes). How long the vehicle can sit
-  still, while still connected, before the next movement counts as a separate
-  drive. A fuel stop or a charging stop stays one drive; a longer stop becomes
-  two. This is deliberately not the five-minute session timeout: a stationary EV
+  still, connected or with the engine off, before the next movement counts as a
+  separate drive. A fuel stop or a charging stop stays one drive; a longer stop
+  becomes two. This is deliberately not the five-minute session timeout: a stationary EV
   reports neither speed nor RPM, so a five-minute window would split a drive at
   every school pickup.
 - **How drives are detected** (default **By movement**). Switching to **By device
@@ -477,6 +503,14 @@ Two settings in **LiveLink settings** (the gear on the LiveLink card) control th
 
 A configurable grace period (0-300s, default 60s) still delays ending a session
 after WiFi drops, preventing phantom micro-sessions.
+
+**Drives uploaded from a buffer.** A WiCAN that was out of WiFi range uploads
+what it buffered when it gets back, with the original times. A reading more than
+5 minutes away from when it arrives counts as a replay: it never joins or holds
+open the drive in progress, and the replayed readings are built into closed
+drives of their own, by their times. A device whose clock runs more than 5
+minutes fast gets one warning in the log, and its drives aren't recorded until
+the clock is fixed.
 
 Trip-computer (OBC) values from the most recent drive session can auto-fill a new fuel record via the fuel form's **Auto-fill from last drive** button.
 
@@ -548,7 +582,8 @@ will not notify a second time. Skipping is per device and admin only.
 To move a device to a different vehicle:
 
 1. In the device's vehicle dropdown, choose **Unlinked**
-2. Historical data remains with the original vehicle
+2. Historical data remains with the original vehicle. A drive still open is
+   ended at its last movement
 3. Link the device to the new vehicle
 
 **Note:** Deleting a device removes only the device record. Telemetry, sessions, and DTCs are retained with the vehicle. A propane tank sensor is the exception: deleting it deletes its readings too.
@@ -571,12 +606,29 @@ When your WiCAN configuration includes an odometer PID, LiveLink automatically u
 - ✅ LiveLink entries integrate with service reminders and fuel economy calculations
 
 **Odometer units.** A standard `A6-ODOMETER` PID reports kilometres, per SAE
-J1979. A custom autopid reports whatever the dash shows, which on a US-market
-car is usually miles. LiveLink infers the unit from the key shape and you can
-override it per device: click **Device settings** (the sliders icon) in the
-device's row and set **Odometer units**. Set it if recorded mileage looks wrong. Changing it after a device has recorded readings
-is refused, with the conversion named, because it would only affect later
-readings and leave the stored ones in the other unit.
+J1979. A WiCAN follows its firmware's naming: `ODOMETER` is kilometres and
+`ODOMETER_MI` is miles, and a unit the device declares in its HTTPS config wins
+over both. `ODOMETER_MI` is read as miles from any source. Odometers are stored
+in whole kilometres. You can override the unit per device: click **Device
+settings** (the sliders icon) in the device's row and set **Odometer units**.
+Set it if recorded mileage looks wrong. Changing it after a device has recorded
+readings is refused, because it would only affect later readings and leave the
+stored ones in the other unit; the refusal names the repair tool instead.
+
+**Upgrading to v3.10.0.** Earlier versions read a WiCAN's named odometer keys
+(such as `ODOMETER`) as miles. The upgrade records how each WiCAN with no unit
+set read its odometer before, so it keeps reading the same way. If a device has
+been read in the wrong unit all along, `repair_wican_odometer_unit.py` converts
+that device's stored odometer readings, either way (`--to km` or `--to mi`).
+Back up first, start MyGarage in maintenance mode (`MYGARAGE_MAINTENANCE_MODE=1`)
+so no reading lands halfway, then run it. It only reports what it would change
+until you add `--apply`:
+
+```bash
+docker exec -w /app mygarage python tools/repair_wican_odometer_unit.py --device-id <device id> --to km
+```
+
+See [Troubleshooting](Troubleshooting) for the other repair tools.
 
 **Drive distance is measured separately from the odometer.** Many dongles report
 their odometer coarsely: one WiCAN stepped only every 24 km, which recorded no
@@ -589,6 +641,22 @@ a distance counter is never used as a session's odometer reading.
 **Torque records no odometer until you choose one.** In **Torque settings**,
 open the source's **Device settings** and pick its **Odometer parameter**. Torque
 keeps its own running total, which drifts when the phone misses a trip.
+Torque sends `TORQUE_ODOMETER` in kilometres whatever its display units say, so
+while it's the odometer parameter, **Odometer units** is disabled for that
+device and the API refuses `mi`.
+
+**Upgrading to v3.10.0 with Torque.** A Torque device set to miles with
+`TORQUE_ODOMETER` as its odometer has stored that odometer 1.609x high since the
+switch. The upgrade logs a WARNING naming each one. Back up, start MyGarage in
+maintenance mode, then repair it; it's a dry run until you add `--apply`:
+
+```bash
+docker exec -w /app mygarage python tools/repair_wican_odometer_unit.py --device-id <device id> --key TORQUE_ODOMETER --to km
+```
+
+It rescales everything stored since the switch and clears the unit. If it can't
+find the switch, it asks for `--switch-at`. `backfill_livelink_odometer.py`
+refuses such a device until it's repaired.
 
 **If odometer isn't syncing:**
 - Verify your vehicle supports the odometer PID (not all do)
@@ -633,14 +701,20 @@ Each alert has a switch under **Alerts & Notifications** in **LiveLink settings*
 
 | Alert | Description | Default |
 |-------|-------------|---------|
-| **New device discovered** | WiCAN with valid token first connects | On |
-| **Device goes offline** | No data received for the **Device Offline Timeout** | On (15 min) |
+| **New device discovered** | A WiCAN first reaches MyGarage, over HTTPS (with a valid token) or MQTT | On |
+| **Device goes offline** | No data received for the **Device Offline Timeout**; covers sensors too (see [Propane Tanks](#propane-tanks-mopeka)) | On (15 min) |
 | **Firmware update available** | Newer WiCAN firmware detected | On |
 | **Parameter threshold breaches** | A reading crosses one of its alert lines, such as a propane tank's (see [Propane Tanks](#propane-tanks-mopeka)) | On |
 
 ### Alert Cooldown
 
-To prevent notification spam, alerts honor a configurable cooldown (an admin setting): the same alert won't fire again until it expires. A propane tank's alert lines work differently: one notification per crossing (see [Propane Tanks](#propane-tanks-mopeka)).
+To prevent notification spam, alerts honor a configurable cooldown (an admin setting): the same alert won't fire again until it expires. An alert no notification service accepted is tried again once per cooldown. A propane tank's alert lines work differently: one notification per crossing (see [Propane Tanks](#propane-tanks-mopeka)).
+
+### Alert Units
+
+Alert lines are stored in metric, and a threshold alert shows the reading and
+the line in your units (see [Units](Units)). A reading whose quantity MyGarage
+doesn't know prints as it was stored.
 
 ---
 
@@ -684,13 +758,11 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 
 **Symptoms:** Unknown device IDs appear that you don't recognize
 
-**Cause:** MQTT brokers retain messages. When MyGarage subscribes, it receives old retained messages from other devices.
+**Cause:** MQTT brokers retain messages, and before v3.10.0 MyGarage created a
+device from an old retained message when it subscribed. Retained messages are
+ignored now, so they no longer create devices.
 
-**Solution:**
-1. Stop Mosquitto: `docker stop mosquitto`
-2. Delete persistence: Remove `mosquitto.db` from the data directory
-3. Start Mosquitto: `docker start mosquitto`
-4. Delete phantom devices from MyGarage's device list
+**Solution:** delete the phantom devices from MyGarage's device list.
 
 ### Data Gaps
 
@@ -698,7 +770,8 @@ To prevent notification spam, alerts honor a configurable cooldown (an admin set
 
 **Cause:** WiCAN only transmits live data when connected to WiFi. When your vehicle is away from home, no live data reaches MyGarage.
 
-**Backfill:** If your WiCAN logs to an SD card while offline, MyGarage pulls that data to fill the gaps automatically when the device reconnects. To set it up, open the device's **Device settings** in **WiCAN settings**, enter its **Device address (IP or hostname)**, switch on **Auto SD backfill** and click **Save**. **Pull SD logs now** runs a backfill on demand.
+**Backfill:** If your WiCAN logs to an SD card while offline, MyGarage pulls that data to fill the gaps automatically when the device reconnects. To set it up, open the device's **Device settings** in **WiCAN settings**, enter its **Device address (IP or hostname)**, switch on **Auto SD backfill** and click **Save**. **Pull SD logs now** runs a backfill on demand. The address must be a private
+(LAN) one, and MyGarage checks it again at every pull.
 
 ---
 

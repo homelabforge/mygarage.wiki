@@ -73,8 +73,9 @@ hour-tracked vehicle MyGarage reports:
   (L/hr) on metric ones
 - **Cost per hour** — running cost per hour of operation
 
-The averages are total fuel (or cost) over total hours, not a mean of each
-tank's figure, and they leave towing tanks out.
+The averages are total fuel (or cost) over total hours, and leave towing tanks
+out. The PDF report's **Hours Economy** figure counts towing tanks too, like the
+efficiency trend chart.
 
 The distance-based cost-per-mile figure is hidden on these vehicles rather than
 shown as a misleading zero.

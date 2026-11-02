@@ -63,7 +63,8 @@ than guessing.
 The odometer is also saved to the vehicle's odometer history as the tire's own
 entry. It never changes an entry made by you, a service visit, a fuel-up or
 LiveLink, and it adds nothing on a day that already has a reading at least as
-high.
+high, except when you retire or dismount a tire that has no open mount period:
+that figure is saved nowhere else, so it always gets its own entry.
 
 Add and Edit are separate actions, so opening a tire to check it will never
 overwrite what you already entered.
@@ -91,6 +92,8 @@ overwrite what you already entered.
 - A retire date earlier than the last date in the tire's mount history is
   refused, and the message names that date. Retire on that day or later, or
   correct the period first.
+- A retire date earlier than the tire's newest reading is refused the same way,
+  and the message names the reading's date. Retiring on that day is fine.
 - A period can't run past the day its tire was retired. **Add past period**
   refuses one, and so does **Edit** on a period when you change one of its
   dates; an edit that leaves the dates alone isn't checked against the
@@ -133,6 +136,9 @@ that carries one.
 Name a group, such as "Winter studded", and fit the whole group in one action.
 Each tire goes back to the corner it was last on, and anything in the way comes
 off. Deleting a set keeps the tires, it only ungroups them.
+
+To fix a mistyped set fit, use **Edit** on each tire's period in its mount
+history. Fitting the set again the same day with a lower figure doesn't fix it.
 
 ## Distance on Tire
 
@@ -178,6 +184,11 @@ inch, a digital gauge's reading in inches works too: type 0.346 and it becomes
 
 Backdated readings are safe: entering a reading from three months ago will not
 overwrite a newer measurement of the same thing.
+
+A reading can't be dated after the day its tire was retired; the retire day
+itself is fine. **Log Reading** refuses one, and so does **Edit** when you move
+a reading's date past it; an edit that leaves the date alone isn't checked
+against the retirement.
 
 A reading entered wrongly is fixed with **Edit** in the tire's history: change
 the date, tread, pressure, odometer (or hour meter, on an hours vehicle) or
@@ -273,18 +284,22 @@ creates a reminder called **Tire tread low (FL)** for that position. It shows up
 alongside your other reminders, so the calendar and your notification channels
 pick it up with no extra setup.
 
-A tire in storage gets **Tire tread low (in storage)** rather than a corner. The
-reminder belongs to the tire itself rather than to its title, so two stored tires
-no longer collide on one reminder, and a reminder you wrote yourself under the
-same name is neither adopted nor completed for you.
+The reminder only lives while the tire is mounted. Rotate the tire and the
+reminder moves to its new corner. Dismount or delete it and a pending reminder is
+dismissed; retire it and the reminder is marked done on the retire date. Mount a
+tire that's still below its minimum and a fresh reminder is raised. The reminder
+belongs to the tire itself rather than to its title, so a reminder you wrote
+yourself under the same name is neither adopted nor completed for you.
+
+The calendar, the notification bell and the vehicle PDF show the tread and the
+minimum alongside the reminder.
 
 These reminders can be edited like any other. A pending one left uneditable by an
 older version (a combined date-and-mileage reminder carrying no mileage, which
 every edit rejected) repairs itself to a plain date reminder the next time its
 tire syncs; one you have since given a real mileage target is left alone.
 
-Record a tread above the threshold, or replace the tire, and the reminder is
-marked done on its own. Clearing the tread field does not: an unknown tread
+Record a tread above the threshold and the reminder is marked done on its own. Clearing the tread field does not: an unknown tread
 leaves the reminder pending, because not having measured a tire is not the same
 as having measured it and found it fine.
 

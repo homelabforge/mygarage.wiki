@@ -238,6 +238,13 @@ When this check blocks the issuer, **Test Connection** says so and names `MYGARA
 6. Back on the Authentication Mode card, click **Switch to SSO** and confirm. It takes effect at once
 7. Visit the web interface → click **"Sign in with <Provider Name>"**
 
+### Keeping SSO Sign-In Usable
+
+Sign-in can only be set to SSO while SSO is on with an issuer URL and client ID,
+and SSO can't be turned off or lose either while sign-in uses it, so a save can't
+lock everyone out. The settings API, **Configure OIDC** and a settings restore
+answer 409 instead.
+
 ### Configuration Examples
 
 #### Authentik
@@ -505,6 +512,59 @@ If inactive for longer than JWT expiration:
 - Auto-generated and stored at `/data/secret.key` — no manual setup needed.
 - **Back up `/data/secret.key`**: losing it invalidates all existing login sessions.
 - Unique per instance. Only set `MYGARAGE_SECRET_KEY` if you must share one secret across replicas.
+
+### Settings Encryption Key
+
+MyGarage stores its secret settings encrypted (AES-256-GCM). That covers the SSO client secret, the notification tokens, the webhook URLs and SMTP password, the LLM and POI provider keys, the LiveLink MQTT password and the webhook ingest token. The key comes from the first of these that is set:
+
+1. `MYGARAGE_SETTINGS_KEY`: the key itself.
+2. `MYGARAGE_SETTINGS_KEY_FILE`: the absolute path of a file holding it (for Docker secrets). A relative path is refused.
+3. `/data/settings.key`: generated on the first start when neither variable is set.
+
+The first one that is set wins, even when its key is wrong: MyGarage never falls back to the next one. So when you switch to a variable, put the key already in use into it, not a new one. A new key makes every stored secret unreadable.
+
+**Back up `settings.key`, and keep it apart from your backups.** Neither the settings backup nor the full backup includes it, on purpose. On a new host without it, a full restore brings every secret back unreadable and a settings restore skips them, so you re-enter them. A full restore on a new host also needs one sign-in, because `secret.key` isn't in the backup either.
+
+A key is a base64url-encoded 32-byte value. To make one:
+
+```bash
+python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+**Keeping the key off the data volume (Docker secrets):** copy your current `/data/settings.key` into a secret file, and mount it:
+
+```yaml
+services:
+  mygarage:
+    environment:
+      MYGARAGE_SETTINGS_KEY_FILE: /run/secrets/mygarage_settings_key
+    secrets:
+      - mygarage_settings_key
+
+secrets:
+  mygarage_settings_key:
+    file: ./secrets/mygarage_settings_key
+```
+
+Compose mounts a file secret with its host permissions, so the file must be readable by the container's user (uid 1000, or the UID you set in `user:`). Restart, and check that the log line `Encrypted N, re-keyed M, unreadable: ...` ends in `unreadable: none`. MyGarage then ignores `/data/settings.key`. Once you've kept a copy somewhere safe, you can remove it from the data volume.
+
+**Rotating the key:** the file or the variable can hold several keys, separated by commas or newlines. The first one encrypts; the others only decrypt.
+
+1. Put the new key first and the old one after it, then restart. The start re-encrypts every secret under the new key and logs how many (`re-keyed M`).
+2. Check that the log line says `unreadable: none`.
+3. Remove the old key and restart again.
+
+Removing a key makes every backup taken under it unreadable for secrets, even though the live settings moved to the new key. Keep retired keys somewhere safe, outside the keyring, if you may restore an old backup.
+
+**When the key is unavailable** (a variable or file holds a malformed key, `MYGARAGE_SETTINGS_KEY_FILE` points at a missing file, or `/data` isn't writable on the first start):
+
+- Settings shows a banner, and the log names the broken source (never the key).
+- Secrets still stored unencrypted keep working, but encrypted ones can't be read.
+- Saving a secret answers 503. So does creating or restoring a backup while any secret is still unencrypted.
+
+Fix the source and reload the page; no restart is needed. If a secret was encrypted under a key that is no longer in the keyring, the banner names it, and you re-enter it.
+
+**What it protects:** any copy of the secrets that leaves without the key, like a backup. Not someone who has the whole data directory with `settings.key` in it. Old plaintext can survive inside the database files; see [Database Configuration - Backups and secret settings](Database-Configuration.md#backups-and-secret-settings).
 
 ### HTTPS (Required for Production)
 
