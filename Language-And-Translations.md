@@ -66,6 +66,16 @@ Choose how times of day are shown throughout the app:
 
 The default is 12-hour. The setting applies everywhere a time appears -- fuel fill-up times, LiveLink, backups, analytics, and the calendar's day/week view. Like language, it saves to your account (or your browser when you're not logged in).
 
+## Date Format
+
+English dates can be month first or day first:
+
+1. Open **Quick settings** (the gear icon)
+2. Find **Date Format**
+3. Choose **Month first** (10/24/2026) or **Day first** (24/10/2026)
+
+The default is month first, and PDF reports follow it. Every other language already writes dates day first, so the choice only shows in English. Like language, it saves to your account (or your browser when you're not logged in).
+
 ## Contributing Translations
 
 Community translations are welcome! See [TRANSLATING.md](https://github.com/homelabforge/mygarage/blob/main/TRANSLATING.md) for the full contributor guide.
