@@ -53,6 +53,7 @@ Total: $117.95
    - **Date** - When service was performed
    - **Mileage** - Current odometer, in the vehicle's odometer unit (a vehicle tracked by engine hours shows **Engine Hours** instead)
    - **Vendor/Shop** - Where service was done
+   - **Reference Numbers** (optional) - Click **Insurance**, **Invoice**, **PO** or **WO** to add that number. Click it again to clear it.
 3. Under **Services Performed**, fill in the first line item:
    - Enter description, category, cost
    - Click **Add Item** for each further service performed
@@ -82,14 +83,25 @@ Each service visit contains one or more line items representing individual servi
 
 ### Inspections and Repairs
 
-Tick **This is an inspection item** to record an inspection's result. When it
+Under **Mark As**, click **Inspection** to record an inspection's result. When it
 fails or needs attention, **Add repair for this inspection** adds a repair item
 linked to it, or you can pick it under **Triggered by Failed Inspection** on a
 repair.
 
-A repair can only link to an inspection on the same visit. Untick **This is an
-inspection item**, or remove the inspection, and its repairs lose the link. A
+A repair can only link to an inspection on the same visit. Click **Inspection** off,
+or remove the inspection, and its repairs lose the link. A
 link to an item that isn't an inspection is dropped when the visit saves.
+
+### Recall and Warranty Work
+
+Click **Recall** under **Mark As** and pick the recall under **Which recall**, or
+leave it on **No specific recall** if the recall isn't in MyGarage. Linking a
+recall marks it resolved on the visit's date, and unlinking it reopens it (see
+[Vehicle Recall Lookup](Managing-Vehicles#vehicle-recall-lookup)). Each recall
+can be linked from one line item only.
+
+Click **Warranty** and pick the warranty under **Which warranty**
+(optional). The warranty lists the item under **Used on**.
 
 ### Service Categories
 

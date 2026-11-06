@@ -28,7 +28,7 @@ The EU registration certificate (carte grise, Zulassungsbescheinigung, kentekenb
 - **New vehicle**: in Add Vehicle, use **Import a registration certificate** on the VIN step.
 - **Existing vehicle**: **Edit** on the vehicle, then **Import registration certificate**. It fills empty fields only and files the certificate under Documents.
 
-The holder's name is never read. If the certificate shows the next inspection date (field X.1), the inspection reminder counts down to it. Check every value before you save.
+The holder's name is never read. If the certificate shows the next inspection date (field X.1), the inspection reminder counts down to it. It's kept under **Next inspection due by** in Basic Information, where you can correct or clear it. Check every value before you save.
 
 A PDF with text is read on your server. A photo or a scan needs a vision model; see below.
 

@@ -130,7 +130,8 @@ charts have told you *that* something differs and you want to know by how much.
 ### Export
 
 Garage analytics can be exported as CSV for spreadsheet work, or as a PDF
-report in your currency.
+report in your currency. The PDF's **Running Cost** is service, fuel and DEF,
+the same as the comparison table's **Total**.
 
 ## Getting Good Numbers
 

@@ -666,6 +666,8 @@ Controls how much referrer information is sent:
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 ```
 
+Don't use `no-referrer`: OpenStreetMap refuses map tiles to requests without a referrer and sends "blocked" placeholder tiles instead.
+
 ---
 
 ## Rate Limiting

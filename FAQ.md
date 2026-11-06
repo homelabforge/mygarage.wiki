@@ -22,7 +22,7 @@ No. If you can run Docker containers, you can use MyGarage. The Quick Start guid
 
 The MIT License allows any use, but MyGarage is built for households: the
 vehicles you and your family own and maintain yourselves. It has no fleet, shop
-or customer features, such as invoicing, labor billing or purchase orders.
+or customer features, such as issuing invoices, labor billing or purchase orders.
 
 ### Is my data safe and private?
 
@@ -463,7 +463,7 @@ See [Documents - OCR](Documents.md#ocr).
 ### Does MyGarage send my data anywhere?
 
 Your records stay on your server. MyGarage calls outside services only for features that need them:
-- NHTSA: VIN decoding (the VIN), and recalls and service bulletins (make, model and year)
+- NHTSA: VIN decoding (the VIN), and recalls (make, model and year)
 - data.economie.gouv.fr (France only): RappelConso recalls (make, model and dates) and pump prices near a saved station
 - POI Finder: your search location goes to the search provider, and a typed address to OpenStreetMap
 - WiCAN firmware checks: GitHub

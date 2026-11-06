@@ -63,8 +63,7 @@ The list shows each record and the total.
 
 Financing is shown beside running costs, not inside them: a vehicle's total
 cost and the garage's running costs leave it out, because it isn't a cost of
-driving the vehicle. The one exception is the garage PDF report, whose
-**Operating Cost** figure adds up every category, financing included. Months with only financing in them don't count toward
+driving the vehicle. Months with only financing in them don't count toward
 averages, trends or anomalies.
 
 - The vehicle's monthly chart has a **Financing** bar, shown once the vehicle's

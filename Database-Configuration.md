@@ -370,6 +370,8 @@ docker exec -i mygarage-postgres psql -U mygarage mygarage < mygarage-backup.sql
 gunzip < mygarage-backup.sql.gz | docker exec -i mygarage-postgres psql -U mygarage mygarage
 ```
 
+The **Full Data Backup** is made with pg_dump 17. Restoring it into PostgreSQL 16 or older prints `unrecognized configuration parameter "transaction_timeout"`. That's harmless: everything else restores.
+
 ---
 
 ## Database Maintenance

@@ -226,6 +226,7 @@ Mark sold or inactive vehicles as archived instead of deleting them:
 
 **Archived vehicles**:
 - Service history remains intact
+- Don't show on the calendar or in its iCal export
 - Can be restored to active status
 
 **To View Archived Vehicles**:
@@ -336,7 +337,12 @@ MyGarage checks for open recalls (NHTSA in the U.S., RappelConso in France):
    - **Summary** - What's wrong
    - **Consequence**
    - **Remedy** - How to fix (usually free at dealer)
-5. Click **"Mark as resolved"** when repaired
+5. Click **"Mark as resolved"** when repaired, or link it from the service visit that fixed it (see [Recall and Warranty Work](Service-Records#recall-and-warranty-work))
+
+A recall linked from a service visit shows the visit's date and can't be marked
+active. To reopen it, untick or change the recall on that visit's line item,
+remove the item, or delete the visit. That reopens it unless you had already
+marked it resolved yourself.
 
 **Note**: A vehicle without a VIN is only checked by RappelConso, which matches on make and model. See [Country & Europe](Country-And-Europe#recalls-france).
 
