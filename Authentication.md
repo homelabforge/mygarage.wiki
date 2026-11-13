@@ -82,7 +82,7 @@ After MyGarage is running, set the authentication mode in the web UI:
 3. It takes effect at once
 4. The sign-in page opens. Click **Register here** to create the first account
 
-**JWT Secret**: Auto-generated and saved to `/data/secret.key` on first startup. **Back up this file** — losing it invalidates all existing login sessions.
+**JWT Secret**: Auto-generated and saved to `secret.key` in the data directory (`/data`, or `MYGARAGE_DATA_DIR`) on first startup. **Back up this file**: losing it invalidates all existing login sessions.
 
 **Optional Environment Variable** (Advanced):
 ```bash
@@ -509,8 +509,8 @@ If inactive for longer than JWT expiration:
 
 ### JWT Secret
 
-- Auto-generated and stored at `/data/secret.key` — no manual setup needed.
-- **Back up `/data/secret.key`**: losing it invalidates all existing login sessions.
+- Auto-generated and stored as `secret.key` in the data directory (`/data`, or `MYGARAGE_DATA_DIR`). No manual setup needed.
+- **Back up `secret.key`**: losing it invalidates all existing login sessions.
 - Unique per instance. Only set `MYGARAGE_SECRET_KEY` if you must share one secret across replicas.
 
 ### Settings Encryption Key

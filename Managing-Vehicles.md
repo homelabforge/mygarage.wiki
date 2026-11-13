@@ -47,10 +47,12 @@ The VIN (Vehicle Identification Number) decoder automatically populates vehicle 
 7. Optionally add photos (the first becomes the main photo), then click **"Create Vehicle"**
 
 **VIN Decoding Notes**:
-- Only works for vehicles sold in the United States (NHTSA database)
+- NHTSA knows vehicles sold in the United States. For European VINs, set up AutoRef; see [Country & Europe](Country-And-Europe#autoref)
 - Some older vehicles (pre-1981) may not decode properly
 - Commercial vehicles, motorcycles, and RVs may have limited data
 - Data is pulled in real-time from [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/)
+
+**Make and Model**: start typing and pick from the list, which shows each make's logo. You can still type a make or model that isn't listed. Makes and models are saved in Title Case (HONDA becomes Honda).
 
 ### Method 2: Manual Entry
 

@@ -316,7 +316,7 @@ Secret settings (SSO client secret, notification tokens, API keys and the like) 
 
 - **Restoring on a new host:** copy `settings.key` over first. Without it, a full restore brings every secret back unreadable, and Settings names them so you can re-enter them. Expect one sign-in, since `secret.key` doesn't travel either.
 - **Settings restore:** a secret that no configured key opens is skipped. It keeps its current value, and the restore's warning names it. A secret under an older key still in the keyring is re-encrypted under the current one. An older settings backup (version 2.0) holds secrets in plaintext; the restore encrypts them.
-- **Refused backups:** while a secret is still stored unencrypted and no key can encrypt it, creating or restoring a backup answers 503 and writes nothing. The Backup tab shows the fix: set `MYGARAGE_SETTINGS_KEY`, or make the data directory writable.
+- **Refused backups:** while a secret is still stored unencrypted and no key can encrypt it, creating or restoring a backup answers 503 and writes nothing. The Backup tab names the fix for the key source that broke: a valid `MYGARAGE_SETTINGS_KEY`, a readable `MYGARAGE_SETTINGS_KEY_FILE`, or a writable data directory.
 
 **Old plaintext inside the database files.** Copies of the old values can survive the upgrade: in SQLite's free space until a `VACUUM` (see [SQLite Maintenance](#sqlite-maintenance); run it once if the file may leave the host), and in PostgreSQL's files and WAL until they're reused (`pg_dump` doesn't carry them). Delete database copies taken before the upgrade, or keep them as safely as the live data.
 

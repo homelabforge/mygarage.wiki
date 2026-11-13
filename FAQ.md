@@ -168,12 +168,12 @@ Beyond odometer, volume, and cost, a fill-up can record time, station, driver, p
 
 ### How does VIN decoding work?
 
-MyGarage queries the [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/) (free public service) to decode VINs. This works for vehicles sold in the United States. International vehicles may have limited support.
+MyGarage queries the [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/) (free public service) to decode VINs. This works for vehicles sold in the United States. For European VINs, add an [AutoRef](https://autoref.eu/) key; see [Country & Europe](Country-And-Europe#autoref).
 
 ### VIN decoding doesn't work for my vehicle. Why?
 
 **Possible Reasons**:
-- **Non-US vehicle** - NHTSA database only covers US market vehicles
+- **Non-US vehicle** - NHTSA database only covers US market vehicles; set up AutoRef for European VINs
 - **Old vehicle** - Vehicles older than 1981 may not be in the database
 - **Commercial vehicle** - Some commercial vehicles, RVs, motorcycles have limited data
 - **Invalid VIN** - Verify the 17-character VIN is correct

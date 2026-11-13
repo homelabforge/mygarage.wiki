@@ -27,7 +27,7 @@ MyGarage is a comprehensive vehicle maintenance tracking application designed fo
 - **Inbound Webhooks** - Log fuel, odometer readings, and completed reminders from scripts or automations
 - **Multi-Vehicle Support** - Cars, trucks, SUVs, motorcycles, ATVs, UTVs, snowmobiles, boats, bicycles and e-bikes, RVs, fifth wheels, travel trailers, trailers, and electric or hybrid vehicles
 - **Family Multi-User System** - Vehicle sharing, transfers, and family dashboard
-- **Languages & Currencies** - English, German, French, Italian, Malay, Polish, Brazilian Portuguese, Russian, Ukrainian; 17 currencies
+- **Languages & Currencies** - English, German, French, Italian, Malay, Polish, Brazilian Portuguese, Russian, Ukrainian; 19 currencies
 - **Units** - Imperial, metric, or a custom set with a separate unit for each of eleven quantities; each vehicle can also read its odometer in km or mi
 - **Self-Hosted** - Your data stays on your infrastructure
 

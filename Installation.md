@@ -127,11 +127,9 @@ Upload size caps are set in the environment, not in Settings:
 | Variable | Default | Applies to |
 |----------|---------|------------|
 | `MYGARAGE_MAX_UPLOAD_SIZE_MB` | `10` | Photos, attachments and receipt photos |
-| `MYGARAGE_MAX_DOCUMENT_SIZE_MB` | `25` | Documents |
+| `MYGARAGE_MAX_DOCUMENT_SIZE_MB` | `25` | Documents and window stickers |
 
 Change them and restart MyGarage. **Settings → File Management** shows the limits in force, read-only: the size cap and allowed file types for photos, attachments and documents, and the storage directories.
-
-A window sticker upload is capped at 10 MB whatever these say.
 
 ## Docker Run
 

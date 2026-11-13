@@ -23,17 +23,16 @@ which is generated from the locale files.
 Anything not yet translated falls back to English, so a partly translated
 language is always usable — you'll just see some English mixed in.
 
-Percentages read low even for finished work: a translation identical to its
-English source (`VIN`, `Diesel`, `{{size}} MB`) is counted as untranslated, so no
-language will ever read 100%. Judge a language by how much English you actually
-see rather than by the number.
+Strings that stay the same in every language (brand names, abbreviations like
+`VIN`, placeholder-only values) count as translated, so a finished language reads
+100%. Other text left identical to English (`Diesel`, `{{size}} MB`) still counts
+as untranslated, so judge a language by how much English you actually see.
 
 Every figure drifts downward as features ship, because a new English string is
 untranslated in every language the moment it lands and nothing back-fills it.
-Italian and Malay are the most complete, then German and French. Polish,
-Portuguese, Russian and Ukrainian each came from a single contribution round and
-have not been topped up since, so more than half of their UI now renders in
-English.
+Russian is complete, then French, Italian and Malay, then German. Polish,
+Portuguese and Ukrainian each came from a single contribution round and have not
+been topped up since, so more than half of their UI now renders in English.
 [Contributions very welcome](#contributing-translations).
 
 ## Changing Your Language
@@ -51,7 +50,7 @@ Independent of language, you can set your preferred currency for displaying cost
 
 1. Open **Quick settings** (the gear icon)
 2. Find the **Currency** dropdown
-3. Select from 17 supported currencies (USD, EUR, GBP, PLN, UAH, MYR, and more)
+3. Select from 19 supported currencies (USD, EUR, GBP, PLN, UAH, RUB, MYR, and more)
 4. Click **Change Currency** to confirm
 
 Currency only changes how values are displayed -- it does not convert existing amounts.

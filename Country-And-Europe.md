@@ -40,7 +40,21 @@ With a local model (Ollama) the image never leaves your server. If the model is 
 
 ## European VINs
 
-NHTSA often can't decode a European VIN. MyGarage fills in the make from a built-in table, so you may still need to type the model and year. Importing the registration certificate is the quickest way to fill in the rest.
+NHTSA often can't decode a European VIN. Without AutoRef, MyGarage fills in the make from a built-in table, and you type the model and year or import the registration certificate.
+
+### AutoRef
+
+AutoRef decodes European VINs: make, model, engine and body. It's a paid service with a free Test plan (50 requests a month). A decode uses 1 or 2 requests.
+
+1. Ask info@autoref.eu for a key.
+2. As an admin, open **Settings → Integrations** → **AutoRef**, turn on **Enable AutoRef**, paste the key and save.
+3. **Test AutoRef key** checks it and shows what's left of your plan, without using a request.
+
+On the VIN step, **Decode with** picks the decoder. **Automatic** asks AutoRef first in European countries and NHTSA first elsewhere. A North American VIN always goes to NHTSA. If AutoRef has no record, rejects the key, is out of requests or doesn't answer, NHTSA answers and a note says why. After a thin answer, **Try AutoRef** or **Try NHTSA** asks the other one.
+
+A VIN often matches several versions of a car (a 2015 Golf VIN matches everything from a 1.2 TSI to the R). AutoRef then fills only what they share; pick yours under **Version** to fill the rest, which uses 1 more request.
+
+AutoRef doesn't give the model year, so check it. The VIN is sent to AutoRef with each decode.
 
 ## Recalls (France)
 
