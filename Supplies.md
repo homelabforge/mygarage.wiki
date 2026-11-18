@@ -80,6 +80,10 @@ consumed under the line item's **Supplies Used** (**Add Supply**, then the
 So the visit reflects the true cost of the work, including parts that came off
 your own shelf.
 
+Used a supply before entering what it cost? It gets priced when you log a
+purchase with a cost (or the next time you save the visit), and the visit total
+updates to match.
+
 Each vehicle's **Financial → Supplies** tab shows what that vehicle has
 consumed over time.
 
