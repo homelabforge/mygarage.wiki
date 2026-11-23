@@ -78,7 +78,7 @@ Each service visit contains one or more line items representing individual servi
 - **Description** - What was done (e.g., "Replace brake pads")
 - **Category** - Service category (Maintenance, Inspection, Collision, Upgrades, Detailing)
 - **Maintenance type** - What the item counts as for reminders (see [Maintenance types](#maintenance-types))
-- **Cost** - Amount for this line item
+- **Cost (parts + labor)** - What the shop charged for this item. Supplies from your own stock go under **Supplies Used** instead (see [Supplies](Supplies))
 - **Notes** - Additional details (part numbers, specifications)
 
 ### Inspections and Repairs
@@ -146,7 +146,7 @@ Other fees (hazmat disposal, diagnostic fees, etc.)
 ### Cost Calculation
 
 - **Subtotal** = Sum of all line item costs
-- **Total** = Subtotal + Tax + Shop Supplies + Misc Fees + Parts/Supplies (the cost of [supplies](Supplies) used)
+- **Total** = Subtotal + Tax + Shop Supplies + Misc Fees + Supplies (the cost of [supplies](Supplies) used from your own stock)
 
 Both values display in the service visit list:
 - Collapsed view shows **Total** (matches your receipt)

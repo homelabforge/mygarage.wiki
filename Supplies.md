@@ -17,9 +17,9 @@ oil filter". Against it you record:
 - **Usage** — quantity consumed, usually as part of a service visit
 
 From those, MyGarage keeps a running **On Hand** quantity and an **Average Unit
-Cost** across everything you've bought. When you use some, the cost that lands on
-the service visit is drawn from that average — so an oil change is costed at what
-the oil really cost you, not at nothing.
+Cost** across everything you've bought. When you use some on a service visit, it's
+priced at the average of the purchases dated on or before that visit, so an oil
+change is costed at what the oil really cost you then, not at nothing.
 
 ## Creating a Supply
 
@@ -65,7 +65,8 @@ card (or **View history**, then **Log Purchase**), and enter the **date**, the *
 receipt.
 
 Each purchase feeds the average unit cost. Buying the same oil cheaper next time
-pulls the average down, and future usage is costed at the new average.
+pulls the average down for visits from that date on. Visits before it keep the
+price they had.
 
 ## Using Supplies in a Service Visit
 
@@ -74,7 +75,7 @@ consumed under the line item's **Supplies Used** (**Add Supply**, then the
 **Quantity**): two quarts of oil, one filter. MyGarage:
 
 - Subtracts the quantity from **On Hand**
-- Prices it from the current average unit cost
+- Prices it at the average cost of purchases dated on or before the visit
 - **Folds that cost into the service visit total**
 
 So the visit reflects the true cost of the work, including parts that came off
@@ -83,6 +84,10 @@ your own shelf.
 Used a supply before entering what it cost? It gets priced when you log a
 purchase with a cost (or the next time you save the visit), and the visit total
 updates to match.
+
+No purchase dated on or before the visit? The usage takes the supply's all-time
+average and is marked **Estimated**. Add the earlier purchase and it settles to
+the right price.
 
 Each vehicle's **Financial → Supplies** tab shows what that vehicle has
 consumed over time.
