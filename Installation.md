@@ -255,16 +255,17 @@ There is no Community Applications template for MyGarage. Add the container by h
 
 ### Using Container Manager (DSM 7.x)
 
-1. Open **Container Manager**
-2. Go to **Registry** and search for "mygarage"
-3. Download `ghcr.io/homelabforge/mygarage`
-4. Go to **Container** → **Create**
-5. Select the mygarage image
-6. Configure:
+The **Registry** search only looks on Docker Hub, and MyGarage is published on GitHub (`ghcr.io`), so searching there finds other people's images. Use the Docker Compose steps below, or pull the image once over SSH:
+
+1. SSH into the NAS and run `sudo docker pull ghcr.io/homelabforge/mygarage:latest`
+2. Open **Container Manager**; the image now shows under **Image**
+3. Go to **Container** → **Create**
+4. Select the `ghcr.io/homelabforge/mygarage` image
+5. Configure:
    - **Container Name**: mygarage
    - **Port**: Local 8686 → Container 8686
    - **Volume**: Create folder `/docker/mygarage/data` → Mount to `/data`
-7. Click **Apply**
+6. Click **Apply**
 
 ### Using Docker Compose (DSM 7.2+)
 
