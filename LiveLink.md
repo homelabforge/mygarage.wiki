@@ -267,17 +267,19 @@ current versions), enable uploading to a web server, and paste the Upload URL
 into the web server address field. Start a session and Torque uploads while you
 drive.
 
-### ⚠️ Set Torque to Metric
+### Units
 
-**In Torque Pro, set units to metric for all values** (Settings → Units).
+MyGarage reads Torque's speed as km/h, its coolant, intake, oil and ambient
+temperatures as °C, its intake pressure as kPa and its odometer as km.
+A reading MyGarage has no unit of its own for takes the unit Torque declares
+for it.
 
-MyGarage stores telemetry in metric internally and expects Torque's values in
-metric. If Torque uploads imperial readings they are taken at face value, and
-every speed, temperature and distance imported will be wrong. This is the single
-most common cause of nonsense Torque data.
+LiveLink shows a reading recorded in km/h, °C, kPa, bar or km in your MyGarage
+units. Anything else shows in the unit MyGarage recorded, with its unit next
+to it, if it has one.
 
-Your MyGarage display units are unaffected — you can still read everything in
-MPH and °F. This setting is only about what Torque puts on the wire.
+If speeds or temperatures look wildly off, check Torque's units setting and
+let us know on GitHub.
 
 ### How It Works
 

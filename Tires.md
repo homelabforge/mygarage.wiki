@@ -308,6 +308,31 @@ the legal limit in many places; set it higher if you would rather replace early.
 
 ---
 
+## CSV Export and Import
+
+The **Tires** list has **Export CSV** and **Import CSV**. The file has one row per
+tire, retired ones included: Brand, Model, Size, DOT, Set, Status, Position,
+Storage Location, Tread Depth, Min Tread, Pressure, Retired On and Notes. Tread
+and pressure are in your units, and the header names the unit:
+`Tread Depth (in32)`, `Pressure (psi)`.
+
+On import:
+
+- No tire comes in mounted. A retired tire comes back retired, and one marked
+  mounted comes in stored, with a warning, so fit it afterwards.
+- A **Set** name puts the tire in the vehicle's set of that name, made if there
+  isn't one.
+- A tire that matches one already on the vehicle (same DOT, brand, model and
+  size) is skipped.
+- A blank Min Tread takes the `2.0` mm default.
+- A Tread Depth, Min Tread or Pressure column with no unit in its header
+  refuses the whole file.
+
+Mount history and readings aren't in the CSV. The vehicle's JSON export
+carries them (see [Managing Vehicles](Managing-Vehicles#exporting-vehicle-data)).
+
+---
+
 ## Tips
 
 - Record the **DOT code** when the tire is new. It is the only reliable way to

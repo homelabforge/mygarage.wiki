@@ -13,7 +13,9 @@ with every vehicle it covers listed beneath it**.
 - [Renewing](#renewing)
 - [Switching insurers](#switching-insurers)
 - [History](#history)
-- [Importing from a PDF](#importing-from-a-pdf)
+- [Importing a PDF or photo](#importing-a-pdf-or-photo)
+- [Finding a policy](#finding-a-policy)
+- [Exporting](#exporting)
 - [Who can see and edit a policy](#who-can-see-and-edit-a-policy)
 - [Notifications and the calendar](#notifications-and-the-calendar)
 - [Upgrading from 3.5 or earlier](#upgrading-from-35-or-earlier)
@@ -144,14 +146,43 @@ shows every prior term and insurer with the premium change from one to the next
 (for example "+$84 +14% vs the prior term"). Use **Show past policies** to see
 expired terms in the list.
 
-## Importing from a PDF
+## Importing a PDF or photo
 
-In the add-policy form, **Import from PDF** reads a declarations page and fills
-in the policy. It also lists every vehicle on the document: those that are in
-your garage are attached automatically, with their own premium, deductible and
-coverages where the document shows them. A declarations page is not always
+In the add-policy form, **Import from PDF** reads a declarations page, as a PDF
+or a photo (JPEG, PNG or HEIC), and fills in the policy. It also lists every
+vehicle on the document: those that are in your garage are attached
+automatically, with their own premium, deductible and coverages where the
+document shows them. A declarations page is not always
 read perfectly, so check the ticked coverages and their amounts before saving;
 nothing is stored until you do.
+
+How it's read:
+
+- A PDF with text is read on your server, from its first 20 pages. A scanned
+  PDF is read with OCR, from its first 5 pages. If OCR can't read it, it goes
+  to the vision model when that's turned on; with it off, the scan is refused.
+- A photo goes to the vision model when an admin has turned on **Read uploaded
+  documents with a vision model** (Settings → Integrations). With it off, the
+  photo is read on your server with OCR, in English or French. If it can't be
+  read, try a clearer photo, a PDF, or turning the vision model on.
+- A photo over about 52 megapixels is refused as too large; send a smaller one
+  or a PDF.
+- If other uploads keep the PDF reader busy for 45 seconds, you're asked to
+  try again in a moment.
+
+## Finding a policy
+
+The **Search** box in the top bar finds a policy by insurer, policy number or
+the policy's notes, expired ones too. It only shows policies you can see.
+Picking one opens the Insurance page on that policy, turning on **Show past
+policies** if it has expired.
+
+## Exporting
+
+**Export CSV** on the Insurance page downloads every policy you can see, past
+ones included, with one row per covered vehicle you can see. **Premium** is
+that vehicle's share. A policy with no vehicles on it, such as an umbrella
+policy, gets one row with its whole premium.
 
 ## Who can see and edit a policy
 

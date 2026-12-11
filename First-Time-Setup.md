@@ -217,7 +217,7 @@ Now that you've set up your first vehicle, explore these features:
 - **Export Data** - Backup your data as JSON or CSV
 - **Multi-Vehicle Comparison** - Compare fuel economy and costs across vehicles
 - **Appearance** - Light/dark toggle in the top bar; six accent colours under the gear icon → Quick settings
-- **Units, language, currency and time format** - Also under the gear icon → Quick settings (see [Units](Units) and [Language & Translations](Language-And-Translations))
+- **Units, language, currency, time and number format** - Also under the gear icon → Quick settings (see [Units](Units) and [Language & Translations](Language-And-Translations))
 - **Authentication** - Switch to local or OIDC mode for security (see [Authentication](Authentication))
 
 ---

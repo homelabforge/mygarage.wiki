@@ -52,6 +52,12 @@ The same form has more optional fields, most of them under **More details**:
 
 On a vehicle with a second fuel type (from the VIN decode), a **Fuel used (this fill-up)** dropdown records which fuel was used.
 
+Each gas station in the **Address Book** shows what you've spent there over how
+many fill-ups, and an average price for each fuel, in your units. Only fill-ups
+on vehicles you can see count, archived ones included. Fuels are grouped by what
+came out of the pump, so a hybrid's fill-ups count as gasoline. A fill-up with
+no cost or no amount is left out of the average.
+
 ### Receipt Drafting (Optional)
 
 If you enable it under **Settings → Integrations**, MyGarage can read a pump
@@ -78,7 +84,7 @@ Fuel economy is shown in the unit you picked under [Units](Units): MPG, L/100km 
 
 ### How MPG is Calculated
 
-At each **full tank**, MyGarage divides the distance since the previous full tank by **all fuel added since then** — the full fill-up plus any partial fills in between:
+At each **full tank**, MyGarage divides the distance since the previous full tank by **all fuel added since then** - the full fill-up plus any partial fills in between:
 
 ```
 MPG = (Current Odometer - Previous full-tank Odometer) / (All gallons added since the previous full tank)
@@ -278,7 +284,7 @@ MyGarage provides rich analytics for fuel tracking:
 
 If you forgot to log a previous fill-up, check **"Missed Fill-up"** on your next entry. This lets you save with just the odometer reading when you don't have the fuel amount.
 
-A missed fill-up produces no economy figure of its own and is excluded from the vehicle's average — MyGarage no longer stretches one tank's fuel across the gap (which understated consumption). The sequence re-anchors, so economy resumes on the next full fill-up.
+A missed fill-up produces no economy figure of its own and is excluded from the vehicle's average - MyGarage no longer stretches one tank's fuel across the gap (which understated consumption). The sequence re-anchors, so economy resumes on the next full fill-up.
 
 ---
 
@@ -288,7 +294,7 @@ Open the vehicle's **Fuel** tab and click **Export CSV** to download every fill-
 as a CSV.
 
 For a formatted PDF report with charts, use the vehicle's **Analytics** page
-instead — see [Analytics](Analytics).
+instead - see [Analytics](Analytics).
 
 ### Exports Use Your Units
 
@@ -333,7 +339,7 @@ than the ones on their dashboard.
 
 ### Round-Tripping
 
-Exporting a CSV, editing it, and importing it again is a supported workflow —
+Exporting a CSV, editing it, and importing it again is a supported workflow -
 bulk-correcting old records in a spreadsheet is much faster than clicking
 through them one at a time.
 
@@ -342,14 +348,14 @@ through them one at a time.
 > imperial imports recorded price per gallon as though it were per litre. If you
 > imported fuel data on an older version, upgrading repairs the affected price
 > records automatically. Distances and volumes inflated by repeated round trips
-> cannot be recovered automatically — check a few older records against your
+> cannot be recovered automatically - check a few older records against your
 > receipts.
 
 ### Other Exports
 
-CSV export is also available for service visits, DEF and odometer records, and
-they follow your units the same way. Engine-hours, warranty, insurance,
-tax and note exports are unaffected by units, since hours and currency aren't
+CSV export is also available for service visits, DEF, odometer and tire records,
+and they follow your units the same way. Engine-hours, warranty, insurance,
+tax, financing and note exports are unaffected by units, since hours and currency aren't
 converted. The LiveLink session export is the one exception that stays metric for
 everyone, writing `distance_km` and raw km/h speeds.
 

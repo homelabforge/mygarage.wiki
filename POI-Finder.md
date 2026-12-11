@@ -134,6 +134,9 @@ Saved POIs appear in:
 - The **Fueling station** field on a fill-up (saved gas stations)
 - **Recently Used** on Find POI, once used as a fill-up's station
 
+A saved gas station's Address Book card shows what you've spent there; see
+[Fuel Tracking](Fuel-Tracking).
+
 ---
 
 ## Interactive Map

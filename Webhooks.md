@@ -49,6 +49,20 @@ legitimately arrive with neither. For EVs, send `kwh` instead of `liters`, and
 optionally `soc_start_pct`, `soc_end_pct`, `charge_level`, `charge_location`,
 and `battery_soh_pct`.
 
+Fields that take a fixed set of values (`/openapi.json` lists them too):
+
+| Field | Values |
+|-------|--------|
+| `charge_level` | `L1`, `L2`, `DCFC` |
+| `charge_location` | `home`, `public` |
+| `price_basis` | `per_volume`, `per_weight`, `per_tank`, `per_kwh` |
+| `fuel_type_used` | `gasoline`, `diesel`, `electric`, `hybrid`, `plugin_hybrid`, `e85`, `propane_lpg`, `cng`, `hydrogen`, `other` |
+| `diesel_grade` | `onroad`, `offroad` |
+| `fuel_grade` | `E5`, `E10`, `E85`, `B7`, `B10`, `B20`, `B30`, `B100`, `XTL`, `H2`, `CNG`, `LPG`, `LNG` (any case) |
+| `octane` | a whole number from 50 to 150 |
+
+Anything else is refused with a 422.
+
 ### `POST /api/v1/webhooks/odometer`
 
 ```json

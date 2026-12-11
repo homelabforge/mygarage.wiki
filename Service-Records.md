@@ -213,7 +213,8 @@ with what's left: "1,200 mi left", "14 hr over", "3 days overdue".
   reaches the target ("At your current usage rate you reach the target
   around ..."). A distance or hours reminder with too little history to project
   is due soon once it is 90% of the way to its target.
-- Otherwise it is on track. A snoozed reminder shows as snoozed.
+- Otherwise it is on track. Its bar warms toward yellow once it's past half
+  full. A snoozed reminder shows as snoozed.
 
 Overdue reminders come first, then due soon, then on track, each soonest first.
 Vehicle cards, the dashboard, the calendar and the notification bell all use

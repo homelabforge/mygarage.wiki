@@ -57,7 +57,8 @@ amortization schedule.
 - **Lender** - one of your saved vendors, or type a new one and it is saved
 - **Notes**
 
-The list shows each record and the total.
+The list shows each record and the total. **Export CSV** downloads it, with
+the lender in a **Lender** column.
 
 ### In Analytics
 

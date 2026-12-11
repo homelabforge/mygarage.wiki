@@ -633,15 +633,15 @@ A window sticker upload isn't scanned while **Enable OCR Processing** is off in 
 
 ### OCR Takes Too Long
 
-**Expected**: OCR can take 10-30 seconds for multi-page PDFs
+A scanned PDF is read one page at a time, so a long scan takes longer.
 
-**If longer than 2 minutes**:
+**If it seems stuck**:
 ```bash
 # Check CPU usage
 docker stats mygarage
 
 # If CPU is maxed, increase Docker resources
-# Docker Desktop → Settings → Resources → CPUs (increase to 2+)
+# Docker Desktop → Settings → Resources → CPUs (give it more)
 ```
 
 ---
@@ -778,18 +778,15 @@ ls -lh data/mygarage.db
 
 #### Database Too Large (SQLite)
 
-**If > 500MB or > 10,000 records**:
-1. Vacuum database:
-   ```bash
-   docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('VACUUM')"
-   ```
-2. Migrate to PostgreSQL (see [Database Configuration](Database-Configuration))
+Vacuum the database to reclaim space left by deleted rows:
+```bash
+docker exec mygarage python3 -c "import sqlite3; sqlite3.connect('/data/mygarage.db').execute('VACUUM')"
+```
 
 #### Low Docker Resources
 
 **Docker Desktop → Settings → Resources**:
-- CPU: Increase to 2+ cores
-- Memory: Increase to 1GB+
+- Give the container more CPU and memory
 
 #### Slow Disk (HDD)
 
@@ -800,13 +797,10 @@ ls -lh data/mygarage.db
 **Solution**:
 - Compress photos before uploading
 - Delete old documents no longer needed
-- Archive old vehicles (moves data out of active queries)
 
 ### High CPU Usage
 
-**Normal**: 5-15% idle, 20-40% during OCR processing
-
-**If consistently > 60%**:
+OCR uses a lot of CPU while it runs. **If CPU stays high when nothing is being scanned**:
 
 **Diagnosis**:
 ```bash

@@ -10,7 +10,7 @@ MyGarage supports two database backends:
 
 | Database | Use Case | Performance | Setup Complexity | Multi-User Support |
 |----------|----------|-------------|------------------|-------------------|
-| **SQLite** | Single-user, homelab, <1000 records | Good | ✅ Zero config | ⚠️ Limited |
+| **SQLite** | The default, homelab and household use | Good | ✅ Zero config | ⚠️ Limited |
 | **PostgreSQL** | Several users writing at once, or you already run PostgreSQL | Excellent | ⚠️ Requires setup | ✅ Full |
 
 ---
@@ -22,7 +22,7 @@ MyGarage supports two database backends:
 - **File-based database** - No separate database server required
 - **Zero configuration** - Works out of the box
 - **Lightweight** - Single `.db` file
-- **Best for**: Single-user deployments, small garages (<5 vehicles), low traffic
+- **Best for**: Anyone without a reason to run PostgreSQL
 
 ### Default Configuration
 
@@ -42,29 +42,24 @@ volumes:
 ### SQLite Advantages
 
 ✅ **Zero setup** - No configuration needed
-✅ **Simple backup** - Copy single file
-✅ **Low resource usage** - <50MB RAM
+✅ **Simple backup** - **Settings → Backup & Restore** (admins), or stop the container before copying the file (see [Database Backups](#database-backups))
+✅ **Low resource usage** - Runs inside MyGarage, no database server
 ✅ **Portable** - Move `.db` file between systems
 
 ### SQLite Limitations
 
 ⚠️ **Concurrent writes** - Only one write operation at a time (readers not blocked)
 ⚠️ **Network access** - Cannot be accessed remotely (file-based)
-⚠️ **Large datasets** - Performance degrades >10,000 service records
 ⚠️ **Multi-user** - Limited concurrent user support
 
 ### When to Use SQLite
 
-✅ **Recommended**:
-- Single user or family (2-4 users)
-- Small vehicle garage (1-10 vehicles)
-- Low traffic (< 100 requests/day)
-- Homelab/personal use
+Use SQLite unless you have a reason not to. It's the default, and CI runs the
+full test suite on it. MyGarage runs as a single worker, with SQLite in WAL mode
+so reads don't wait on a write.
 
-❌ **Not Recommended**:
-- 10+ concurrent users
-- Large garage (50+ vehicles)
-- High traffic (thousands of requests/day)
+Pick PostgreSQL if you already run a PostgreSQL server and want MyGarage's data
+in it, with your existing backups and tooling. CI runs the full suite on it too.
 
 ---
 
@@ -191,8 +186,7 @@ Before 3.10.0, a server that wasn't on UTC stored the times the database stamps 
 
 ### Why Migrate?
 
-- Growing number of users (5+)
-- Large dataset (1,000+ service records)
+- You already run PostgreSQL and want MyGarage's data in it
 - Performance issues (slow queries)
 - Need concurrent write access
 

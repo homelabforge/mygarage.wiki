@@ -154,9 +154,10 @@ Yes, since v3.0.1. Number fields accept either separator, so `528,25` and `528.2
 are both read as the same value. This matters most on a phone, where the keyboard
 often offers only the separator matching your system locale.
 
-Thousands separators are understood too — `1 234,56`, `1.234,56` and `1,234.56`
-all work. If a value is genuinely ambiguous, your selected language decides how
-it's read.
+Thousands separators are understood too: `1 234,56`, `1.234,56` and `1,234.56`
+all work. If a value is genuinely ambiguous, like `1,234`, the **Number Format**
+in **Quick settings** decides how it's read. It follows your language unless you
+pick a period or a comma there.
 
 ### Does MyGarage track DEF (Diesel Exhaust Fluid)?
 
@@ -527,8 +528,8 @@ MyGarage is a self-hosted tool, so **you** are the data controller (not us). As 
 MyGarage includes a light/dark theme toggle in the top bar, and an accent colour
 picker offering six colours (blue, amber, teal, red, violet, green) under the
 gear icon → **Quick settings**. Both save to your account, so the choice follows
-you between devices. **Quick settings** also holds your units, time format,
-language, currency and dashboard order. Customization beyond that requires modifying the source code.
+you between devices. **Quick settings** also holds your units, time, date and
+number format, language, currency and dashboard order. Customization beyond that requires modifying the source code.
 
 ### Can I contribute to MyGarage?
 

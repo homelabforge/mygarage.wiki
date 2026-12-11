@@ -75,6 +75,16 @@ English dates can be month first or day first:
 
 The default is month first, and PDF reports follow it. Every other language already writes dates day first, so the choice only shows in English. Like language, it saves to your account (or your browser when you're not logged in).
 
+## Number Format
+
+Choose your decimal mark:
+
+1. Open **Quick settings** (the gear icon)
+2. Find **Number Format**
+3. Choose **Language** (your language's own mark), a period (**1,234.56**) or a comma (**1.234,56**)
+
+It controls how the numbers you type are read and how numbers are shown. The default is **Language**. Like language, it saves to your account (or your browser when you're not logged in).
+
 ## Contributing Translations
 
 Community translations are welcome! See [TRANSLATING.md](https://github.com/homelabforge/mygarage/blob/main/TRANSLATING.md) for the full contributor guide.
