@@ -22,7 +22,7 @@ Track fuel economy, fill-ups, and fuel costs to understand your vehicle's effici
 1. Open the vehicle and click **"Add Fuel"** (or open its **Fuel** tab), then **"Add Fill-up"**
 2. Fill in required fields:
    - **Date** - When you filled up (defaults to today)
-   - **Mileage** - The odometer reading **(always required)**, in the vehicle's own **Odometer unit** if it has one
+   - **Mileage** - The odometer reading **(required on a full tank)**, in the vehicle's own **Odometer unit** if it has one
    - **Volume** - Gallons or liters, matching your unit preference **(required unless "Missed Fill-up" is checked)**
    - **Full Tank Fill-up** - Check if filled to full (needed for a fuel-economy figure)
 3. Add optional details:
@@ -140,6 +140,7 @@ If you can't fill to full (e.g., budget constraints, topping off), you can still
 **How they're handled**:
 - ℹ️ A partial fill shows no economy figure of its own
 - ✅ Its fuel is counted toward the **next full tank's** MPG/L100km, so the figure stays accurate
+- ✅ The odometer is optional: a partial with none goes into the tank it was bought in, by date
 - ✅ Fuel costs still tracked
 
 **Best Practice**: Just uncheck "Full Tank Fill-up" for top-offs. MyGarage rolls that fuel into the next full-tank calculation automatically, so you don't need to fill to full every time for accurate trends.
@@ -236,8 +237,8 @@ MyGarage now supports **Electric** and **Hybrid** vehicles with smart charging t
 7. Click **"Create"**
 
 **Smart Form Behavior**:
-- **Electric vehicles**: Form shows the kWh field only (hides volume, **Full Tank Fill-up** and **Towing/Hauling Load**)
-- **Hybrid vehicles**: Form shows BOTH volume and kWh fields (track gas and electric usage)
+- **Electric vehicles**: Form shows the kWh field only (hides volume, **Full Tank Fill-up** and **Towing/Hauling Load**). A range-extender EV (electric with a gasoline secondary) shows volume and **Full Tank Fill-up** too
+- **Hybrid vehicles**: Form shows BOTH volume and kWh fields (track gas and electric usage). A charging session doesn't count toward the gas tank's MPG/L100km
 - **Form auto-calculates**: Total cost from kWh × price per kWh
 
 **Charge Session Details** (optional, on electric and hybrid vehicles):
@@ -282,9 +283,11 @@ MyGarage provides rich analytics for fuel tracking:
 
 ## Missed Fill-Ups
 
-If you forgot to log a previous fill-up, check **"Missed Fill-up"** on your next entry. This lets you save with just the odometer reading when you don't have the fuel amount.
+If you forgot to log a previous fill-up, check **"Missed Fill-up"** on your next entry. This lets you save without the fuel amount, and a partial without the odometer too.
 
-A missed fill-up produces no economy figure of its own and is excluded from the vehicle's average - MyGarage no longer stretches one tank's fuel across the gap (which understated consumption). The sequence re-anchors, so economy resumes on the next full fill-up.
+A missed fill-up produces no economy figure of its own and is excluded from the vehicle's average - MyGarage no longer stretches one tank's fuel across the gap (which understated consumption). The sequence re-anchors, so economy resumes on the next full fill-up. A partial marked missed leaves its tank without a figure.
+
+On a plug-in hybrid or range-extender EV, pick **"Missed Fill-up"** or **"Missed Charging Session"**. A missed charge doesn't touch the gas tank's figures.
 
 ---
 
